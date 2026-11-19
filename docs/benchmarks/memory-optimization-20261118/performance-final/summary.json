@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "auditPassed": true,
+  "datasetSha256": "70e7d575b93e1e0c544386ceeee74df7c24172a8f1734b2bf82182d9bc9972b4",
+  "planSha256": "be558db14b8ece68513ebbde487b8802ee49c5b2af8833bf232d79ad5146c91d",
+  "groups": 60,
+  "items": 180,
+  "artifactHashes": {
+    "script": "c6ad22d9a66b38c414521a82f8719e399f53b45d858e1d8c0afc70cf5de45dcc",
+    "vectors": "818e99952d6b4c23c512ae88a429d679634034992981bf326382795a606378b2",
+    "corpus": "3cf941bedbc0c04de7072140ccb48ed044f5d96a4e020ea62022eeb76f1973a0"
+  },
+  "sourceHashes": {
+    "baseline": {
+      "src/application-errors.ts": "ed8971412e5ee45587eb5771b2e18e5149550946e36c7bcfdac372671876d905",
+      "src/database.ts": "0f0dac542627ad218c654c4be9f281fee33bbd1f7f42c8fedd0e8121d293181b",
+      "src/embedding-service.ts": "23f2ffe769e5f82720493b2d3bfd16b6a3bc0e710feb53033258816540c417e1",
+      "src/embedding-worker.ts": "e6a6816137b1fac860cd307510a0826451ce76dc03b7e5749b138757d66493b3",
+      "src/memory-index.ts": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f",
+      "src/memory-maintenance.ts": "213be5e53b5c174d9717f294ffc31e6d59c6d6a6cdb25f9d83c46e0a024bc73a",
+      "src/memory-ranking.ts": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d",
+      "src/memory-service.ts": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28",
+      "src/memory-timeline.ts": "3a4ac00f52f6ec7c44ccc8652603950d72128f788883583ee337593421e532ca",
+      "src/memory-tool-schema.ts": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528",
+      "src/policy.ts": "1b802f175ceab13d6a5b085a1fbdcb97d2ae672bdac667b50d976d9e96febe04",
+      "src/preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+      "src/tool-http.ts": "560fc438692b8a48933d0d3bd484009df5755535d4b5c16039be22d1eeff280b"
+    },
+    "optimized": {
+      "src/application-errors.ts": "ed8971412e5ee45587eb5771b2e18e5149550946e36c7bcfdac372671876d905",
+      "src/database.ts": "0f0dac542627ad218c654c4be9f281fee33bbd1f7f42c8fedd0e8121d293181b",
+      "src/embedding-service.ts": "23f2ffe769e5f82720493b2d3bfd16b6a3bc0e710feb53033258816540c417e1",
+      "src/embedding-worker.ts": "e6a6816137b1fac860cd307510a0826451ce76dc03b7e5749b138757d66493b3",
+      "src/memory-extraction-context.ts": "654fd185cb21fc00effa1da23ae560e5f59f37ab60aa2435ed469266b346d4ac",
+      "src/memory-index.ts": "300720cddc1095379883cb5f15af81977d8ae4ca6afddcd95dd9f118d54b4d51",
+      "src/memory-maintenance.ts": "5b8445562d0697d5b8695640cf57eb1a9c348ab5eaa28db3e6b631a5be94fe72",
+      "src/memory-ranking.ts": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d",
+      "src/memory-service.ts": "48985477a785d7de858a287cf8cd5d18fca640d170665aa2459a54984f67d8c4",
+      "src/memory-timeline.ts": "f694965cb27f3b754050364fc5154848467df4366d893c7cb5eaa41e516f5aed",
+      "src/memory-tool-schema.ts": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528",
+      "src/policy.ts": "1b802f175ceab13d6a5b085a1fbdcb97d2ae672bdac667b50d976d9e96febe04",
+      "src/preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+      "src/tool-http.ts": "560fc438692b8a48933d0d3bd484009df5755535d4b5c16039be22d1eeff280b"
+    }
+  },
+  "summary": {
+    "100": {
+      "baseline": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 7.075500000000034,
+          "p95": 9.85089999999991,
+          "min": 6.123699999999985,
+          "max": 10.561900000000037
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 285.0806,
+          "p95": 285.4051,
+          "min": 284.7912,
+          "max": 285.4051
+        },
+        "blockP95": [
+          8.981700000000046,
+          8.55740000000003,
+          9.934399999999982
+        ]
+      },
+      "optimized": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 3.5955000000000155,
+          "p95": 5.708899999999971,
+          "min": 2.8786999999999807,
+          "max": 6.794399999999996
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 301.6771,
+          "p95": 307.48759999999993,
+          "min": 282.738,
+          "max": 307.48759999999993
+        },
+        "blockP95": [
+          4.576599999999985,
+          4.819099999999935,
+          5.708899999999971
+        ]
+      },
+      "p95Reduction": 0.420469195708004
+    },
+    "1000": {
+      "baseline": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 56.57730000000038,
+          "p95": 63.198199999999815,
+          "min": 50.88279999999986,
+          "max": 66.54939999999988
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 339.94859999999994,
+          "p95": 353.7363,
+          "min": 335.39699999999993,
+          "max": 353.7363
+        },
+        "blockP95": [
+          62.43110000000024,
+          63.198199999999815,
+          59.66960000000017
+        ]
+      },
+      "optimized": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 25.088200000000143,
+          "p95": 28.922500000000127,
+          "min": 21.898799999999937,
+          "max": 31.23660000000018
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 350.8456000000001,
+          "p95": 355.5675000000001,
+          "min": 337.3588,
+          "max": 355.5675000000001
+        },
+        "blockP95": [
+          28.429999999999836,
+          29.624499999999898,
+          26.76110000000017
+        ]
+      },
+      "p95Reduction": 0.5423524720640744
+    }
+  },
+  "pairedOutputsEqual": true,
+  "paidRequests": 0
+}

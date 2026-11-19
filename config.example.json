@@ -6,9 +6,14 @@
     "timeoutMs": 180000,
     "maxBackgroundChars": 12000,
     "maxToolCalls": 100,
-    "maxRepeatedToolFailures": 5
+    "maxRepeatedToolFailures": 5,
+    "maxModelCalls": 30,
+    "maxTokens": 0,
+    "maxCost": 0,
+    "maxOutputTokens": 8192
   },
   "delegations": {
+    "worker": "pi",
     "mode": "direct",
     "timeoutMs": 3600000,
     "maxTimeoutMs": 14400000,
@@ -21,43 +26,37 @@
   "gui": {
     "host": "127.0.0.1",
     "port": 8787,
-    "token": "留空=不校验（仅本机访问时）；要改成 0.0.0.0 让手机也能连，这里必须填一个口令"
+    "token": "首次启动自动生成访问口令"
   },
-  "telegram": {
+  "telegramBridge": {
     "enabled": false,
-    "token": "BotFather 发的 bot token；把 enabled 改成 true 后必填",
-    "apiBase": "https://api.telegram.org",
-    "proxy": "socks5h://127.0.0.1:10808",
-    "allowFrom": [],
-    "pollTimeoutSec": 30
+    "userId": "",
+    "projectPath": "workspace",
+    "additionalProjectPaths": [],
+    "mode": "research",
+    "credentialRef": "credential:telegram:bot"
   },
   "pi": {
     "command": "node",
     "args": [
-      "/绝对路径/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+      "./node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
       "--approve"
     ],
     "thinking": "minimal",
-    "tavilyKey": "你的-Tavily-API-key（https://tavily.com 免费额度）",
-    "defaultModel": "deepseek-flash",
-    "models": {
-      "deepseek-flash": "deepseek-flash",
-      "glm": "aliyun-maas/glm-5.3"
-    },
-    "aliyunKey": "你的阿里云百炼-API-key",
-    "aliyunBaseUrl": "你的百炼实例地址（形如 https://<实例id>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1）"
+    "transport": "rpc",
+    "persistent": true,
+    "idleMs": 60000,
+    "providers": [],
+    "tavilyKey": "",
+    "defaultModel": "",
+    "models": {},
+    "aliyunKey": "",
+    "aliyunBaseUrl": ""
   },
   "memory": {
     "windowMs": 300000,
     "summarizeMinBytes": 1024,
     "cacheTtlSeconds": 300
-  },
-  "notion": {
-    "dataSourceId": "Notion Memory 数据库的 data source id（2025-09-03 API）",
-    "indexDataSourceId": "「记忆目录」索引表的 data source id；留空/不填就用内置的默认表",
-    "databaseId": "Notion Memory 数据库 id（新建记忆页面用）",
-    "timeoutMs": 3500,
-    "connectTimeoutMs": 3000
   },
   "files": {
     "maxTextChars": 30000,
@@ -77,5 +76,10 @@
     "summaryTimeoutMs": 600000,
     "keepArtifacts": false
   },
-  "tasks": []
+  "tasks": [],
+  "sandbox": {
+    "backend": "docker",
+    "image": "node:24-bookworm-slim",
+    "network": "none"
+  }
 }

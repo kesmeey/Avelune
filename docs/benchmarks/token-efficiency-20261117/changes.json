@@ -1,0 +1,87 @@
+{
+  "optimizationStartedAt": "2026-11-17T08:45:46.515Z",
+  "testedPlanHash": "3af15fb6df746e0944f9ed7b969881f5cc78925d13d9f9f23f3ea4827ffa6759",
+  "productionSource": "E:/personal-agent",
+  "changes": [
+    {
+      "path": "package.json",
+      "beforeSha256": "5b856d13a42a206b5d5e27aec90672d706b55ee71b8334c5ea7155ce08158c17",
+      "afterSha256": "7a7e02c61333ff72310e477a00d0891d71432116cf3d858c968e61204cc8fb47"
+    },
+    {
+      "path": "src/main.ts",
+      "beforeSha256": "60e9da1821a9154701de4f4706545305b8c626e6432d2975846633854e222d4c",
+      "afterSha256": "644b5868ea040d6e06efe309567b47da42a8a94ba614d5e174a4866242533928"
+    },
+    {
+      "path": "src/executor-registry.ts",
+      "beforeSha256": "23f9ea93be82ba4cb585c3f3d50d8436d30f32816b1e29a10d2c036bfdabdb6d",
+      "afterSha256": "b708cf61da3fc1fa6300b3709c67932d32a9f8cee8295c567e19df4ee142e49d"
+    },
+    {
+      "path": "src/tool-service.ts",
+      "beforeSha256": "9e5f975bc3f54d08925ca02b68c695572a29dbdb3350f8628779b2c8cc600a82",
+      "afterSha256": "61d7a5945b6a72917e43f507bea6561477eefbf9748b489100c1003b498a93d5"
+    },
+    {
+      "path": "src/sandbox.ts",
+      "beforeSha256": "b04cec0fa545e05d74ad0094a2487452f375119ad0d1f8353da11fc53bf30a7e",
+      "afterSha256": "ce792bcce5d1adfb409f9a3219b3d2765c6b4cc5e7c74a8aef313cf19b58b979"
+    },
+    {
+      "path": "workspace/.pi/extensions/runtime-tools.ts",
+      "beforeSha256": "370140cf5ff2dd6c6cf2f45038c71dc171a20da21d88f213a4936f0d222e49b5",
+      "afterSha256": "66c5ec87b0776a0473ff454e28262d1b56c2ed795bc030450417c0b93005df37"
+    },
+    {
+      "path": "src/worker-context.ts",
+      "beforeSha256": null,
+      "afterSha256": "5d2137deab2409b6eb231c78529a501b76d603c1a147b314dd8a2b115e2f02a8"
+    },
+    {
+      "path": "src/tool-output.ts",
+      "beforeSha256": null,
+      "afterSha256": "5fdb975e768847fb43823c3e458b408e65fc5bcb018aa5ed5fc63015c3e0c857"
+    },
+    {
+      "path": "src/review-context.ts",
+      "beforeSha256": null,
+      "afterSha256": "2551131a3cce35da31f8bb058f95985ce79c5250adad631c5edf3850a9a95c49"
+    },
+    {
+      "path": "scripts/worker-context-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "12015c675bec864e3c6f54157c91171c886abdc027302f53047fea4394036bc3"
+    },
+    {
+      "path": "scripts/tool-output-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "cfeadc2c4edeb7efea8dd9d2bcee92271396c01180a3cdabc44ece3e7e03a123"
+    },
+    {
+      "path": "scripts/review-context-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "4368fc2bcea6de5ee6175a82f4a144023bd8a013d418b0e62db8823db675800b"
+    },
+    {
+      "path": "scripts/token-optimization-live.mjs",
+      "beforeSha256": null,
+      "afterSha256": "119e4b9ddbc8e73f22e4ccb82b5011e642594c3fb4c05fd53b38e4a7b6d1504c"
+    },
+    {
+      "path": "scripts/token-optimization-replay.mjs",
+      "beforeSha256": null,
+      "afterSha256": "88c787bfe3d843b4266bafd33bcb7452b581014f6a837ba5b507e11fcd42acbe"
+    },
+    {
+      "path": "scripts/token-optimization-smoke.mjs",
+      "beforeSha256": null,
+      "afterSha256": "da5e408a0ebd5b4597a302142c60f65ebb382f490a7a82be6000c49648b7bf97"
+    },
+    {
+      "path": "scripts/token-optimization-report.mjs",
+      "beforeSha256": null,
+      "afterSha256": "23a8b1d90eb02746c8cf04592972ee08352e146ab24e53a2a2faf52178c0011d"
+    }
+  ]
+}

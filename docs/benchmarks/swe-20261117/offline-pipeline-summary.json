@@ -1,0 +1,750 @@
+{
+  "paidRequests": 0,
+  "provider": "scripted synthetic SSE",
+  "results": [
+    {
+      "arm": "pruned",
+      "status": "settled",
+      "selfReportedPassed": true,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-7353bf9a9447-37e857fe-841",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-37e857fe-841-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-37e857fe-841-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-215dc52e-554",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-215dc52e-554-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-215dc52e-554-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-7ed5f92d-a3a",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-7ed5f92d-a3a-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-7ed5f92d-a3a-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-644689fb-21f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-644689fb-21f-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-644689fb-21f-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-58a1f4bd-965",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-58a1f4bd-965-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7353bf9a9447-58a1f4bd-965-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-b3110f6c-6e29-4601-acc1-a022c45d966f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-55d2b442-bb25-4621-8042-c8a002b05c0c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "byRole": {
+        "assistant": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "worker": {
+          "requests": 3,
+          "byStatus": {
+            "completed": 3
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 90,
+          "outputTokens": 30,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "maintenance": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "reviewer": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        }
+      },
+      "selections": [
+        {
+          "runId": "e306fbbc-fd78-4d05-85cf-a5ef3e4cb62d",
+          "role": "assistant",
+          "at": "2026-11-16T18:40:55.360Z",
+          "modelRequestId": "1c9cbd35-12d7-43e9-9c31-93b541f30172",
+          "mode": "task",
+          "groups": [
+            "files_write",
+            "shell",
+            "delegation"
+          ],
+          "reason": "matched_task_groups",
+          "beforeCount": 26,
+          "authorizedCount": 26,
+          "afterCount": 15,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "artifact_read",
+            "agent_dispatch",
+            "agent_status",
+            "agent_read",
+            "agent_wait",
+            "agent_integrate",
+            "agent_reply",
+            "agent_keys",
+            "agent_cancel",
+            "agent_close"
+          ]
+        },
+        {
+          "runId": "e306fbbc-fd78-4d05-85cf-a5ef3e4cb62d",
+          "role": "assistant",
+          "at": "2026-11-16T18:40:55.471Z",
+          "modelRequestId": "a38eea3a-2f82-426d-8071-7e7d32eb2283",
+          "mode": "task",
+          "groups": [
+            "files_write",
+            "shell",
+            "delegation"
+          ],
+          "reason": "matched_task_groups",
+          "beforeCount": 26,
+          "authorizedCount": 26,
+          "afterCount": 15,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "artifact_read",
+            "agent_dispatch",
+            "agent_status",
+            "agent_read",
+            "agent_wait",
+            "agent_integrate",
+            "agent_reply",
+            "agent_keys",
+            "agent_cancel",
+            "agent_close"
+          ]
+        },
+        {
+          "runId": "ca-47af938d-3def-41ff-a757-1b8f6e15cbc9",
+          "role": "worker",
+          "at": "2026-11-16T18:40:58.074Z",
+          "modelRequestId": "3dfe4558-f651-4052-9f8c-54d9f3f83e1e",
+          "mode": "role",
+          "groups": [],
+          "reason": "specialist_role",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "ca-47af938d-3def-41ff-a757-1b8f6e15cbc9",
+          "role": "worker",
+          "at": "2026-11-16T18:40:58.362Z",
+          "modelRequestId": "d9885228-225e-425f-8616-7186f9c82178",
+          "mode": "role",
+          "groups": [],
+          "reason": "specialist_role",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "ca-47af938d-3def-41ff-a757-1b8f6e15cbc9",
+          "role": "worker",
+          "at": "2026-11-16T18:40:59.129Z",
+          "modelRequestId": "94c9f80a-ed8e-4dbe-a921-a4969a6eda03",
+          "mode": "role",
+          "groups": [],
+          "reason": "specialist_role",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "bef11ee1-08d2-4bc2-bba9-33ee7cee022c",
+          "role": "reviewer",
+          "at": "2026-11-16T18:41:02.717Z",
+          "modelRequestId": "a7ae560b-ec66-4a1c-ae2c-dbd7cf480bc1",
+          "mode": "role",
+          "groups": [],
+          "reason": "specialist_role",
+          "beforeCount": 7,
+          "authorizedCount": 7,
+          "afterCount": 7,
+          "tools": [
+            "read",
+            "bash",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "bef11ee1-08d2-4bc2-bba9-33ee7cee022c",
+          "role": "reviewer",
+          "at": "2026-11-16T18:41:04.507Z",
+          "modelRequestId": "32e206e4-2e85-42e9-822f-073d1258c490",
+          "mode": "role",
+          "groups": [],
+          "reason": "specialist_role",
+          "beforeCount": 7,
+          "authorizedCount": 7,
+          "afterCount": 7,
+          "tools": [
+            "read",
+            "bash",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "artifact_read",
+            "current_time"
+          ]
+        }
+      ],
+      "provider": {
+        "requests": 9,
+        "completed": 9,
+        "unknownOrFailed": 0,
+        "inputTokens": 270,
+        "cacheHitTokens": 0,
+        "outputTokens": 90,
+        "estimatedUsd": 0,
+        "remaining": 21,
+        "limit": 30,
+        "automaticRetries": 0,
+        "halted": false
+      },
+      "patchSha256": "e674dcd9a3fb74878d6b76de03a3c7767dc5958b4bc277f3523fe594944e4617"
+    },
+    {
+      "arm": "full",
+      "status": "settled",
+      "selfReportedPassed": true,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-316b52435642-10c1d80f-5ab",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-10c1d80f-5ab-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-10c1d80f-5ab-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-e9c5f19b-3c1",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-e9c5f19b-3c1-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-e9c5f19b-3c1-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-8d4aa364-e7d",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-8d4aa364-e7d-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-8d4aa364-e7d-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-ce6b2caf-bcd",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-ce6b2caf-bcd-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-ce6b2caf-bcd-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-79804236-194",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-79804236-194-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-316b52435642-79804236-194-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-626d23b3-0e63-4ea6-8205-f8784ef6a3ca",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-b9eb670c-5c60-4406-a50f-9ad2bf438a49",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "byRole": {
+        "assistant": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "worker": {
+          "requests": 3,
+          "byStatus": {
+            "completed": 3
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 90,
+          "outputTokens": 30,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "maintenance": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        },
+        "reviewer": {
+          "requests": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "missingUsageRequests": 0,
+          "tokenAccountingComplete": true,
+          "inputTokens": 60,
+          "outputTokens": 20,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "configuredCost": 0
+        }
+      },
+      "selections": [
+        {
+          "runId": "d4d2373a-9ba0-44c6-9719-5f749b1bc8c5",
+          "role": "assistant",
+          "at": "2026-11-16T18:41:17.832Z",
+          "modelRequestId": "1104e4ee-815e-4545-89dc-2cc8cde7a768",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 26,
+          "authorizedCount": 26,
+          "afterCount": 26,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "remember",
+            "memory_correct",
+            "memory_propose",
+            "forget",
+            "task_manage",
+            "model_manage",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time",
+            "agent_dispatch",
+            "agent_status",
+            "agent_read",
+            "agent_wait",
+            "agent_integrate",
+            "agent_reply",
+            "agent_keys",
+            "agent_cancel",
+            "agent_close"
+          ]
+        },
+        {
+          "runId": "d4d2373a-9ba0-44c6-9719-5f749b1bc8c5",
+          "role": "assistant",
+          "at": "2026-11-16T18:41:17.943Z",
+          "modelRequestId": "846bea5f-38a5-4401-bdfd-1472126eae13",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 26,
+          "authorizedCount": 26,
+          "afterCount": 26,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "remember",
+            "memory_correct",
+            "memory_propose",
+            "forget",
+            "task_manage",
+            "model_manage",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time",
+            "agent_dispatch",
+            "agent_status",
+            "agent_read",
+            "agent_wait",
+            "agent_integrate",
+            "agent_reply",
+            "agent_keys",
+            "agent_cancel",
+            "agent_close"
+          ]
+        },
+        {
+          "runId": "ca-ade06ef4-6734-4f08-af1d-1a651308b0ef",
+          "role": "worker",
+          "at": "2026-11-16T18:41:20.419Z",
+          "modelRequestId": "60246725-66a4-48de-8255-313780410576",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "ca-ade06ef4-6734-4f08-af1d-1a651308b0ef",
+          "role": "worker",
+          "at": "2026-11-16T18:41:20.694Z",
+          "modelRequestId": "80bcbf4b-cc41-4bf6-b55f-46147ee2015d",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "ca-ade06ef4-6734-4f08-af1d-1a651308b0ef",
+          "role": "worker",
+          "at": "2026-11-16T18:41:21.508Z",
+          "modelRequestId": "69c1f1ba-6317-4fdb-9dc6-5f530f0189b8",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 11,
+          "authorizedCount": 11,
+          "afterCount": 11,
+          "tools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "web_search",
+            "web_read",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "6d138e9a-9b6b-4206-bb74-8ea801ed243b",
+          "role": "reviewer",
+          "at": "2026-11-16T18:41:25.025Z",
+          "modelRequestId": "bb2502bd-8b10-43be-b215-b63ecf9e0928",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 7,
+          "authorizedCount": 7,
+          "afterCount": 7,
+          "tools": [
+            "read",
+            "bash",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "artifact_read",
+            "current_time"
+          ]
+        },
+        {
+          "runId": "6d138e9a-9b6b-4206-bb74-8ea801ed243b",
+          "role": "reviewer",
+          "at": "2026-11-16T18:41:26.627Z",
+          "modelRequestId": "6a160439-50d1-4461-ae28-dcfa30cd9290",
+          "mode": "fallback",
+          "groups": [],
+          "reason": "benchmark_task_pruning_disabled",
+          "beforeCount": 7,
+          "authorizedCount": 7,
+          "afterCount": 7,
+          "tools": [
+            "read",
+            "bash",
+            "ask_user",
+            "memory_explain",
+            "recall",
+            "artifact_read",
+            "current_time"
+          ]
+        }
+      ],
+      "provider": {
+        "requests": 9,
+        "completed": 9,
+        "unknownOrFailed": 0,
+        "inputTokens": 270,
+        "cacheHitTokens": 0,
+        "outputTokens": 90,
+        "estimatedUsd": 0,
+        "remaining": 12,
+        "limit": 30,
+        "automaticRetries": 0,
+        "halted": false
+      },
+      "patchSha256": "e674dcd9a3fb74878d6b76de03a3c7767dc5958b4bc277f3523fe594944e4617"
+    }
+  ]
+}

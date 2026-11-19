@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-11-17T09:33:52.923Z",
+  "validationFinishedAt": "2026-11-17T09:15:10.3340363Z",
+  "note": "Captured after passing checks; source was already frozen in live-plan before inference.",
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "7a7e02c61333ff72310e477a00d0891d71432116cf3d858c968e61204cc8fb47"
+    },
+    {
+      "path": "scripts/worker-context-selftest.mjs",
+      "sha256": "12015c675bec864e3c6f54157c91171c886abdc027302f53047fea4394036bc3"
+    },
+    {
+      "path": "scripts/tool-output-selftest.mjs",
+      "sha256": "cfeadc2c4edeb7efea8dd9d2bcee92271396c01180a3cdabc44ece3e7e03a123"
+    },
+    {
+      "path": "scripts/review-context-selftest.mjs",
+      "sha256": "4368fc2bcea6de5ee6175a82f4a144023bd8a013d418b0e62db8823db675800b"
+    }
+  ]
+}

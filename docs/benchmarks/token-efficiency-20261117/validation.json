@@ -1,0 +1,13 @@
+{
+  "npmTestExit": 0,
+  "dockerTestExit": 0,
+  "serverTypecheckExit": 0,
+  "paidRequests": 0,
+  "finishedAt": "2026-11-17T09:15:10.3340363Z",
+  "integrationExit": 0,
+  "completionExit": 0,
+  "isolationExit": 0,
+  "newFocusedTestsPassed": 24,
+  "newFocusedTestsFailed": 0,
+  "note": "Initial restricted-process npm test stopped at Windows identity enumeration; full native rerun passed. All model interactions in offline tests are synthetic/local."
+}

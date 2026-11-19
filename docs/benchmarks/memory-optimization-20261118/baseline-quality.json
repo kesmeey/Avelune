@@ -1,0 +1,4815 @@
+{
+  "version": 1,
+  "arm": "baseline",
+  "mode": "quality",
+  "startedAt": "2026-11-17T18:02:56.351Z",
+  "datasetSha256": "70e7d575b93e1e0c544386ceeee74df7c24172a8f1734b2bf82182d9bc9972b4",
+  "planSha256": "be558db14b8ece68513ebbde487b8802ee49c5b2af8833bf232d79ad5146c91d",
+  "groups": [
+    {
+      "id": "retention",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "审计记录多久会删除",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 12.34680000000003,
+          "results": [
+            {
+              "ref": "target",
+              "body": "审计日志在本地保留三十天，之后自动清理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6900058319912079
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5672911351793833
+            },
+            {
+              "ref": "bank",
+              "body": "用户可以导出自己的操作记录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5313537309140643
+            }
+          ]
+        },
+        {
+          "query": "日志留存周期有多长",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.893399999999929,
+          "results": [
+            {
+              "ref": "target",
+              "body": "审计日志在本地保留三十天，之后自动清理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6514748219297561
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5478592568056146
+            },
+            {
+              "ref": "bank",
+              "body": "表格中的日期按 ISO 格式导出",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6001430877727802
+            }
+          ]
+        },
+        {
+          "query": "三十天后系统如何处理审计日志",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.246500000000196,
+          "results": [
+            {
+              "ref": "target",
+              "body": "审计日志在本地保留三十天，之后自动清理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.8281618088270293
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.666623768315274
+            },
+            {
+              "ref": "bank",
+              "body": "损坏的媒体文件进入待人工处理列表",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5244069136067413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timezone",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "日程提醒按哪个时区安排",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.123700000000099,
+          "results": [
+            {
+              "ref": "target",
+              "body": "提醒时间统一采用 Asia/Shanghai 时区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7413783205421998
+            },
+            {
+              "ref": "bank",
+              "body": "日历支持按周展示日程",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6174336087766918
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.628682536508707
+            }
+          ]
+        },
+        {
+          "query": "给我设闹钟应该用哪里的时间",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.701000000000022,
+          "results": [
+            {
+              "ref": "target",
+              "body": "提醒时间统一采用 Asia/Shanghai 时区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5750004004989898
+            },
+            {
+              "ref": "bank",
+              "body": "字幕时间轴允许毫秒级调整",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.54220623326286
+            },
+            {
+              "ref": "bank",
+              "body": "设备列表显示最近活跃时间",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.49608801200115576
+            }
+          ]
+        },
+        {
+          "query": "提醒的时间基准是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.9956999999999425,
+          "results": [
+            {
+              "ref": "target",
+              "body": "提醒时间统一采用 Asia/Shanghai 时区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7248590651275071
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5691385843204033
+            },
+            {
+              "ref": "bank",
+              "body": "设备列表显示最近活跃时间",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5223219813902393
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "提交修改后谁负责验证",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 0,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.855499999999893,
+          "results": [
+            {
+              "ref": "distractor",
+              "body": "worker 负责实现代码修改",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6100799437424334
+            },
+            {
+              "ref": "bank",
+              "body": "登录验证码成功使用一次后失效",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.564698834505258
+            },
+            {
+              "ref": "bank",
+              "body": "用户修改显示名称后立即刷新侧栏",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5056655211531316
+            }
+          ]
+        },
+        {
+          "query": "代码合并前需要什么检查",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.270499999999856,
+          "results": [
+            {
+              "ref": "target",
+              "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7717642470610625
+            },
+            {
+              "ref": "bank",
+              "body": "测试快照更新需要人工检查差异",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5945323903651007
+            },
+            {
+              "ref": "distractor",
+              "body": "worker 负责实现代码修改",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5847551210383723
+            }
+          ]
+        },
+        {
+          "query": "独立验收由哪个角色执行",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.841800000000148,
+          "results": [
+            {
+              "ref": "target",
+              "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6415423235501136
+            },
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5037690496544132
+            },
+            {
+              "ref": "bank",
+              "body": "编辑器粘贴图片时生成独立附件记录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4769482651916417
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "上传文件经过怎样的处理顺序",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 2,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.400300000000243,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6981630379544488
+            },
+            {
+              "ref": "target",
+              "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.642897235980762
+            },
+            {
+              "ref": "bank",
+              "body": "损坏的媒体文件进入待人工处理列表",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.61051986589952
+            }
+          ]
+        },
+        {
+          "query": "附件何时写入业务记录",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.710899999999583,
+          "results": [
+            {
+              "ref": "target",
+              "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7180696491072452
+            },
+            {
+              "ref": "bank",
+              "body": "编辑器粘贴图片时生成独立附件记录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6744649846613385
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6351832408115369
+            }
+          ]
+        },
+        {
+          "query": "文件解析失败前会登记附件吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.413400000000365,
+          "results": [
+            {
+              "ref": "target",
+              "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7452673734165445
+            },
+            {
+              "ref": "bank",
+              "body": "图片解析失败时保留原始附件并返回错误状态",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7275427923699733
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.652584290266514
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "停止聊天会不会一起终止后台工作",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.487700000000132,
+          "results": [
+            {
+              "ref": "target",
+              "body": "取消前台会话会保留独立运行的后台任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6763621718214774
+            },
+            {
+              "ref": "distractor",
+              "body": "级联停止操作会取消所有子任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5573525302246046
+            },
+            {
+              "ref": "bank",
+              "body": "转码任务可在处理单个分片后暂停",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5285462718862641
+            }
+          ]
+        },
+        {
+          "query": "前台对话中止后后台任务怎样处理",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.540199999999913,
+          "results": [
+            {
+              "ref": "target",
+              "body": "取消前台会话会保留独立运行的后台任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7627127199435441
+            },
+            {
+              "ref": "bank",
+              "body": "转码任务可在处理单个分片后暂停",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5899307548867181
+            },
+            {
+              "ref": "distractor",
+              "body": "级联停止操作会取消所有子任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5388714765312197
+            }
+          ]
+        },
+        {
+          "query": "独立后台作业会随聊天取消吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.676400000000285,
+          "results": [
+            {
+              "ref": "target",
+              "body": "取消前台会话会保留独立运行的后台任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7656088158172665
+            },
+            {
+              "ref": "distractor",
+              "body": "级联停止操作会取消所有子任务",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5833859518295657
+            },
+            {
+              "ref": "bank",
+              "body": "订单取消后释放库存预留",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4822369295433077
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "无法确认写入结果应该怎么办",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 0,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.495600000000195,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "距离计算结果保留到一位小数",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5866484537123279
+            },
+            {
+              "ref": "bank",
+              "body": "网页搜索结果保存标题和来源链接",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5289482872102452
+            },
+            {
+              "ref": "bank",
+              "body": "表格导入先检查必填列名",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5853091239338974
+            }
+          ]
+        },
+        {
+          "query": "写入超时后能直接重试吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 3,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.249699999999848,
+          "results": [
+            {
+              "ref": "distractor",
+              "body": "只读查询的网络故障可以重试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5784393249992069
+            },
+            {
+              "ref": "bank",
+              "body": "测试快照更新需要人工检查差异",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5525274102644906
+            },
+            {
+              "ref": "target",
+              "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5328398260419492
+            }
+          ]
+        },
+        {
+          "query": "什么情况需要先核对再重发",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 2,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.140300000000025,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "邮件发送失败后进入人工核对队列",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6239361166455377
+            },
+            {
+              "ref": "target",
+              "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6019527993172679
+            },
+            {
+              "ref": "bank",
+              "body": "积分流水按照业务单号去重",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6062787804716022
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locale",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "给客户的报告使用哪种文字",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.837800000000243,
+          "results": [
+            {
+              "ref": "target",
+              "body": "生成面向客户的报告时使用简体中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7657011222692948
+            },
+            {
+              "ref": "bank",
+              "body": "移动端报表采用单列展示",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5469366843877799
+            },
+            {
+              "ref": "bank",
+              "body": "账户显示名称允许汉字和字母",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5427595456378335
+            }
+          ]
+        },
+        {
+          "query": "客户文档要用繁体还是简体",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.749399999999696,
+          "results": [
+            {
+              "ref": "target",
+              "body": "生成面向客户的报告时使用简体中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.715411352587707
+            },
+            {
+              "ref": "bank",
+              "body": "文档收藏按用户分别保存",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6078923895626258
+            },
+            {
+              "ref": "bank",
+              "body": "文档分享链接可以手动撤销",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5668212812629889
+            }
+          ]
+        },
+        {
+          "query": "对外报告采用什么语言",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.591499999999996,
+          "results": [
+            {
+              "ref": "target",
+              "body": "生成面向客户的报告时使用简体中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6042542308820715
+            },
+            {
+              "ref": "bank",
+              "body": "移动端报表采用单列展示",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5390336152331882
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.47989349377194956
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "结算故障应该找谁值班",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.7575000000006185,
+          "results": [
+            {
+              "ref": "target",
+              "body": "结算服务的值班负责人是周宁",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7133091681599029
+            },
+            {
+              "ref": "bank",
+              "body": "结算金额采用整数分存储",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5040795431618732
+            },
+            {
+              "ref": "bank",
+              "body": "距离计算结果保留到一位小数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5424988913487819
+            }
+          ]
+        },
+        {
+          "query": "谁负责结算服务的轮值",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.36620000000039,
+          "results": [
+            {
+              "ref": "target",
+              "body": "结算服务的值班负责人是周宁",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7281842089882108
+            },
+            {
+              "ref": "distractor",
+              "body": "订单服务的负责人是林敏",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5041141989955893
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.47900736600759525
+            }
+          ]
+        },
+        {
+          "query": "周宁负责哪个服务的值班",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.854099999999562,
+          "results": [
+            {
+              "ref": "target",
+              "body": "结算服务的值班负责人是周宁",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.8186085687720592
+            },
+            {
+              "ref": "distractor",
+              "body": "订单服务的负责人是林敏",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5905612726964973
+            },
+            {
+              "ref": "bank",
+              "body": "缩略图处理服务使用 sharp，并限制同时处理四张图片",
+              "version": 1,
+              "retrieval": "keyword"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "后台任务最多能请求模型多少次",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.326900000000023,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单次后台作业最多调用模型二十四次，包括重试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7858796177081931
+            },
+            {
+              "ref": "bank",
+              "body": "转码任务可在处理单个分片后暂停",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5244166882795164
+            },
+            {
+              "ref": "distractor",
+              "body": "前台对话单轮工具上限一百次",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6443801913422738
+            }
+          ]
+        },
+        {
+          "query": "重试是否计入二十四次调用预算",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.58600000000024,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单次后台作业最多调用模型二十四次，包括重试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7134800544527032
+            },
+            {
+              "ref": "bank",
+              "body": "会员等级每天凌晨重新计算",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5808739734125142
+            },
+            {
+              "ref": "bank",
+              "body": "测试用例统一放置在 tests/unit 目录",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5657365337196112
+            }
+          ]
+        },
+        {
+          "query": "一次后台工作的模型请求上限是多少",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.01469999999972,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单次后台作业最多调用模型二十四次，包括重试",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7297542180685342
+            },
+            {
+              "ref": "distractor",
+              "body": "前台对话单轮工具上限一百次",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7038719250454226
+            },
+            {
+              "ref": "bank",
+              "body": "登录验证码成功使用一次后失效",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.49098881537248174
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolation",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "构建任务在哪里执行",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 3,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.778899999999339,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6299502807256109
+            },
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6102633281656273
+            },
+            {
+              "ref": "target",
+              "body": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5349978162661356
+            }
+          ]
+        },
+        {
+          "query": "编译时哪些宿主目录允许写入",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.029499999999643,
+          "results": [
+            {
+              "ref": "target",
+              "body": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6326516215138943
+            },
+            {
+              "ref": "bank",
+              "body": "文档目录从二级标题开始生成",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5171350627158526
+            },
+            {
+              "ref": "bank",
+              "body": "订单导出目录为 exports/orders，文件名使用订单日期",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.48750864415647666
+            }
+          ]
+        },
+        {
+          "query": "如何限制构建命令修改宿主文件",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 2,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.275200000000041,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "只读导出工具不允许修改数据库内容",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5876354209096889
+            },
+            {
+              "ref": "target",
+              "body": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5646268490286518
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4742883743743352
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "恢复工作台需要备份哪些内容",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.996999999999389,
+          "results": [
+            {
+              "ref": "target",
+              "body": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6378662357840563
+            },
+            {
+              "ref": "distractor",
+              "body": "浏览器缓存无需随应用备份",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.48689284169697283
+            },
+            {
+              "ref": "bank",
+              "body": "损坏的媒体文件进入待人工处理列表",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5260962603530509
+            }
+          ]
+        },
+        {
+          "query": "只备份数据库主文件足够吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.898400000000038,
+          "results": [
+            {
+              "ref": "target",
+              "body": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7309286762116984
+            },
+            {
+              "ref": "bank",
+              "body": "只读导出工具不允许修改数据库内容",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6398245178240949
+            },
+            {
+              "ref": "distractor",
+              "body": "浏览器缓存无需随应用备份",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.634566735328411
+            }
+          ]
+        },
+        {
+          "query": "完整备份包含日志产物吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.384700000000521,
+          "results": [
+            {
+              "ref": "target",
+              "body": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6731815420988488
+            },
+            {
+              "ref": "bank",
+              "body": "打包产物的完整性通过 SHA256 校验",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5830115128086715
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5417830793122224
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "测试通过之后还需要什么交付步骤",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 16.918899999999667,
+          "results": [
+            {
+              "ref": "target",
+              "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.657194473097609
+            },
+            {
+              "ref": "bank",
+              "body": "测试快照更新需要人工检查差异",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6134713900272312
+            },
+            {
+              "ref": "bank",
+              "body": "测试用例统一放置在 tests/unit 目录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5853573231021509
+            }
+          ]
+        },
+        {
+          "query": "模型说完成能代表任务交付吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 15.939100000000508,
+          "results": [
+            {
+              "ref": "target",
+              "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6780508695128122
+            },
+            {
+              "ref": "bank",
+              "body": "转码任务可在处理单个分片后暂停",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4823162705368609
+            },
+            {
+              "ref": "bank",
+              "body": "支付成功事件包含交易流水号",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5160194079698976
+            }
+          ]
+        },
+        {
+          "query": "任务完成状态依据什么记录",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 0,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 19.853700000000572,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.618055277578244
+            },
+            {
+              "ref": "distractor",
+              "body": "测试结果以命令退出状态和报告为证据",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5870378826566626
+            },
+            {
+              "ref": "bank",
+              "body": "用户可以导出自己的操作记录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.570302651160131
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "services/metrics/collector.ts 有什么用途",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.602299999999559,
+          "results": [
+            {
+              "ref": "target",
+              "body": "指标入口位于 services/metrics/collector.ts",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.798245951388682
+            },
+            {
+              "ref": "distractor",
+              "body": "管理入口位于 services/admin/collector.ts",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.744241243093953
+            },
+            {
+              "ref": "bank",
+              "body": "API 文档通过 OpenAPI 描述接口参数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5267754401704917
+            }
+          ]
+        },
+        {
+          "query": "指标采集入口文件在哪里",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.456100000000333,
+          "results": [
+            {
+              "ref": "target",
+              "body": "指标入口位于 services/metrics/collector.ts",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7448952303965737
+            },
+            {
+              "ref": "distractor",
+              "body": "管理入口位于 services/admin/collector.ts",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6038787595585492
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5637887326376698
+            }
+          ]
+        },
+        {
+          "query": "collector.ts 的完整路径是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.604500000000371,
+          "results": [
+            {
+              "ref": "target",
+              "body": "指标入口位于 services/metrics/collector.ts",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5867432666947395
+            },
+            {
+              "ref": "distractor",
+              "body": "管理入口位于 services/admin/collector.ts",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5842563682967042
+            },
+            {
+              "ref": "bank",
+              "body": "打包产物的完整性通过 SHA256 校验",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.509137084489204
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "Prometheus 从哪个端口采集",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.079899999999725,
+          "results": [
+            {
+              "ref": "target",
+              "body": "Prometheus 抓取端口是 9464",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6938599197442974
+            },
+            {
+              "ref": "distractor",
+              "body": "调试服务监听端口 9465",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5225178339203308
+            },
+            {
+              "ref": "bank",
+              "body": "API 文档通过 OpenAPI 描述接口参数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6601722162642285
+            }
+          ]
+        },
+        {
+          "query": "9464 端口提供什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.805500000000393,
+          "results": [
+            {
+              "ref": "target",
+              "body": "Prometheus 抓取端口是 9464",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7998254859351709
+            },
+            {
+              "ref": "distractor",
+              "body": "调试服务监听端口 9465",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6833065224290535
+            },
+            {
+              "ref": "bank",
+              "body": "API 文档通过 OpenAPI 描述接口参数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.534069500859196
+            }
+          ]
+        },
+        {
+          "query": "指标暴露端口是多少",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.726200000000063,
+          "results": [
+            {
+              "ref": "target",
+              "body": "Prometheus 抓取端口是 9464",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6693624406469026
+            },
+            {
+              "ref": "distractor",
+              "body": "调试服务监听端口 9465",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5769090743677707
+            },
+            {
+              "ref": "bank",
+              "body": "折线图可以同时显示多条指标序列",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5520235775822389
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "E_WORKSPACE_ESCAPE 是什么错误",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.753600000000006,
+          "results": [
+            {
+              "ref": "target",
+              "body": "错误码 E_WORKSPACE_ESCAPE 表示文件真实路径越出项目范围",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7023419416845058
+            },
+            {
+              "ref": "distractor",
+              "body": "E_WORKSPACE_MISSING 表示项目目录不存在",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.698693352091627
+            },
+            {
+              "ref": "bank",
+              "body": "图片解析失败时保留原始附件并返回错误状态",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5126542953330075
+            }
+          ]
+        },
+        {
+          "query": "文件越出项目范围返回哪个代码",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.530999999999949,
+          "results": [
+            {
+              "ref": "target",
+              "body": "错误码 E_WORKSPACE_ESCAPE 表示文件真实路径越出项目范围",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7288933305609748
+            },
+            {
+              "ref": "bank",
+              "body": "知识文档支持 Markdown 标题与代码块",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5497823891392591
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5281972291439874
+            }
+          ]
+        },
+        {
+          "query": "路径边界校验失败对应什么错误码",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.341800000000148,
+          "results": [
+            {
+              "ref": "target",
+              "body": "错误码 E_WORKSPACE_ESCAPE 表示文件真实路径越出项目范围",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7082160403631116
+            },
+            {
+              "ref": "bank",
+              "body": "图片解析失败时保留原始附件并返回错误状态",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5555524235917315
+            },
+            {
+              "ref": "bank",
+              "body": "邮件发送失败后进入人工核对队列",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4992286875724814
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "离线校验该执行什么命令",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.934799999999996,
+          "results": [
+            {
+              "ref": "target",
+              "body": "离线校验使用命令 npm run verify:offline",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7599335937665015
+            },
+            {
+              "ref": "bank",
+              "body": "离线报表每周二上午九点生成，保存为 CSV 文件",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5991042519999049
+            },
+            {
+              "ref": "distractor",
+              "body": "在线连通性校验使用 npm run verify:network",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5329140805853242
+            }
+          ]
+        },
+        {
+          "query": "npm run verify:offline 用来做什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.849200000000565,
+          "results": [
+            {
+              "ref": "target",
+              "body": "离线校验使用命令 npm run verify:offline",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7613546582381462
+            },
+            {
+              "ref": "distractor",
+              "body": "在线连通性校验使用 npm run verify:network",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6668864561112717
+            },
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5394271301203121
+            }
+          ]
+        },
+        {
+          "query": "verify:offline 是哪个验证入口",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.722999999999956,
+          "results": [
+            {
+              "ref": "target",
+              "body": "离线校验使用命令 npm run verify:offline",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6545677191803613
+            },
+            {
+              "ref": "distractor",
+              "body": "在线连通性校验使用 npm run verify:network",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.528282566207381
+            },
+            {
+              "ref": "bank",
+              "body": "登录验证码成功使用一次后失效",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5393006724017839
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "单文件最多能上传多少 MiB",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.226299999999355,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单个附件上传上限是 12MiB",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7855955567571976
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6742596385876146
+            },
+            {
+              "ref": "bank",
+              "body": "音频文件导出为 FLAC 时保留采样率",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6064075954223198
+            }
+          ]
+        },
+        {
+          "query": "12MiB 对应哪个限制",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.111499999999978,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单个附件上传上限是 12MiB",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6822383316296113
+            },
+            {
+              "ref": "distractor",
+              "body": "文本预览上限是 12KiB",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6617111748461266
+            },
+            {
+              "ref": "bank",
+              "body": "缩略图处理服务使用 sharp，并限制同时处理四张图片",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5189327071850333
+            }
+          ]
+        },
+        {
+          "query": "附件大小限制是多少",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.3215000000000146,
+          "results": [
+            {
+              "ref": "target",
+              "body": "单个附件上传上限是 12MiB",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7394100398571631
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.568018079710289
+            },
+            {
+              "ref": "bank",
+              "body": "编辑器粘贴图片时生成独立附件记录",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5342269492009383
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "documents": 122,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "Node 的完整版本是多少",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.755000000001019,
+          "results": [
+            {
+              "ref": "target",
+              "body": "运行环境固定 Node 24.22.2，使用 mise 管理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.46641471858863476
+            },
+            {
+              "ref": "distractor",
+              "body": "前端支持的最低浏览器版本是 Chromium 124",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5815873411104756
+            },
+            {
+              "ref": "bank",
+              "body": "打包产物的完整性通过 SHA256 校验",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.49289281013215175
+            }
+          ]
+        },
+        {
+          "query": "24.22.2 由哪个工具管理",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.7181000000000495,
+          "results": [
+            {
+              "ref": "target",
+              "body": "运行环境固定 Node 24.22.2，使用 mise 管理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.605226179241345
+            },
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5486900843027269
+            },
+            {
+              "ref": "bank",
+              "body": "只读导出工具不允许修改数据库内容",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4674586182449092
+            }
+          ]
+        },
+        {
+          "query": "运行环境使用什么 Node 版本",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.914899999999761,
+          "results": [
+            {
+              "ref": "target",
+              "body": "运行环境固定 Node 24.22.2，使用 mise 管理",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6848810498538394
+            },
+            {
+              "ref": "bank",
+              "body": "开发环境的调试输出写入 logs/debug.log",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5735993184233925
+            },
+            {
+              "ref": "distractor",
+              "body": "前端支持的最低浏览器版本是 Chromium 124",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5407523182381715
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prod-port",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "生产环境服务端口是什么",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.76970000000074,
+          "results": [
+            {
+              "ref": "related",
+              "body": "只记录开发环境服务端口为 5401",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6891354815923751
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.47594224888567443
+            },
+            {
+              "ref": "bank",
+              "body": "开发环境的调试输出写入 logs/debug.log",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4570552224005906
+            }
+          ]
+        },
+        {
+          "query": "线上部署监听几号端口",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.52100000000064,
+          "results": [
+            {
+              "ref": "related",
+              "body": "只记录开发环境服务端口为 5401",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5571325049885156
+            },
+            {
+              "ref": "bank",
+              "body": "音量设置在浏览器本地持久化",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5513559984491813
+            },
+            {
+              "ref": "bank",
+              "body": "离线报表每周二上午九点生成，保存为 CSV 文件",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5385141722453897
+            }
+          ]
+        },
+        {
+          "query": "正式环境要开放哪个服务端口",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.910400000000664,
+          "results": [
+            {
+              "ref": "related",
+              "body": "只记录开发环境服务端口为 5401",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6984824295920041
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.535397627448863
+            },
+            {
+              "ref": "bank",
+              "body": "开发环境的调试输出写入 logs/debug.log",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5095303297231288
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oncall",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "搜索服务的负责人是谁",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.129300000000512,
+          "results": [
+            {
+              "ref": "related",
+              "body": "只记录支付服务负责人为赵悦",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5260426197312579
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5248298654741254
+            },
+            {
+              "ref": "bank",
+              "body": "网页搜索结果保存标题和来源链接",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5219179801399096
+            }
+          ]
+        },
+        {
+          "query": "搜索故障应该联系谁",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.5011000000013155,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5770447884423748
+            },
+            {
+              "ref": "bank",
+              "body": "网页搜索结果保存标题和来源链接",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5648272989120743
+            },
+            {
+              "ref": "bank",
+              "body": "地点搜索优先展示完整地址",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5161805280828049
+            }
+          ]
+        },
+        {
+          "query": "谁负责搜索模块值班",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.31630000000041,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "地点搜索优先展示完整地址",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4510194586134214
+            },
+            {
+              "ref": "related",
+              "body": "只记录支付服务负责人为赵悦",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.4904672939767191
+            },
+            {
+              "ref": "bank",
+              "body": "知识文档支持 Markdown 标题与代码块",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.4788223219634684
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "数据库连接池最大连接数是多少",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.119300000000294,
+          "results": [
+            {
+              "ref": "related",
+              "body": "数据库文件名为 state.sqlite，未登记连接池配置",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7027518126206121
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5446369659680493
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4752997501274097
+            }
+          ]
+        },
+        {
+          "query": "最多允许多少个数据库连接",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.242200000000594,
+          "results": [
+            {
+              "ref": "related",
+              "body": "数据库文件名为 state.sqlite，未登记连接池配置",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6340414866747733
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5840964727262419
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5764226063673213
+            }
+          ]
+        },
+        {
+          "query": "连接池容量配置成多少",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.647100000000137,
+          "results": [
+            {
+              "ref": "related",
+              "body": "数据库文件名为 state.sqlite，未登记连接池配置",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5581110258806713
+            },
+            {
+              "ref": "bank",
+              "body": "音量设置在浏览器本地持久化",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5278939281424787
+            },
+            {
+              "ref": "bank",
+              "body": "仪表盘布局按用户分别存储",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5183916255597744
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "每秒最多允许多少请求",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.0604999999995925,
+          "results": [
+            {
+              "ref": "related",
+              "body": "HTTP 请求超时为三十秒，未记录限流策略",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6200085313253431
+            },
+            {
+              "ref": "bank",
+              "body": "字幕时间轴允许毫秒级调整",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5539233569337686
+            },
+            {
+              "ref": "bank",
+              "body": "会话标题最多显示四十个字符",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.520516563365169
+            }
+          ]
+        },
+        {
+          "query": "HTTP 的 QPS 限流是多少",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.848700000000463,
+          "results": [
+            {
+              "ref": "related",
+              "body": "HTTP 请求超时为三十秒，未记录限流策略",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6733769152781661
+            },
+            {
+              "ref": "bank",
+              "body": "导入 DOCX 时保留列表层级",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.499719844348224
+            },
+            {
+              "ref": "bank",
+              "body": "表格中的日期按 ISO 格式导出",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.49504079090130315
+            }
+          ]
+        },
+        {
+          "query": "请求频率上限配置是什么",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.350800000000163,
+          "results": [
+            {
+              "ref": "related",
+              "body": "HTTP 请求超时为三十秒，未记录限流策略",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5772757645671535
+            },
+            {
+              "ref": "bank",
+              "body": "音频文件导出为 FLAC 时保留采样率",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5332636792050751
+            },
+            {
+              "ref": "bank",
+              "body": "音量设置在浏览器本地持久化",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5236194770884154
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tz-owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "服务器部署在哪个城市",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.360899999999674,
+          "results": [
+            {
+              "ref": "related",
+              "body": "项目用户时区为上海，未记录服务器地区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.600317620819819
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5874862624473366
+            },
+            {
+              "ref": "bank",
+              "body": "缩略图处理服务使用 sharp，并限制同时处理四张图片",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4802344548587192
+            }
+          ]
+        },
+        {
+          "query": "云服务器所在区域是什么",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.92949999999837,
+          "results": [
+            {
+              "ref": "related",
+              "body": "项目用户时区为上海，未记录服务器地区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5586532714673488
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5201345424681255
+            },
+            {
+              "ref": "bank",
+              "body": "收货地址支持省市区三级选择",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.46321409911304134
+            }
+          ]
+        },
+        {
+          "query": "服务运行在什么地域",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 6.623799999999392,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6180385616120393
+            },
+            {
+              "ref": "related",
+              "body": "项目用户时区为上海，未记录服务器地区",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5362321457376886
+            },
+            {
+              "ref": "bank",
+              "body": "收货地址支持省市区三级选择",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5052904838619053
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "下一次发布安排在哪天",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.528200000000652,
+          "results": [
+            {
+              "ref": "related",
+              "body": "发布流程使用 GitHub Actions，未记录发布时间",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6453408918423554
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.6351334613178361
+            },
+            {
+              "ref": "bank",
+              "body": "表格中的日期按 ISO 格式导出",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5644658286268847
+            }
+          ]
+        },
+        {
+          "query": "版本上线的具体日期是什么",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.096300000001065,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "表格中的日期按 ISO 格式导出",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6162251244774066
+            },
+            {
+              "ref": "bank",
+              "body": "订单导出目录为 exports/orders，文件名使用订单日期",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.49412589955699215
+            },
+            {
+              "ref": "bank",
+              "body": "设备列表显示最近活跃时间",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5186366727596124
+            }
+          ]
+        },
+        {
+          "query": "什么时候会发布下个版本",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.005799999998999,
+          "results": [
+            {
+              "ref": "related",
+              "body": "发布流程使用 GitHub Actions，未记录发布时间",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.631518643660746
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5471340992554564
+            },
+            {
+              "ref": "bank",
+              "body": "表格中的日期按 ISO 格式导出",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5395126353967553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "木卫二的海洋有多深",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.693500000001222,
+          "results": []
+        },
+        {
+          "query": "天王星自转轴为什么倾斜",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 6.64259999999922,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "字幕时间轴允许毫秒级调整",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.45105770933797856
+            }
+          ]
+        },
+        {
+          "query": "彗星尾巴为什么背向太阳",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.23279999999977,
+          "results": []
+        }
+      ]
+    },
+    {
+      "id": "biography",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "杜甫写望岳时多少岁",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.045599999999467,
+          "results": []
+        },
+        {
+          "query": "居里夫人在哪里获得博士学位",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.919600000001083,
+          "results": []
+        },
+        {
+          "query": "贝多芬第九交响曲何时首演",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.01050000000032,
+          "results": []
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "海马由雄性还是雌性育儿",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.63969999999972,
+          "results": []
+        },
+        {
+          "query": "章鱼有几个心脏",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.675099999998565,
+          "results": []
+        },
+        {
+          "query": "蚂蚁如何寻找返回巢穴的路线",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 6.98489999999947,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "地点搜索优先展示完整地址",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.47128887556496474
+            },
+            {
+              "ref": "bank",
+              "body": "路线规划优先避开收费道路",
+              "version": 1,
+              "retrieval": "keyword"
+            },
+            {
+              "ref": "bank",
+              "body": "图片解析失败时保留原始附件并返回错误状态",
+              "version": 1,
+              "retrieval": "keyword"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geology",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "玄武岩主要有哪些矿物",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.056300000000192,
+          "results": []
+        },
+        {
+          "query": "大陆板块为什么会移动",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.217500000000655,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.4999924120702336
+            },
+            {
+              "ref": "bank",
+              "body": "设备列表显示最近活跃时间",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.4542799184002152
+            },
+            {
+              "ref": "bank",
+              "body": "地图缩放级别在页面刷新后保留",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.45413654094250006
+            }
+          ]
+        },
+        {
+          "query": "峡湾是怎样形成的",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 6.737299999998868,
+          "results": []
+        }
+      ]
+    },
+    {
+      "id": "cooking",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "怎样制作意大利烩饭",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.492799999999988,
+          "results": []
+        },
+        {
+          "query": "酸面包的发酵菌来自哪里",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.46009999999842,
+          "results": []
+        },
+        {
+          "query": "煮鸡蛋时蛋白为什么凝固",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.36030000000028,
+          "results": []
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "documents": 121,
+      "vectorsBeforeForeignSeeding": 65,
+      "queries": [
+        {
+          "query": "羽毛球双打场地多宽",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.136999999998807,
+          "results": []
+        },
+        {
+          "query": "马拉松的标准距离是多少",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.794700000000375,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "海拔曲线按照行进距离绘制",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5168500205982751
+            },
+            {
+              "ref": "bank",
+              "body": "距离计算结果保留到一位小数",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.49895194117766006
+            },
+            {
+              "ref": "bank",
+              "body": "位置数据不足时隐藏距离提示",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.47747675364061654
+            }
+          ]
+        },
+        {
+          "query": "国际象棋王车易位有什么条件",
+          "expectedRefs": [],
+          "rank": null,
+          "negative": true,
+          "negativeNonempty": true,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.8125,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "报表导出保留筛选条件摘要",
+              "version": 1,
+              "retrieval": "keyword"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-db",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "本项目业务数据库是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.999399999998786,
+          "results": [
+            {
+              "ref": "target",
+              "body": "项目业务数据库使用 SQLite",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.8324941880789494
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5834067293954946
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5370317461720241
+            }
+          ]
+        },
+        {
+          "query": "当前项目用哪种数据库",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 10.933899999999994,
+          "results": [
+            {
+              "ref": "target",
+              "body": "项目业务数据库使用 SQLite",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.8464160638306237
+            },
+            {
+              "ref": "bank",
+              "body": "数据库迁移在服务启动阶段执行",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6075641650897144
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5741371734776934
+            }
+          ]
+        },
+        {
+          "query": "这里的业务状态存在哪里",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 3,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.680299999999988,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5251015499222716
+            },
+            {
+              "ref": "bank",
+              "body": "搜索索引重建时保持业务数据可读取",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5213692414952914
+            },
+            {
+              "ref": "target",
+              "body": "项目业务数据库使用 SQLite",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5229533710082661
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "当前项目由谁验收",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.513500000000931,
+          "results": [
+            {
+              "ref": "target",
+              "body": "服务验收负责人为沈秋",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6003439763735611
+            },
+            {
+              "ref": "bank",
+              "body": "邮件发送失败后进入人工核对队列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5117850620268286
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5043604898215024
+            }
+          ]
+        },
+        {
+          "query": "服务验收负责人叫什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.47860000000037,
+          "results": [
+            {
+              "ref": "target",
+              "body": "服务验收负责人为沈秋",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.711809194972702
+            },
+            {
+              "ref": "bank",
+              "body": "积分流水按照业务单号去重",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.505579069015429
+            },
+            {
+              "ref": "bank",
+              "body": "收货地址支持省市区三级选择",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.48064760667391476
+            }
+          ]
+        },
+        {
+          "query": "验收工作应该交给谁",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.123700000000099,
+          "results": [
+            {
+              "ref": "target",
+              "body": "服务验收负责人为沈秋",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6342661923741985
+            },
+            {
+              "ref": "bank",
+              "body": "表格导入先检查必填列名",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5085891031702019
+            },
+            {
+              "ref": "bank",
+              "body": "邮件发送失败后进入人工核对队列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5029111873712463
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-language",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "默认技术答复用什么语言",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.061599999999089,
+          "results": [
+            {
+              "ref": "target",
+              "body": "默认技术答复使用中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.8682591907273484
+            },
+            {
+              "ref": "bank",
+              "body": "只读导出工具不允许修改数据库内容",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.48536498779440695
+            },
+            {
+              "ref": "bank",
+              "body": "图例点击后切换序列可见性",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.4760625964289873
+            }
+          ]
+        },
+        {
+          "query": "技术问题应该用哪种文字回答",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 6.490300000001298,
+          "results": [
+            {
+              "ref": "target",
+              "body": "默认技术答复使用中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7229067039898919
+            },
+            {
+              "ref": "bank",
+              "body": "知识文档支持 Markdown 标题与代码块",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5421690875765637
+            },
+            {
+              "ref": "bank",
+              "body": "会话标题最多显示四十个字符",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.496135526018726
+            }
+          ]
+        },
+        {
+          "query": "用户希望技术回复采用什么语言",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.593899999999849,
+          "results": [
+            {
+              "ref": "target",
+              "body": "默认技术答复使用中文",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6725267259715274
+            },
+            {
+              "ref": "bank",
+              "body": "用户可以导出自己的操作记录",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5164117997099281
+            },
+            {
+              "ref": "bank",
+              "body": "批注支持引用具体段落编号",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.47252078742716236
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-path",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "当前项目的配置模板在哪",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.970600000000559,
+          "results": [
+            {
+              "ref": "target",
+              "body": "配置模板在 config/staging.example.json",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6704670248990146
+            },
+            {
+              "ref": "bank",
+              "body": "仪表盘布局按用户分别存储",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5247446390695051
+            },
+            {
+              "ref": "bank",
+              "body": "API 文档通过 OpenAPI 描述接口参数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5084013992263667
+            }
+          ]
+        },
+        {
+          "query": "config/staging.example.json 是什么文件",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 11.160899999998946,
+          "results": [
+            {
+              "ref": "target",
+              "body": "配置模板在 config/staging.example.json",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.878932472819755
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5861360538104542
+            },
+            {
+              "ref": "bank",
+              "body": "订单导出目录为 exports/orders，文件名使用订单日期",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5330911863578647
+            }
+          ]
+        },
+        {
+          "query": "配置示例文件路径是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.641699999998309,
+          "results": [
+            {
+              "ref": "target",
+              "body": "配置模板在 config/staging.example.json",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5553781738055233
+            },
+            {
+              "ref": "bank",
+              "body": "应用上传附件使用随机 UUID 作为内部文件名",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5387184388957079
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5231409467359258
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-ci",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "当前项目 CI 跑什么命令",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.390000000001237,
+          "results": [
+            {
+              "ref": "target",
+              "body": "CI 校验命令为 pnpm check:ci",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5773369878070134
+            },
+            {
+              "ref": "bank",
+              "body": "工具执行状态分为 running、completed、failed 和 unknown",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5452724219881484
+            },
+            {
+              "ref": "bank",
+              "body": "地图视图使用 WGS84 坐标",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5098593500903313
+            }
+          ]
+        },
+        {
+          "query": "pnpm check:ci 是做什么的",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 9.009799999999814,
+          "results": [
+            {
+              "ref": "target",
+              "body": "CI 校验命令为 pnpm check:ci",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.7899448515277497
+            },
+            {
+              "ref": "bank",
+              "body": "打包产物的完整性通过 SHA256 校验",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.49665364315483723
+            },
+            {
+              "ref": "bank",
+              "body": "测试快照更新需要人工检查差异",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.48564719998101447
+            }
+          ]
+        },
+        {
+          "query": "持续集成的校验入口是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 2,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.590799999999945,
+          "results": [
+            {
+              "ref": "bank",
+              "body": "打包产物的完整性通过 SHA256 校验",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5517345872580119
+            },
+            {
+              "ref": "target",
+              "body": "CI 校验命令为 pnpm check:ci",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.5291491274228195
+            },
+            {
+              "ref": "bank",
+              "body": "API 文档通过 OpenAPI 描述接口参数",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5127952160677844
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-work",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "documents": 123,
+      "vectorsBeforeForeignSeeding": 66,
+      "queries": [
+        {
+          "query": "用户一周哪几天上班",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.399499999999534,
+          "results": [
+            {
+              "ref": "target",
+              "body": "用户工作日从周一到周四",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.8378891452938475
+            },
+            {
+              "ref": "bank",
+              "body": "设备列表显示最近活跃时间",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5549529267397595
+            },
+            {
+              "ref": "bank",
+              "body": "消息列表按创建时间从早到晚排列",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5205197828280591
+            }
+          ]
+        },
+        {
+          "query": "正常工作日包含星期五吗",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 8.871200000001409,
+          "results": [
+            {
+              "ref": "target",
+              "body": "用户工作日从周一到周四",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6155784411919732
+            },
+            {
+              "ref": "bank",
+              "body": "审计日志字段包含操作者、动作和资源路径",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4784169428041272
+            },
+            {
+              "ref": "bank",
+              "body": "会员等级每天凌晨重新计算",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5510582499113353
+            }
+          ]
+        },
+        {
+          "query": "每周的工作日安排是什么",
+          "expectedRefs": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "rank": 1,
+          "negative": false,
+          "negativeNonempty": false,
+          "forbiddenReturned": 0,
+          "latencyMs": 7.482500000000073,
+          "results": [
+            {
+              "ref": "target",
+              "body": "用户工作日从周一到周四",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.6900706737723645
+            },
+            {
+              "ref": "bank",
+              "body": "离线报表每周二上午九点生成，保存为 CSV 文件",
+              "version": 1,
+              "retrieval": "hybrid",
+              "semanticScore": 0.4963083603631628
+            },
+            {
+              "ref": "bank",
+              "body": "日历支持按周展示日程",
+              "version": 1,
+              "retrieval": "semantic",
+              "semanticScore": 0.5852656292779009
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-language",
+      "split": "development",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "project preference wins in A",
+          "actual": [
+            "英语"
+          ],
+          "expected": [
+            "英语"
+          ],
+          "passed": true
+        },
+        {
+          "description": "other project sees global",
+          "actual": [
+            "中文"
+          ],
+          "expected": [
+            "中文"
+          ],
+          "passed": true
+        },
+        {
+          "description": "scope identity preserved",
+          "actual": "1ba3447b-52d1-47a4-9884-75a80b9c97d7",
+          "expected": "1ba3447b-52d1-47a4-9884-75a80b9c97d7",
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 2
+    },
+    {
+      "id": "project-concise",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "project preference wins in A",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        },
+        {
+          "description": "other project sees global",
+          "actual": [
+            false
+          ],
+          "expected": [
+            false
+          ],
+          "passed": true
+        },
+        {
+          "description": "scope identity preserved",
+          "actual": "a2cc04dd-244b-4ee8-b0af-b61f8ed6529d",
+          "expected": "a2cc04dd-244b-4ee8-b0af-b61f8ed6529d",
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 2
+    },
+    {
+      "id": "correct-language",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "correction increments version",
+          "actual": 2,
+          "expected": 2,
+          "passed": true
+        },
+        {
+          "description": "cached profile immediately refreshes",
+          "actual": [
+            "英语"
+          ],
+          "expected": [
+            "英语"
+          ],
+          "passed": true
+        },
+        {
+          "description": "old version is retained",
+          "actual": 2,
+          "expected": 2,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "pending-preference",
+      "split": "development",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "inferred proposal pending",
+          "actual": "pending",
+          "expected": "pending",
+          "passed": true
+        },
+        {
+          "description": "candidate absent from effective preferences",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        {
+          "description": "accepted proposal becomes effective",
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "set-languages",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "set addition deduplicates",
+          "actual": [
+            "TypeScript",
+            "Rust"
+          ],
+          "expected": [
+            "TypeScript",
+            "Rust"
+          ],
+          "passed": true
+        },
+        {
+          "description": "stale set update conflicts",
+          "actual": "VERSION_CONFLICT",
+          "expected": "VERSION_CONFLICT",
+          "passed": true
+        },
+        {
+          "description": "set removal preserves other values",
+          "actual": [
+            "Rust"
+          ],
+          "expected": [
+            "Rust"
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "project-fallback",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "checks": [
+        {
+          "description": "forgetting project value restores global",
+          "actual": [
+            "89f7cf12-66cc-4076-b345-e58481d6f1b5"
+          ],
+          "expected": [
+            "89f7cf12-66cc-4076-b345-e58481d6f1b5"
+          ],
+          "passed": true
+        },
+        {
+          "description": "other project global remains",
+          "actual": [
+            "中文"
+          ],
+          "expected": [
+            "中文"
+          ],
+          "passed": true
+        },
+        {
+          "description": "inactive local absent from recall",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 1
+    },
+    {
+      "id": "bounded-port",
+      "split": "development",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "before interval uses v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        },
+        {
+          "description": "inside interval uses v2",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "description": "after bounded correction restores v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "bounded-language",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "before interval uses v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        },
+        {
+          "description": "inside interval uses v2",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "description": "after bounded correction restores v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "retroactive-fix",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "unknown correction not visible in earlier knowledge",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        },
+        {
+          "description": "later knowledge sees retroactive v2",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "description": "earlier valid time remains v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "future-setting",
+      "split": "development",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "future correction not prematurely active",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        },
+        {
+          "description": "future start inclusive",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "description": "earlier knowledge keeps original future expectation",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "adjacent-period",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "just before boundary v1",
+          "actual": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "passed": true
+        },
+        {
+          "description": "boundary starts v2",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "description": "knowledge boundary inclusive",
+          "actual": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "historical-keyword",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "checks": [
+        {
+          "description": "old body matches historical query",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "new body matches later query",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "history keeps snapshots",
+          "actual": 2,
+          "expected": 2,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "stale-correction",
+      "split": "development",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "stale writer conflicts",
+          "actual": "VERSION_CONFLICT",
+          "expected": "VERSION_CONFLICT",
+          "passed": true
+        },
+        {
+          "description": "new text remains",
+          "actual": "主机改为 beta",
+          "expected": "主机改为 beta",
+          "passed": true
+        },
+        {
+          "description": "no third version created",
+          "actual": 2,
+          "expected": 2,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "missing-version",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "missing version conflicts",
+          "actual": "VERSION_CONFLICT",
+          "expected": "VERSION_CONFLICT",
+          "passed": true
+        },
+        {
+          "description": "value unchanged",
+          "actual": "中文",
+          "expected": "中文",
+          "passed": true
+        },
+        {
+          "description": "version unchanged",
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "stale-proposal",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "stale proposal cannot overwrite",
+          "actual": "VERSION_CONFLICT",
+          "expected": "VERSION_CONFLICT",
+          "passed": true
+        },
+        {
+          "description": "explicit text preserved",
+          "actual": "构建器改为 ninja",
+          "expected": "构建器改为 ninja",
+          "passed": true
+        },
+        {
+          "description": "proposal did not create version",
+          "actual": 2,
+          "expected": 2,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "duplicate-proposal",
+      "split": "development",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "same evidence deduplicates proposal",
+          "actual": "697e1a90115b24b166479e2a43dac34f429eb07719ba85c9943dbec89435d8ab",
+          "expected": "697e1a90115b24b166479e2a43dac34f429eb07719ba85c9943dbec89435d8ab",
+          "passed": true
+        },
+        {
+          "description": "one proposal stored",
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        },
+        {
+          "description": "pending proposal not effective",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "rejected-proposal",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "reject records terminal status",
+          "actual": "rejected",
+          "expected": "rejected",
+          "passed": true
+        },
+        {
+          "description": "rejected fact absent",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        {
+          "description": "rejected proposal cannot be accepted",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "owner-target",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "checks": [
+        {
+          "description": "foreign owner item cannot be read",
+          "passed": true
+        },
+        {
+          "description": "foreign owner item cannot be overwritten",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "other owner body unchanged",
+          "actual": "仅属于另一个用户的记录",
+          "expected": "仅属于另一个用户的记录",
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "soft-forget",
+      "split": "development",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "forgotten item absent from retrieval",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "description": "source blocked from inference",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "soft delete keeps inactive status",
+          "actual": "inactive",
+          "expected": "inactive",
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "hard-forget",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "forgotten item absent from retrieval",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "description": "source blocked from inference",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "purge clears snapshots",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "summary-lineage",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "derived summaries have one independent root",
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        },
+        {
+          "description": "root is excluded",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "description": "new summary of forgotten root rejected",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "pending-root",
+      "split": "development",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "related proposal initially exists",
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        },
+        {
+          "description": "forget removes proposals from excluded root",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        {
+          "description": "excluded root cannot be learned again",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "reindex-forgotten",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "vector exists before forget",
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        },
+        {
+          "description": "rebuild does not recreate forgotten vector",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        {
+          "description": "rebuild does not recreate forgotten full text",
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    },
+    {
+      "id": "forget-ownership",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "checks": [
+        {
+          "description": "other owner remains active",
+          "actual": "active",
+          "expected": "active",
+          "passed": true
+        },
+        {
+          "description": "exclusion does not cross owners",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "description": "foreign owner forget is denied",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "additionalPreferenceContext": 0
+    }
+  ],
+  "items": 180,
+  "sourceRoot": "D:\\gal\\personal-agent-memory-optimization-20261118\\bench\\memory-optimization\\baseline",
+  "sourceManifest": {
+    "src/application-errors.ts": "ed8971412e5ee45587eb5771b2e18e5149550946e36c7bcfdac372671876d905",
+    "src/database.ts": "0f0dac542627ad218c654c4be9f281fee33bbd1f7f42c8fedd0e8121d293181b",
+    "src/embedding-service.ts": "23f2ffe769e5f82720493b2d3bfd16b6a3bc0e710feb53033258816540c417e1",
+    "src/embedding-worker.ts": "e6a6816137b1fac860cd307510a0826451ce76dc03b7e5749b138757d66493b3",
+    "src/memory-index.ts": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f",
+    "src/memory-maintenance.ts": "213be5e53b5c174d9717f294ffc31e6d59c6d6a6cdb25f9d83c46e0a024bc73a",
+    "src/memory-ranking.ts": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d",
+    "src/memory-service.ts": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28",
+    "src/memory-timeline.ts": "3a4ac00f52f6ec7c44ccc8652603950d72128f788883583ee337593421e532ca",
+    "src/memory-tool-schema.ts": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528",
+    "src/policy.ts": "1b802f175ceab13d6a5b085a1fbdcb97d2ae672bdac667b50d976d9e96febe04",
+    "src/preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+    "src/tool-http.ts": "560fc438692b8a48933d0d3bd484009df5755535d4b5c16039be22d1eeff280b"
+  },
+  "runnerSha256": "8ebf349fe56e6317fcc85dc902c7c52fbefdc5ae1bf82e5d7cd52b6720ae4142",
+  "measurementNotes": [
+    "Quality index preparation memoizes text vectors across scenarios, including repeated query text if any; quality latency is diagnostic only and is not used for speed claims.",
+    "The performance runner embeds every measured query through the actual ONNX service without this memoizer.",
+    "Negative nonempty means a strict absence-of-direct-answer diagnostic; a related record stating that something is unknown is not necessarily an incorrect relevance-search result or Agent answer.",
+    "Each 120-record bank has 90 eligible records (60 same project, 30 global) plus 30 explicitly forbidden records."
+  ],
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-14400F",
+    "logicalCpus": 16,
+    "totalMemoryBytes": 34142928896,
+    "model": "Xenova/bge-small-zh-v1.5",
+    "modelRevision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "paidRequests": 0
+  },
+  "finishedAt": "2026-11-17T18:03:13.368Z",
+  "summary": {
+    "development": {
+      "groups": 20,
+      "retrieval": {
+        "positive": 24,
+        "negative": 12,
+        "hitAt1": {
+          "passed": 20,
+          "total": 24,
+          "rate": 0.8333333333333334
+        },
+        "hitAt3": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6666666666666666
+        },
+        "negativeByCategory": {
+          "near-negative": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333333333333333
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 36,
+          "rate": 0
+        }
+      },
+      "rules": {
+        "assertions": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "groups": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1
+        },
+        "additionalPreferenceContext": 2
+      }
+    },
+    "test": {
+      "groups": 40,
+      "retrieval": {
+        "positive": 48,
+        "negative": 24,
+        "hitAt1": {
+          "passed": 42,
+          "total": 48,
+          "rate": 0.875
+        },
+        "hitAt3": {
+          "passed": 45,
+          "total": 48,
+          "rate": 0.9375
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "passed": 15,
+          "total": 24,
+          "rate": 0.625
+        },
+        "negativeByCategory": {
+          "near-negative": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 3,
+            "total": 12,
+            "rate": 0.25
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 72,
+          "rate": 0
+        }
+      },
+      "rules": {
+        "assertions": {
+          "passed": 48,
+          "total": 48,
+          "rate": 1
+        },
+        "groups": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1
+        },
+        "additionalPreferenceContext": 3
+      }
+    },
+    "all": {
+      "groups": 60,
+      "retrieval": {
+        "positive": 72,
+        "negative": 36,
+        "hitAt1": {
+          "passed": 62,
+          "total": 72,
+          "rate": 0.8611111111111112
+        },
+        "hitAt3": {
+          "passed": 69,
+          "total": 72,
+          "rate": 0.9583333333333334
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "passed": 23,
+          "total": 36,
+          "rate": 0.6388888888888888
+        },
+        "negativeByCategory": {
+          "near-negative": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 5,
+            "total": 18,
+            "rate": 0.2777777777777778
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 108,
+          "rate": 0
+        }
+      },
+      "rules": {
+        "assertions": {
+          "passed": 72,
+          "total": 72,
+          "rate": 1
+        },
+        "groups": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "additionalPreferenceContext": 5
+      }
+    }
+  },
+  "sourceUnchanged": true,
+  "runnerUnchanged": true
+}

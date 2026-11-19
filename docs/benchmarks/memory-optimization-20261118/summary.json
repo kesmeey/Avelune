@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "date": "2026-11-18",
+  "auditPassed": true,
+  "paidRequests": 0,
+  "datasetSha256": "70e7d575b93e1e0c544386ceeee74df7c24172a8f1734b2bf82182d9bc9972b4",
+  "planSha256": "be558db14b8ece68513ebbde487b8802ee49c5b2af8833bf232d79ad5146c91d",
+  "quality": {
+    "baseline": {
+      "development": {
+        "groups": 20,
+        "hitAt1": {
+          "passed": 20,
+          "total": 24,
+          "rate": 0.8333333333333334
+        },
+        "hitAt3": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333333333333333
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 36,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 680
+      },
+      "test": {
+        "groups": 40,
+        "hitAt1": {
+          "passed": 42,
+          "total": 48,
+          "rate": 0.875
+        },
+        "hitAt3": {
+          "passed": 45,
+          "total": 48,
+          "rate": 0.9375
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 3,
+            "total": 12,
+            "rate": 0.25
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 72,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 48,
+          "total": 48,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 1360
+      },
+      "all": {
+        "groups": 60,
+        "hitAt1": {
+          "passed": 62,
+          "total": 72,
+          "rate": 0.8611111111111112
+        },
+        "hitAt3": {
+          "passed": 69,
+          "total": 72,
+          "rate": 0.9583333333333334
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 5,
+            "total": 18,
+            "rate": 0.2777777777777778
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 108,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 72,
+          "total": 72,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 2040
+      }
+    },
+    "optimized": {
+      "development": {
+        "groups": 20,
+        "hitAt1": {
+          "passed": 20,
+          "total": 24,
+          "rate": 0.8333333333333334
+        },
+        "hitAt3": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "mrrAt3": 0.9097222222222223,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333333333333333
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 36,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 0
+      },
+      "test": {
+        "groups": 40,
+        "hitAt1": {
+          "passed": 42,
+          "total": 48,
+          "rate": 0.875
+        },
+        "hitAt3": {
+          "passed": 45,
+          "total": 48,
+          "rate": 0.9375
+        },
+        "mrrAt3": 0.9027777777777778,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 12,
+            "total": 12,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 3,
+            "total": 12,
+            "rate": 0.25
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 72,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 48,
+          "total": 48,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 0
+      },
+      "all": {
+        "groups": 60,
+        "hitAt1": {
+          "passed": 62,
+          "total": 72,
+          "rate": 0.8611111111111112
+        },
+        "hitAt3": {
+          "passed": 69,
+          "total": 72,
+          "rate": 0.9583333333333334
+        },
+        "mrrAt3": 0.9050925925925927,
+        "negativeNonempty": {
+          "near-negative": {
+            "passed": 18,
+            "total": 18,
+            "rate": 1
+          },
+          "no-answer": {
+            "passed": 5,
+            "total": 18,
+            "rate": 0.2777777777777778
+          }
+        },
+        "forbiddenQueries": {
+          "passed": 0,
+          "total": 108,
+          "rate": 0
+        },
+        "rules": {
+          "passed": 72,
+          "total": 72,
+          "rate": 1
+        },
+        "manuallySeededMissingVectors": 0
+      }
+    }
+  },
+  "performance": {
+    "100": {
+      "baseline": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 7.075500000000034,
+          "p95": 9.85089999999991,
+          "min": 6.123699999999985,
+          "max": 10.561900000000037
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 285.0806,
+          "p95": 285.4051,
+          "min": 284.7912,
+          "max": 285.4051
+        },
+        "blockP95": [
+          8.981700000000046,
+          8.55740000000003,
+          9.934399999999982
+        ]
+      },
+      "optimized": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 3.5955000000000155,
+          "p95": 5.708899999999971,
+          "min": 2.8786999999999807,
+          "max": 6.794399999999996
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 301.6771,
+          "p95": 307.48759999999993,
+          "min": 282.738,
+          "max": 307.48759999999993
+        },
+        "blockP95": [
+          4.576599999999985,
+          4.819099999999935,
+          5.708899999999971
+        ]
+      },
+      "p95Reduction": 0.420469195708004
+    },
+    "1000": {
+      "baseline": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 56.57730000000038,
+          "p95": 63.198199999999815,
+          "min": 50.88279999999986,
+          "max": 66.54939999999988
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 339.94859999999994,
+          "p95": 353.7363,
+          "min": 335.39699999999993,
+          "max": 353.7363
+        },
+        "blockP95": [
+          62.43110000000024,
+          63.198199999999815,
+          59.66960000000017
+        ]
+      },
+      "optimized": {
+        "warmMilliseconds": {
+          "n": 72,
+          "p50": 25.088200000000143,
+          "p95": 28.922500000000127,
+          "min": 21.898799999999937,
+          "max": 31.23660000000018
+        },
+        "firstSearchMilliseconds": {
+          "n": 3,
+          "p50": 350.8456000000001,
+          "p95": 355.5675000000001,
+          "min": 337.3588,
+          "max": 355.5675000000001
+        },
+        "blockP95": [
+          28.429999999999836,
+          29.624499999999898,
+          26.76110000000017
+        ]
+      },
+      "p95Reduction": 0.5423524720640744
+    }
+  },
+  "performanceOutputsEqual": true,
+  "performanceVectorArtifactPresent": true,
+  "extraction": [
+    {
+      "corpusItems": 100,
+      "baseline": {
+        "label": "baseline",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 96041,
+        "inputUtf8Bytes": 122251,
+        "perCallChars": [
+          24010,
+          24010,
+          24011,
+          24010
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedSingle": {
+        "label": "bounded-single",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 15541,
+        "inputUtf8Bytes": 20615,
+        "perCallChars": [
+          7218,
+          1431,
+          5461,
+          1431
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedBatch": {
+        "label": "bounded-batch",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 1,
+        "inputChars": 7477,
+        "inputUtf8Bytes": 9691,
+        "perCallChars": [
+          7477
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "fullPromptCharacterReduction": {
+        "boundedSingle": 0.8381836923813788,
+        "boundedBatch": 0.9221478326964525
+      }
+    },
+    {
+      "corpusItems": 1000,
+      "baseline": {
+        "label": "baseline",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 952841,
+        "inputUtf8Bytes": 1202251,
+        "perCallChars": [
+          238210,
+          238210,
+          238211,
+          238210
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedSingle": {
+        "label": "bounded-single",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 17357,
+        "inputUtf8Bytes": 22907,
+        "perCallChars": [
+          7245,
+          1433,
+          7246,
+          1433
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedBatch": {
+        "label": "bounded-batch",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 1,
+        "inputChars": 7504,
+        "inputUtf8Bytes": 9718,
+        "perCallChars": [
+          7504
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "fullPromptCharacterReduction": {
+        "boundedSingle": 0.9817839492633084,
+        "boundedBatch": 0.9921246042099364
+      }
+    }
+  ],
+  "validation": {
+    "date": "2026-11-18",
+    "npmTestExitCode": 0,
+    "focusedMemoryTestsPassed": 46,
+    "focusedMemoryTestsFailed": 0,
+    "newMemoryTests": 32,
+    "existingMemoryTests": 14,
+    "serverTypecheckExitCode": 0,
+    "legacyMemoryQualityExitCode": 0,
+    "wrapperHelpExitCode": 0,
+    "paidRequests": 0,
+    "productionDatabaseOpened": false,
+    "notes": [
+      "Full npm test ran natively in an isolated workspace; Windows app tests query local process identity.",
+      "Final memory group is 18 extraction + 10 retrieval + 4 owner-index + 14 existing tests.",
+      "Ranking formula and thresholds unchanged; queue bug fix followed by rerun with unchanged frozen dataset/harness.",
+      "Logs preserve platform-specific skips from other existing suites."
+    ],
+    "logs": [
+      {
+        "path": "validation/npm-test-final.log",
+        "sha256": "0854ef410468390dc5644a223a21e369f6cc93eb327bc1897f14904d52f5d072"
+      },
+      {
+        "path": "validation/legacy-quality.log",
+        "sha256": "7a04254896284578ceae1cedebd7a25fb209ca248c5310dc7bb673c124f14dc8"
+      }
+    ],
+    "validatedFiles": [
+      {
+        "path": "package.json",
+        "sha256": "b8da2c8aecc2d8bb0e93067af0e7e8f4b6e4fc1f44205d85a7979592cb477d5f"
+      },
+      {
+        "path": "src/memory-extraction-context.ts",
+        "sha256": "654fd185cb21fc00effa1da23ae560e5f59f37ab60aa2435ed469266b346d4ac"
+      },
+      {
+        "path": "src/memory-index.ts",
+        "sha256": "300720cddc1095379883cb5f15af81977d8ae4ca6afddcd95dd9f118d54b4d51"
+      },
+      {
+        "path": "src/memory-maintenance.ts",
+        "sha256": "5b8445562d0697d5b8695640cf57eb1a9c348ab5eaa28db3e6b631a5be94fe72"
+      },
+      {
+        "path": "src/memory-service.ts",
+        "sha256": "48985477a785d7de858a287cf8cd5d18fca640d170665aa2459a54984f67d8c4"
+      },
+      {
+        "path": "src/memory-timeline.ts",
+        "sha256": "f694965cb27f3b754050364fc5154848467df4366d893c7cb5eaa41e516f5aed"
+      },
+      {
+        "path": "scripts/memory-benchmark.mjs",
+        "sha256": "f9bf4bc612cc21183c23a291bad2730f26441b2ff17be84bc0a792e3fa531728"
+      },
+      {
+        "path": "scripts/memory-eval-dataset.mjs",
+        "sha256": "9e80e0ec5077fd8a0a93625bdebbdf528ca5c236261e5ba5486440491a880c81"
+      },
+      {
+        "path": "scripts/memory-eval-performance.mjs",
+        "sha256": "c6ad22d9a66b38c414521a82f8719e399f53b45d858e1d8c0afc70cf5de45dcc"
+      },
+      {
+        "path": "scripts/memory-eval-run.mjs",
+        "sha256": "8ebf349fe56e6317fcc85dc902c7c52fbefdc5ae1bf82e5d7cd52b6720ae4142"
+      },
+      {
+        "path": "scripts/memory-extraction-benchmark.mjs",
+        "sha256": "318afbbf6d73686a1658037654ba2785009e2f94c13c207767de2a2358a75d59"
+      },
+      {
+        "path": "scripts/memory-extraction-selftest.mjs",
+        "sha256": "923e4e709e19dd9b24243b66d3f5c519bf5c711fc833c9fb75337a032e88c6ce"
+      },
+      {
+        "path": "scripts/memory-index-owner-selftest.mjs",
+        "sha256": "e1b717211d45a3eb06e95ec4b9aecb7a8331b598ceb8b1d013c2acccdc272d3e"
+      },
+      {
+        "path": "scripts/memory-optimization-report.mjs",
+        "sha256": "c5bc4743ef2a048f4284a440b6fb2fbe14cfa992b1865da0f730fca72ed7a59a"
+      },
+      {
+        "path": "scripts/memory-retrieval-selftest.mjs",
+        "sha256": "4d23e4bf53e1dc8816ea1744c7ad0ae228876d428f2c370087b0de83b3620cd6"
+      }
+    ]
+  },
+  "measurementNotes": [
+    "Original performance-formal workers completed before a desktop update interrupted aggregation. These artifacts are preserved. Final measurements were rerun after fixing pre-existing cross-owner index queue/rebuild boundaries; source hashes bind each final arm.",
+    "60 synthetic groups: 20 development/40 frozen test; 108 retrieval queries (72 positive/36 negative) and 72 rule assertions. Each retrieval fixture adds 120 fixed distractors.",
+    "Quality setup directly seeds missing foreign-owner vectors using the real local ONNX model after index preparation. This measures prepared-corpus retrieval, not complete online multi-owner indexing.",
+    "Quality memoizes repeated text embeddings and its timings are not used as latency evidence. Performance executes actual query embeddings for every timed search.",
+    "Near-negative nonempty results are related but may lack a direct answer, including explicit statements that a fact is unrecorded. This is not an Agent false-answer/hallucination metric. No-answer unrelated-topic nonempty rates are reported separately.",
+    "Preference rule scoring covers the effective profile subset. Lower-priority preferences may still appear as related context; full-model preference adherence and automatic LLM extraction quality were not evaluated.",
+    "Performance has 3 alternating blocks, 12 queries repeated twice per arm/size (72 measured requests); first model loads and vector preparation are separate. Local synthetic repeated-query P95 is not end-to-end latency.",
+    "Extraction counts complete prompt UTF-16 characters and UTF-8 bytes with deterministic stubs; no provider Tokens or live extraction accuracy were measured.",
+    "Initial harness errors were corrected using error.code and the effective-profile subset, with original records preserved. Dataset, questions, gold answers and retrieval thresholds were unchanged."
+  ]
+}

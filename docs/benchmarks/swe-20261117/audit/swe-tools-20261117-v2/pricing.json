@@ -1,0 +1,14 @@
+{
+  "source": "Experiment app model configuration; estimate, not provider invoice",
+  "perMillionTokens": true,
+  "prices": [
+    {
+      "modelId": "deepseek-flash",
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006
+      }
+    }
+  ]
+}

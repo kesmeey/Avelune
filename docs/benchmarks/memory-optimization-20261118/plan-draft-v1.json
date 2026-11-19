@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "date": "2026-11-18",
+  "datasetSha256": "baff99e319c82a6abce5f1cc2d49345c7964d6cb88484766a64f7e3577ce6dcf",
+  "groups": 60,
+  "developmentGroups": 20,
+  "testGroups": 40,
+  "evaluationItems": 180,
+  "splitRule": "Whole groups: zero-based ordinal % 3 === 0 is development; all other groups test. No threshold or rank tuning on frozen test outcomes.",
+  "layers": {
+    "retrieval": {
+      "groups": 36,
+      "queries": 108,
+      "positiveQueries": 72,
+      "negativeQueries": 36,
+      "metrics": [
+        "single-target Hit@1",
+        "single-target Hit@3",
+        "MRR@3",
+        "negative query false positive rate",
+        "forbidden-result violations"
+      ]
+    },
+    "rules": {
+      "groups": 24,
+      "assertions": 72,
+      "metrics": [
+        "exact invariant success per assertion",
+        "all assertions passed per group"
+      ]
+    }
+  },
+  "model": {
+    "model": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "files": [
+      {
+        "file": "config.json",
+        "size": 716,
+        "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "size": 367,
+        "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+      },
+      {
+        "file": "tokenizer.json",
+        "size": 439125,
+        "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+      },
+      {
+        "file": "special_tokens_map.json",
+        "size": 125,
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+      },
+      {
+        "file": "onnx/model_quantized.onnx",
+        "size": 24010842,
+        "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc"
+      }
+    ]
+  },
+  "sourcePolicy": "Before/after exact same dataset; source file SHA recorded before/after each run. Baseline is the original frozen src copy, no production DB or secrets.",
+  "performance": {
+    "sizes": [
+      100,
+      1000
+    ],
+    "blocks": 3,
+    "queryCount": 12,
+    "warmupRounds": 1,
+    "measurementRounds": 2,
+    "order": "baseline/optimized, optimized/baseline, baseline/optimized",
+    "vectorPreparation": "Real local ONNX vectors computed once for all 1000 fixed texts; shared frozen vector artifact used in both arms. Seeding is not online indexing latency. All query embeddings run the real configured model.",
+    "metrics": [
+      "vector preparation wall time",
+      "fixture seeding wall time",
+      "first search with model load",
+      "warm search P50/P95",
+      "source/environment hashes"
+    ]
+  },
+  "limitations": [
+    "Synthetic handcrafted scenarios, not a production sample or public benchmark score.",
+    "A family of paraphrases is not multiple independent facts.",
+    "Rule checks do not validate automatic LLM extraction accuracy.",
+    "No real provider calls or downloads; all semantic queries use the existing local model.",
+    "No parameter tuning from test outcomes; baseline failures may remain visible."
+  ]
+}

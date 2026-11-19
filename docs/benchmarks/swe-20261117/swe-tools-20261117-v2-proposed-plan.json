@@ -1,0 +1,298 @@
+{
+  "version": 2,
+  "runId": "swe-tools-20261117-v2",
+  "status": "proposed-awaiting-budget",
+  "newAuthorizedRequestCap": 600,
+  "previousAuthorizedRequestsUsed": 90,
+  "formalTasks": 10,
+  "developmentTasks": 1,
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "datasetRevision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "harnessCommit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "selectionPolicySha256": "3f6b96b0f8fdb6a939c5099aa27acd2f92fbb4ccb79c989aad52db88e37ffd85",
+  "source": {
+    "src/application-errors.ts": "ed8971412e5ee45587eb5771b2e18e5149550946e36c7bcfdac372671876d905",
+    "src/bootstrap.ts": "b06407e88fe2efa8db68ba5faebb02c4a988c3dcba4eb147ff438e3b6cc5af22",
+    "src/config.ts": "a00283b88bfab225343f0385fff1ef7802c5ad4c2f6de3028d2e15269501dfc5",
+    "src/connector-service.ts": "729fcc27d4d1650d413fdae1bce7908e27d3ec09a6c942380b0e83bf79c5e6ec",
+    "src/context.ts": "3d6393fc460ff5f3f1a5948f027dd7e2e91d343be5af1496a619c101f939e57c",
+    "src/control-api.ts": "f1f8304750e268160b9d2aa35adea8f7812f342e9f14b6e7bb70a11a3198c424",
+    "src/credential-store.ts": "ab9dbfc56cd6ede173339978fa4a901b56ec68da14019f8d25a5c589b857f8ef",
+    "src/database.ts": "0f0dac542627ad218c654c4be9f281fee33bbd1f7f42c8fedd0e8121d293181b",
+    "src/delegations.ts": "412d40d624c48851d36f1818f913729f6456503b7ebb7a34b537465ed884e6a2",
+    "src/delivery-pipeline.ts": "5fd9b18d43bf73a3bdba1b6cde8626c20eceb62c005b8c482e188bf42c05f274",
+    "src/docparse.ts": "05bc0af6e22e77029926b63ffca91506ef5e0e6373b59cc2a4942797f4a19c78",
+    "src/document-sandbox.ts": "917703a12c2ff99d34c3aeea6a25a2c635ba6b719dc90acd0c0f0ef1c434e00e",
+    "src/document-worker.mjs": "42b7920d5146cfcf2eeeda09c4af3fcd4a45f03a054085446bc9fa709185b5f1",
+    "src/durable-jobs.ts": "0d802c50d1138d4f039da5a1e431a3e5265cf07f5472e9fdbaeeb817facfc50e",
+    "src/embedding-service.ts": "23f2ffe769e5f82720493b2d3bfd16b6a3bc0e710feb53033258816540c417e1",
+    "src/embedding-worker.ts": "e6a6816137b1fac860cd307510a0826451ce76dc03b7e5749b138757d66493b3",
+    "src/execution-backend.ts": "4cb0d3c4e9848b09b54580d3d357a04dab369799b62e705efc99172871a4c75f",
+    "src/execution-monitor.ts": "3da687759527081e4543afe620338f7ebc6750ee343c7ea23e7eac6d32a746e9",
+    "src/executor-registry.ts": "23f9ea93be82ba4cb585c3f3d50d8436d30f32816b1e29a10d2c036bfdabdb6d",
+    "src/file-service.ts": "7df3174fe0cac62510131434d0a9e753b22da1db369b768feaaad3cf4b79365c",
+    "src/file-worker.mjs": "648323bbcfa869b04357297b556f3c75058309af2af60e698203152f633cbd0d",
+    "src/isolated-files.ts": "b0c0926e81339533928a2c20572d916a339aeab62da25d6b5c0af15a8af5bfb7",
+    "src/main.ts": "60e9da1821a9154701de4f4706545305b8c626e6432d2975846633854e222d4c",
+    "src/memory-index.ts": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f",
+    "src/memory-maintenance.ts": "213be5e53b5c174d9717f294ffc31e6d59c6d6a6cdb25f9d83c46e0a024bc73a",
+    "src/memory-ranking.ts": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d",
+    "src/memory-service.ts": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28",
+    "src/memory-timeline.ts": "3a4ac00f52f6ec7c44ccc8652603950d72128f788883583ee337593421e532ca",
+    "src/memory-tool-schema.ts": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528",
+    "src/memory.ts": "8882ffb7e17c4fa22961cc6951b717a7421031fc2c3378fb7a62e69a4f3d1591",
+    "src/model-gateway.ts": "2b19551aba99d39590fa0da5bca91bbfb92b1da62a362ad21300dc1649085bdd",
+    "src/notifications.ts": "1ce829832b6637f4d34ff46afbb3681f0b651b7eb298be935e04c8dc26c50f7b",
+    "src/policy.ts": "1b802f175ceab13d6a5b085a1fbdcb97d2ae672bdac667b50d976d9e96febe04",
+    "src/preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+    "src/project-delivery.ts": "b5318662a018ad5630a29a0ed4a9214edb45cdfbd4dd1d9cc1ee70425596bc70",
+    "src/protocol.ts": "ea2f548f8b544d305063a6980718394782a09ec9c21ad5d0a33d0f09fc4f2c32",
+    "src/public-web.ts": "90bd7ccea46e907475eb7a7fee9d6e34d7d01c359ec6ace8fc4884bfb2b57634",
+    "src/redact.ts": "5dac40772597df2e7c99c1fe2e523574c6559c8e3733dc185172a92157ebbede",
+    "src/requests.ts": "1f19013567ce2c68dbce4f3fd1271372b62c488a9397d178ad00a7391560ea33",
+    "src/resource-scheduler.ts": "e893779f4dd7d90aa07e278abec5380d4b6f0e869c42b4c2fc8ca29afaa79110",
+    "src/review-result.ts": "52f0ca47637fa08152492f1fcc255d96e90627e26d16e82e4b3b06f857fc0017",
+    "src/rpc-pool.ts": "a49f25bd54749ac4519be7642239cf2a0e427d7edbab492824363a52d61f2fa1",
+    "src/run-service.ts": "b55ec92bece2c562e41f022da07809fb4a59f260ac95ad793085a4f0402e1ac5",
+    "src/runner.ts": "afbd455d578cc7f7bf6b84a0d078feee80465eee83b76fd32a3f5841f649a1c8",
+    "src/runtime-bridge.mjs": "29e8b9e2b71b081e136782d3653e58181e3180a5ae1afcc123ea405e34cd0de7",
+    "src/runtime-image.ts": "4514c1a6b30ead102630a524874e87bd394d66a9e33030946ddc0cbaab632236",
+    "src/runtime-mounts.ts": "c1702b9f251fa39cc67386b0ab88ebb408f5f5fd2e5707fecc40aff35ded91c2",
+    "src/runtime-trace.ts": "489fb5e0f111bcaf7d13569eca2ebce454d42eb75e28d7093376ebf43d34efbd",
+    "src/sandbox.ts": "eaa65632094d75a72f75e27a6e13bde67a50282704e51618d316f0cdbbec3ad9",
+    "src/server.ts": "181499649d877ab93f49087cfd63d40f99dcf8f3f832cfa05ef7bc1b1c41b5cc",
+    "src/sessions.ts": "472b5180c9e42b8b639398c747f49f267c23f56aa0ffc5ccbefac7c69d68fd7a",
+    "src/store.ts": "b96a42c965132e480a7b41c5179db1cd139494187249b9fc78dc35b46666e607",
+    "src/task-graph.ts": "0ec712de071ee9710e002139d3d579eaddabb56471ed7fbc455999eeebfab142",
+    "src/task-service.ts": "4cf0efa3948ebf9fdc1a9f94bb2d8579e0023e3103f9137ad06c5068723092cb",
+    "src/tasks.ts": "6803bbe03387c6b523c56584711e4177a2f5109f910444830a84fc6cd61df3e9",
+    "src/tool-command.ts": "ea4c0d55f38af134f7cf0a5352cd9e8b041bd66f2987d2a9abcf16ea5b68db36",
+    "src/tool-contracts.ts": "6c1a88a82d4863e36c08902520b3bd0db6226aadee91fb6aee0df8d6e0cfca20",
+    "src/tool-http.ts": "560fc438692b8a48933d0d3bd484009df5755535d4b5c16039be22d1eeff280b",
+    "src/tool-selection.ts": "a808dd259b6fa6b5a4faf5eadfdbcf70519f7c0a4d848386ca7a75a5a4541090",
+    "src/tool-service.ts": "9e5f975bc3f54d08925ca02b68c695572a29dbdb3350f8628779b2c8cc600a82",
+    "src/uploads.ts": "c6fdf6837fce270499bc83fe4760292b3a9a57470a3374648c47b7a5b2b7f591",
+    "src/user-notice.ts": "20f30b7e182f175dd5fbde7596ed5ab5b55fe421d94cab49a110b74445b7080d",
+    "src/video.ts": "c67cf24265e5168d70fb7cbb44aa1110fdc95daaa689f3595825b88a0958d035",
+    "src/worker-adapter.ts": "95289a080cb5cb3f55b7602a7420be1a9baf47368726be7b3498111853effa48",
+    "runtime/package-lock.json": "52285c95fc817dc075d52d51c9af76a235d9adeeab15bd3b0d2c670e3109554e",
+    "runtime/package.json": "aee6151ac1bbcb10081a950fb87331e2967f996db82864d7456ef64f503e6bd5",
+    "workspace/.pi/extensions/delegate-tools.ts": "e16648a709d976c91bbfc0e67ceed7c4d8556ae54ab3fca49919d3b41b30956b",
+    "workspace/.pi/extensions/runtime-tools.ts": "370140cf5ff2dd6c6cf2f45038c71dc171a20da21d88f213a4936f0d222e49b5",
+    "workspace/.pi/extensions/time-tools.ts": "7eca8c2837bb24b41d01e083c464d29c26a6a73e6714f685580dcdfd99984ea7",
+    "workspace/.pi/extensions/video-subtitle-tools.ts": "3e64be5ed49b3898eb5b8a6413bd4f86e4a1d87493a3860322b1956d0dcfc5df",
+    "app/runtime.mjs": "ee7c4baa7c33b715f14e795ab91219cf1a2cfa5d731bd7e418e8bce2c7960c40"
+  },
+  "preamble": "This is a source-code repair task in /project. Use the application's background coding worker and independent review workflow to implement a concrete fix. Dispatch the coding job promptly; the worker owns repository inspection, implementation and testing. Write the delegated job description in English. Scope: current repository source files; preserve existing tests and test configuration. Dependencies are available locally. Use local information and local tests. Deliver the code changes and test evidence.\n\nIssue:\n",
+  "settings": {
+    "model": "configured-default-DeepSeek",
+    "temperature": 0,
+    "thinking": "disabled",
+    "maxOutputTokens": 2048,
+    "perCaseWallMs": 360000,
+    "perCaseTotalModelRequests": 24,
+    "perRoleMaxModelCalls": 24,
+    "maxToolCalls": 100,
+    "delegationMode": "direct",
+    "sandboxNetwork": "none",
+    "memory": "fresh-empty-per-case",
+    "caseOrder": "frozen seeded task order; arm order alternates per task",
+    "grading": "official fresh container with held-out tests; app reviewer claim separate",
+    "accounting": "all PA/worker/reviewer/maintenance external model requests; reservations before network; failures count; zero proxy automatic retries",
+    "missingUsage": "Do not treat missing usage as zero. Report full rows and paired complete subset.",
+    "primary": "Official resolved rate + observed total provider input tokens on comparable paired tasks",
+    "secondary": "Jointly solved paired token reduction, cached input, output, estimatecost, by-role application accounting, tool calls and runtime"
+  },
+  "cases": [
+    {
+      "instance_id": "marshmallow-code__marshmallow-1359",
+      "repo": "marshmallow-code/marshmallow",
+      "base_commit": "b40a0f4e33823e6d0f341f7e8684e359a99060d1",
+      "problem_statement": "3.0: DateTime fields cannot be used as inner field for List or Tuple fields\nBetween releases 3.0.0rc8 and 3.0.0rc9, `DateTime` fields have started throwing an error when being instantiated as inner fields of container fields like `List` or `Tuple`. The snippet below works in <=3.0.0rc8 and throws the error below in >=3.0.0rc9 (and, worryingly, 3.0.0):\r\n\r\n```python\r\nfrom marshmallow import fields, Schema\r\n\r\nclass MySchema(Schema):\r\n    times = fields.List(fields.DateTime())\r\n\r\ns = MySchema()\r\n```\r\n\r\nTraceback:\r\n```\r\nTraceback (most recent call last):\r\n  File \"test-mm.py\", line 8, in <module>\r\n    s = MySchema()\r\n  File \"/Users/victor/.pyenv/versions/marshmallow/lib/python3.6/site-packages/marshmallow/schema.py\", line 383, in __init__\r\n    self.fields = self._init_fields()\r\n  File \"/Users/victor/.pyenv/versions/marshmallow/lib/python3.6/site-packages/marshmallow/schema.py\", line 913, in _init_fields\r\n    self._bind_field(field_name, field_obj)\r\n  File \"/Users/victor/.pyenv/versions/marshmallow/lib/python3.6/site-packages/marshmallow/schema.py\", line 969, in _bind_field\r\n    field_obj._bind_to_schema(field_name, self)\r\n  File \"/Users/victor/.pyenv/versions/marshmallow/lib/python3.6/site-packages/marshmallow/fields.py\", line 636, in _bind_to_schema\r\n    self.inner._bind_to_schema(field_name, self)\r\n  File \"/Users/victor/.pyenv/versions/marshmallow/lib/python3.6/site-packages/marshmallow/fields.py\", line 1117, in _bind_to_schema\r\n    or getattr(schema.opts, self.SCHEMA_OPTS_VAR_NAME)\r\nAttributeError: 'List' object has no attribute 'opts'\r\n```\r\n\r\nIt seems like it's treating the parent field as a Schema without checking that it is indeed a schema, so the `schema.opts` statement fails as fields don't have an `opts` attribute.\n",
+      "image": "swebench/sweb.eval.x86_64.marshmallow-code_1776_marshmallow-1359:latest",
+      "version": "3.0",
+      "split": "dev",
+      "purpose": "development",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5227",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "2051e30b9b596e944524ccb787ed20f9f5be93e3",
+      "problem_statement": "Improve default logging format\nCurrently it is:\r\n\r\n> DEFAULT_LOG_FORMAT = \"%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s\"\r\n\r\nI think `name` (module name) would be very useful here, instead of just the base filename.\r\n\r\n(It might also be good to have the relative path there (maybe at the end), but it is usually still very long (but e.g. `$VIRTUAL_ENV` could be substituted therein))\r\n\r\nCurrently it would look like this:\r\n```\r\nutils.py                   114 DEBUG    (0.000) SELECT \"app_url\".\"id\", \"app_url\".\"created\", \"app_url\".\"url\" FROM \"app_url\" WHERE \"app_url\".\"id\" = 2; args=(2,)\r\nmultipart.py               604 DEBUG    Calling on_field_start with no data\r\n```\r\n\r\n\r\nUsing `DEFAULT_LOG_FORMAT = \"%(levelname)-8s %(name)s:%(filename)s:%(lineno)d %(message)s\"` instead:\r\n\r\n```\r\nDEBUG    django.db.backends:utils.py:114 (0.000) SELECT \"app_url\".\"id\", \"app_url\".\"created\", \"app_url\".\"url\" FROM \"app_url\" WHERE \"app_url\".\"id\" = 2; args=(2,)\r\nDEBUG    multipart.multipart:multipart.py:604 Calling on_field_start with no data\r\n```\n",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5227:latest",
+      "version": "4.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "full",
+        "pruned"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7373",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+      "problem_statement": "Incorrect caching of skipif/xfail string condition evaluation\nVersion: pytest 5.4.3, current master\r\n\r\npytest caches the evaluation of the string in e.g. `@pytest.mark.skipif(\"sys.platform == 'win32'\")`. The caching key is only the string itself (see `cached_eval` in `_pytest/mark/evaluate.py`). However, the evaluation also depends on the item's globals, so the caching can lead to incorrect results. Example:\r\n\r\n```py\r\n# test_module_1.py\r\nimport pytest\r\n\r\nskip = True\r\n\r\n@pytest.mark.skipif(\"skip\")\r\ndef test_should_skip():\r\n    assert False\r\n```\r\n\r\n```py\r\n# test_module_2.py\r\nimport pytest\r\n\r\nskip = False\r\n\r\n@pytest.mark.skipif(\"skip\")\r\ndef test_should_not_skip():\r\n    assert False\r\n```\r\n\r\nRunning `pytest test_module_1.py test_module_2.py`.\r\n\r\nExpected: `test_should_skip` is skipped, `test_should_not_skip` is not skipped.\r\n\r\nActual: both are skipped.\r\n\r\n---\r\n\r\nI think the most appropriate fix is to simply remove the caching, which I don't think is necessary really, and inline `cached_eval` into `MarkEvaluator._istrue`.\n",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7373:latest",
+      "version": "5.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "psf__requests-2674",
+      "repo": "psf/requests",
+      "base_commit": "0be38a0c37c59c4b66ce908731da15b401655113",
+      "problem_statement": "urllib3 exceptions passing through requests API\nI don't know if it's a design goal of requests to hide urllib3's exceptions and wrap them around requests.exceptions types.\n\n(If it's not IMHO it should be, but that's another discussion)\n\nIf it is, I have at least two of them passing through that I have to catch in addition to requests' exceptions. They are requests.packages.urllib3.exceptions.DecodeError and requests.packages.urllib3.exceptions.TimeoutError (this one I get when a proxy timeouts)\n\nThanks!\n\n",
+      "image": "swebench/sweb.eval.x86_64.psf_1776_requests-2674:latest",
+      "version": "2.7",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "full",
+        "pruned"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "psf__requests-2317",
+      "repo": "psf/requests",
+      "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+      "problem_statement": "method = builtin_str(method) problem\nIn requests/sessions.py is a command:\n\nmethod = builtin_str(method)\nConverts method from\nb’GET’\nto\n\"b'GET’\"\n\nWhich is the literal string, no longer a binary string.  When requests tries to use the method \"b'GET’”, it gets a 404 Not Found response.\n\nI am using python3.4 and python-neutronclient (2.3.9) with requests (2.4.3).  neutronclient is broken because it uses this \"args = utils.safe_encode_list(args)\" command which converts all the values to binary string, including method.\n\nI'm not sure if this is a bug with neutronclient or a bug with requests, but I'm starting here.  Seems if requests handled the method value being a binary string, we wouldn't have any problem.\n\nAlso, I tried in python2.6 and this bug doesn't exist there. Some difference between 2.6 and 3.4 makes this not work right.\n\n",
+      "image": "swebench/sweb.eval.x86_64.psf_1776_requests-2317:latest",
+      "version": "2.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+      "problem_statement": "tmpdir creation fails when the username contains illegal characters for directory names\n`tmpdir`, `tmpdir_factory` and `tmp_path_factory` rely on `getpass.getuser()` for determining the `basetemp` directory. I found that the user name returned by `getpass.getuser()` may return characters that are not allowed for directory names. This may lead to errors while creating the temporary directory.\r\n\r\nThe situation in which I reproduced this issue was while being logged in through an ssh connection into my Windows 10 x64 Enterprise version (1909) using an OpenSSH_for_Windows_7.7p1 server. In this configuration the command `python -c \"import getpass; print(getpass.getuser())\"` returns my domain username e.g. `contoso\\john_doe` instead of `john_doe` as when logged in regularly using a local session.\r\n\r\nWhen trying to create a temp directory in pytest through e.g. `tmpdir_factory.mktemp('foobar')` this fails with the following error message:\r\n```\r\nself = WindowsPath('C:/Users/john_doe/AppData/Local/Temp/pytest-of-contoso/john_doe')\r\nmode = 511, parents = False, exist_ok = True\r\n\r\n    def mkdir(self, mode=0o777, parents=False, exist_ok=False):\r\n        \"\"\"\r\n        Create a new directory at this given path.\r\n        \"\"\"\r\n        if self._closed:\r\n            self._raise_closed()\r\n        try:\r\n>           self._accessor.mkdir(self, mode)\r\nE           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\\\Users\\\\john_doe\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-contoso\\\\john_doe'\r\n\r\nC:\\Python38\\lib\\pathlib.py:1266: FileNotFoundError\r\n```\r\n\r\nI could also reproduce this without the complicated ssh/windows setup with pytest 6.2.2 using the following commands from a `cmd`:\r\n```bat\r\necho def test_tmpdir(tmpdir):>test_tmp.py\r\necho   pass>>test_tmp.py\r\nset LOGNAME=contoso\\john_doe\r\npy.test test_tmp.py\r\n```\r\n\r\nThanks for having a look at this!\n",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-8365:latest",
+      "version": "6.3",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "full",
+        "pruned"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10325",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "7bdc11e87c7d86dcc2a087eccb7a7c129a473415",
+      "problem_statement": "inherited-members should support more than one class\n**Is your feature request related to a problem? Please describe.**\r\nI have two situations:\r\n- A class inherits from multiple other classes. I want to document members from some of the base classes but ignore some of the base classes\r\n- A module contains several class definitions that inherit from different classes that should all be ignored (e.g., classes that inherit from list or set or tuple). I want to ignore members from list, set, and tuple while documenting all other inherited members in classes in the module.\r\n\r\n**Describe the solution you'd like**\r\nThe :inherited-members: option to automodule should accept a list of classes. If any of these classes are encountered as base classes when instantiating autoclass documentation, they should be ignored.\r\n\r\n**Describe alternatives you've considered**\r\nThe alternative is to not use automodule, but instead manually enumerate several autoclass blocks for a module. This only addresses the second bullet in the problem description and not the first. It is also tedious for modules containing many class definitions.\r\n\r\n\n",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-10325:latest",
+      "version": "5.0",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8506",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "e4bd3bd3ddd42c6642ff779a4f7381f219655c2c",
+      "problem_statement": "Sphinx 3.2 complains about option:: syntax that earlier versions accepted\nSphinx 3.2 complains about use of the option:: directive that earlier versions accepted without complaint.\r\n\r\nThe QEMU documentation includes this:\r\n```\r\n.. option:: [enable=]PATTERN\r\n\r\n   Immediately enable events matching *PATTERN*\r\n```\r\n\r\nas part of the documentation of the command line options of one of its programs. Earlier versions of Sphinx were fine with this, but Sphinx 3.2 complains:\r\n\r\n```\r\nWarning, treated as error:\r\n../../docs/qemu-option-trace.rst.inc:4:Malformed option description '[enable=]PATTERN', should look like \"opt\", \"-opt args\", \"--opt args\", \"/opt args\" or \"+opt args\"\r\n```\r\n\r\nSphinx ideally shouldn't change in ways that break the building of documentation that worked in older versions, because this makes it unworkably difficult to have documentation that builds with whatever the Linux distro's sphinx-build is.\r\n\r\nThe error message suggests that Sphinx has a very restrictive idea of what option syntax is; it would be better if it just accepted any string, because not all programs and OSes have option syntax that matches the limited list the error message indicates.\r\n\n",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8506:latest",
+      "version": "3.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "full",
+        "pruned"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8801",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "7ca279e33aebb60168d35e6be4ed059f4a68f2c1",
+      "problem_statement": "autodoc: The annotation only member in superclass is treated as \"undocumented\"\n**Describe the bug**\r\nautodoc: The annotation only member in superclass is treated as \"undocumented\".\r\n\r\n**To Reproduce**\r\n\r\n```\r\n# example.py\r\nclass Foo:\r\n    \"\"\"docstring\"\"\"\r\n    attr1: int  #: docstring\r\n\r\n\r\nclass Bar(Foo):\r\n    \"\"\"docstring\"\"\"\r\n    attr2: str  #: docstring\r\n```\r\n```\r\n# index.rst\r\n.. autoclass:: example.Bar\r\n   :members:\r\n   :inherited-members:\r\n```\r\n\r\n`Bar.attr1` is not documented. It will be shown if I give `:undoc-members:` option to the autoclass directive call. It seems the attribute is treated as undocumented.\r\n\r\n**Expected behavior**\r\nIt should be shown.\r\n\r\n**Your project**\r\nNo\r\n\r\n**Screenshots**\r\nNo\r\n\r\n**Environment info**\r\n- OS: Mac\r\n- Python version: 3.9.1\r\n- Sphinx version: HEAD of 3.x\r\n- Sphinx extensions: sphinx.ext.autodoc\r\n- Extra tools: No\r\n\r\n**Additional context**\r\nNo\r\n\n",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8801:latest",
+      "version": "3.5",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "repo": "pytest-dev/pytest",
+      "base_commit": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+      "problem_statement": "Display fixture scope with `pytest --fixtures`\nIt would be useful to show fixture scopes with `pytest --fixtures`; currently the only way to learn the scope of a fixture is look at the docs (when that is documented) or at the source code.\n",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5221:latest",
+      "version": "4.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "full",
+        "pruned"
+      ],
+      "requestLimit": 24
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8435",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "5d8d6275a54f2c5fb72b82383b5712c22d337634",
+      "problem_statement": "autodoc_type_aliases does not effect to variables and attributes\n**Describe the bug**\r\nautodoc_type_aliases does not effect to variables and attributes\r\n\r\n**To Reproduce**\r\n\r\n```\r\n# example.py\r\nfrom __future__ import annotations\r\n\r\n\r\n#: blah blah blah\r\nvar: String\r\n\r\n\r\nclass MyString:\r\n    \"mystring\"\r\n\r\n    #: blah blah blah\r\n    var: String\r\n```\r\n```\r\n# index.rst\r\n.. automodule:: example\r\n   :members:\r\n   :undoc-members:\r\n```\r\n```\r\n# conf.py\r\nautodoc_type_aliases = {\r\n    'String': 'example.MyString'\r\n}\r\n```\r\n\r\n**Expected behavior**\r\n`autodoc_type_aliases` should be applied to `example.var` and `example.MyString.var`.\r\n\r\n**Your project**\r\nN/A\r\n\r\n**Screenshots**\r\nN/A\r\n\r\n**Environment info**\r\n- OS: Mac\r\n- Python version: 3.9.0\r\n- Sphinx version: HEAD of 3.x branch\r\n- Sphinx extensions: sphinx.ext.autodoc\r\n- Extra tools: Nothing\r\n\r\n**Additional context**\r\nN/A\n",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8435:latest",
+      "version": "3.4",
+      "split": "test",
+      "purpose": "formal",
+      "arms": [
+        "pruned",
+        "full"
+      ],
+      "requestLimit": 24
+    }
+  ],
+  "protocolRevision": {
+    "reason": "Before formal: development quota12 exhausted; SSE final receipt bookkeeping fixed; Git safe-directory environment fixed; standard English task/delegation protocol avoids existing Chinese scoped-prohibition readonly misclassification without changing product TaskGraph or tool-pruning algorithms.",
+    "priorRuns": [
+      {
+        "runId": "swe-tools-20261117-v1",
+        "ledgerSha256": "e84c4916cc154aa9fff8c27f7dd626206e14a8cd4b8b90324b005cbb01e1e378",
+        "reservedRequests": 48
+      }
+    ],
+    "priorSpent": 48,
+    "formalSelection": "First 10 of the previously frozen 20; no formal model outcomes existed",
+    "developmentSelection": "Reuse known official-grader-valid marshmallow development fixture; earlier developer failures retained"
+  },
+  "crossRunBudget": {
+    "authorizedNewTotal": 600,
+    "priorRuns": [
+      {
+        "runId": "swe-tools-20261117-v1",
+        "ledgerSha256": "e84c4916cc154aa9fff8c27f7dd626206e14a8cd4b8b90324b005cbb01e1e378",
+        "reservedRequests": 48
+      }
+    ],
+    "priorReservedRequests": 48,
+    "remainingThisRun": 552
+  }
+}

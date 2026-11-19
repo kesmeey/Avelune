@@ -11,7 +11,7 @@ if (!lock) {
 }
 try {
   await stopProjectProcesses(root);
-  console.log("PA 主服务与 Telegram 桥接均已停止；未操作 QQbot 或其他项目。");
+  console.log("PA 主服务已停止；未操作其他项目。");
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;

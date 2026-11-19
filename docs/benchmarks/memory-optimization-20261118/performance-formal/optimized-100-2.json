@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "arm": "optimized",
+  "size": 100,
+  "block": 2,
+  "datasetSha256": "70e7d575b93e1e0c544386ceeee74df7c24172a8f1734b2bf82182d9bc9972b4",
+  "planSha256": "be558db14b8ece68513ebbde487b8802ee49c5b2af8833bf232d79ad5146c91d",
+  "groups": 60,
+  "items": 180,
+  "sourceRoot": "D:\\gal\\personal-agent-memory-optimization-20261118",
+  "sourceManifest": {
+    "src/application-errors.ts": "ed8971412e5ee45587eb5771b2e18e5149550946e36c7bcfdac372671876d905",
+    "src/database.ts": "0f0dac542627ad218c654c4be9f281fee33bbd1f7f42c8fedd0e8121d293181b",
+    "src/embedding-service.ts": "23f2ffe769e5f82720493b2d3bfd16b6a3bc0e710feb53033258816540c417e1",
+    "src/embedding-worker.ts": "e6a6816137b1fac860cd307510a0826451ce76dc03b7e5749b138757d66493b3",
+    "src/memory-extraction-context.ts": "654fd185cb21fc00effa1da23ae560e5f59f37ab60aa2435ed469266b346d4ac",
+    "src/memory-index.ts": "c9d41ca67eb0c870a6d42e5dcf8b264abef912e670b1a7681e8d1d42de51334a",
+    "src/memory-maintenance.ts": "5b8445562d0697d5b8695640cf57eb1a9c348ab5eaa28db3e6b631a5be94fe72",
+    "src/memory-ranking.ts": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d",
+    "src/memory-service.ts": "48985477a785d7de858a287cf8cd5d18fca640d170665aa2459a54984f67d8c4",
+    "src/memory-timeline.ts": "f694965cb27f3b754050364fc5154848467df4366d893c7cb5eaa41e516f5aed",
+    "src/memory-tool-schema.ts": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528",
+    "src/policy.ts": "1b802f175ceab13d6a5b085a1fbdcb97d2ae672bdac667b50d976d9e96febe04",
+    "src/preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+    "src/tool-http.ts": "560fc438692b8a48933d0d3bd484009df5755535d4b5c16039be22d1eeff280b"
+  },
+  "sourceUnchanged": true,
+  "artifactsUnchanged": true,
+  "scriptSha256": "c6ad22d9a66b38c414521a82f8719e399f53b45d858e1d8c0afc70cf5de45dcc",
+  "vectorFileSha256": "818e99952d6b4c23c512ae88a429d679634034992981bf326382795a606378b2",
+  "corpusSha256": "3cf941bedbc0c04de7072140ccb48ed044f5d96a4e020ea62022eeb76f1973a0",
+  "model": "Xenova/bge-small-zh-v1.5",
+  "modelRevision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "vectorPreparationMs": 1721.8534,
+  "seedingMs": 72.35759999999999,
+  "firstSearchMs": 304.62000000000006,
+  "warmupQueries": 12,
+  "measuredQueries": 24,
+  "warmMilliseconds": {
+    "n": 24,
+    "p50": 4.427000000000021,
+    "p95": 5.775200000000041,
+    "min": 3.3120999999999867,
+    "max": 8.496499999999969,
+    "mean": 4.478200000000001
+  },
+  "rows": [
+    {
+      "round": 0,
+      "queryIndex": 0,
+      "latencyMs": 3.888400000000047,
+      "results": [
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 1,
+      "latencyMs": 3.7241000000000213,
+      "results": [
+        {
+          "ref": 1,
+          "body": "提醒时间统一采用 Asia/Shanghai 时区",
+          "version": 1
+        },
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 2,
+      "latencyMs": 3.804399999999987,
+      "results": [
+        {
+          "ref": 2,
+          "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+          "version": 1
+        },
+        {
+          "ref": 11,
+          "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 3,
+      "latencyMs": 4.752099999999928,
+      "results": [
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 22,
+          "body": "归档条目 1010：文档资源 archive/item-1010.md 使用分类 10，归属资料组 10，数据校验批次 9010。",
+          "version": 1
+        },
+        {
+          "ref": 32,
+          "body": "归档条目 1020：文档资源 archive/item-1020.md 使用分类 20，归属资料组 20，数据校验批次 9020。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 4,
+      "latencyMs": 3.6120999999999412,
+      "results": [
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        },
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 5,
+      "latencyMs": 3.5486000000000786,
+      "results": [
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 29,
+          "body": "归档条目 1017：文档资源 archive/item-1017.md 使用分类 17，归属资料组 17，数据校验批次 9017。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 6,
+      "latencyMs": 3.8052000000000135,
+      "results": [
+        {
+          "ref": 6,
+          "body": "生成面向客户的报告时使用简体中文",
+          "version": 1
+        },
+        {
+          "ref": 80,
+          "body": "归档条目 1068：文档资源 archive/item-1068.md 使用分类 31，归属资料组 22，数据校验批次 9068。",
+          "version": 1
+        },
+        {
+          "ref": 13,
+          "body": "归档条目 1001：文档资源 archive/item-1001.md 使用分类 1，归属资料组 1，数据校验批次 9001。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 7,
+      "latencyMs": 5.188600000000065,
+      "results": [
+        {
+          "ref": 7,
+          "body": "结算服务的值班负责人是周宁",
+          "version": 1
+        },
+        {
+          "ref": 77,
+          "body": "归档条目 1065：文档资源 archive/item-1065.md 使用分类 28，归属资料组 19，数据校验批次 9065。",
+          "version": 1
+        },
+        {
+          "ref": 18,
+          "body": "归档条目 1006：文档资源 archive/item-1006.md 使用分类 6，归属资料组 6，数据校验批次 9006。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 8,
+      "latencyMs": 4.427000000000021,
+      "results": [
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 85,
+          "body": "归档条目 1073：文档资源 archive/item-1073.md 使用分类 36，归属资料组 4，数据校验批次 9073。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 9,
+      "latencyMs": 3.685699999999997,
+      "results": [
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 9,
+          "body": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 10,
+      "latencyMs": 4.619100000000003,
+      "results": [
+        {
+          "ref": 10,
+          "body": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "queryIndex": 11,
+      "latencyMs": 4.941599999999994,
+      "results": [
+        {
+          "ref": 11,
+          "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+          "version": 1
+        },
+        {
+          "ref": 2,
+          "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+          "version": 1
+        },
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 0,
+      "latencyMs": 4.477899999999977,
+      "results": [
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 1,
+      "latencyMs": 4.557900000000018,
+      "results": [
+        {
+          "ref": 1,
+          "body": "提醒时间统一采用 Asia/Shanghai 时区",
+          "version": 1
+        },
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 2,
+      "latencyMs": 5.775200000000041,
+      "results": [
+        {
+          "ref": 2,
+          "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+          "version": 1
+        },
+        {
+          "ref": 11,
+          "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 3,
+      "latencyMs": 4.596400000000017,
+      "results": [
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 22,
+          "body": "归档条目 1010：文档资源 archive/item-1010.md 使用分类 10，归属资料组 10，数据校验批次 9010。",
+          "version": 1
+        },
+        {
+          "ref": 32,
+          "body": "归档条目 1020：文档资源 archive/item-1020.md 使用分类 20，归属资料组 20，数据校验批次 9020。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 4,
+      "latencyMs": 4.37639999999999,
+      "results": [
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        },
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 5,
+      "latencyMs": 4.621399999999994,
+      "results": [
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        },
+        {
+          "ref": 3,
+          "body": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "version": 1
+        },
+        {
+          "ref": 29,
+          "body": "归档条目 1017：文档资源 archive/item-1017.md 使用分类 17，归属资料组 17，数据校验批次 9017。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 6,
+      "latencyMs": 8.496499999999969,
+      "results": [
+        {
+          "ref": 6,
+          "body": "生成面向客户的报告时使用简体中文",
+          "version": 1
+        },
+        {
+          "ref": 80,
+          "body": "归档条目 1068：文档资源 archive/item-1068.md 使用分类 31，归属资料组 22，数据校验批次 9068。",
+          "version": 1
+        },
+        {
+          "ref": 13,
+          "body": "归档条目 1001：文档资源 archive/item-1001.md 使用分类 1，归属资料组 1，数据校验批次 9001。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 7,
+      "latencyMs": 4.6059999999999945,
+      "results": [
+        {
+          "ref": 7,
+          "body": "结算服务的值班负责人是周宁",
+          "version": 1
+        },
+        {
+          "ref": 77,
+          "body": "归档条目 1065：文档资源 archive/item-1065.md 使用分类 28，归属资料组 19，数据校验批次 9065。",
+          "version": 1
+        },
+        {
+          "ref": 18,
+          "body": "归档条目 1006：文档资源 archive/item-1006.md 使用分类 6，归属资料组 6，数据校验批次 9006。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 8,
+      "latencyMs": 4.466800000000035,
+      "results": [
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 85,
+          "body": "归档条目 1073：文档资源 archive/item-1073.md 使用分类 36，归属资料组 4，数据校验批次 9073。",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 9,
+      "latencyMs": 3.788699999999949,
+      "results": [
+        {
+          "ref": 5,
+          "body": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 9,
+          "body": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 10,
+      "latencyMs": 3.3120999999999867,
+      "results": [
+        {
+          "ref": 10,
+          "body": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+          "version": 1
+        },
+        {
+          "ref": 4,
+          "body": "取消前台会话会保留独立运行的后台任务",
+          "version": 1
+        },
+        {
+          "ref": 8,
+          "body": "单次后台作业最多调用模型二十四次，包括重试",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "queryIndex": 11,
+      "latencyMs": 4.404599999999959,
+      "results": [
+        {
+          "ref": 11,
+          "body": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+          "version": 1
+        },
+        {
+          "ref": 2,
+          "body": "合并代码之前必须由独立 reviewer 运行验收测试",
+          "version": 1
+        },
+        {
+          "ref": 0,
+          "body": "审计日志在本地保留三十天，之后自动清理",
+          "version": 1
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-14400F",
+    "logicalCpus": 16
+  },
+  "paidRequests": 0
+}

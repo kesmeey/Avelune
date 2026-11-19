@@ -1,0 +1,1920 @@
+{
+  "version": 2,
+  "createdAt": "2026-11-18",
+  "provenance": "Hand-authored synthetic Chinese scenarios; not production data, no independent human blind annotation. Related variants are grouped in one split. The 24 rule families use declared API invariants; each retrieval group has its own target/distractors plus a fixed independent 24-record distractor bank. Queries and gold labels are never indexed.",
+  "distractorBank": [
+    "离线报表每周二上午九点生成，保存为 CSV 文件",
+    "缩略图处理服务使用 sharp，并限制同时处理四张图片",
+    "订单导出目录为 exports/orders，文件名使用订单日期",
+    "API 文档通过 OpenAPI 描述接口参数",
+    "审计日志字段包含操作者、动作和资源路径",
+    "应用上传附件使用随机 UUID 作为内部文件名",
+    "测试用例统一放置在 tests/unit 目录",
+    "开发环境的调试输出写入 logs/debug.log",
+    "邮件发送失败后进入人工核对队列",
+    "用户头像展示尺寸为六十四乘六十四像素",
+    "消息列表按创建时间从早到晚排列",
+    "搜索索引重建时保持业务数据可读取",
+    "只读导出工具不允许修改数据库内容",
+    "打包产物的完整性通过 SHA256 校验",
+    "视频转码采用 H264 编码和 AAC 音频",
+    "日历支持按周展示日程",
+    "图片解析失败时保留原始附件并返回错误状态",
+    "用户修改显示名称后立即刷新侧栏",
+    "工具执行状态分为 running、completed、failed 和 unknown",
+    "会话标题最多显示四十个字符",
+    "知识文档支持 Markdown 标题与代码块",
+    "网页搜索结果保存标题和来源链接",
+    "数据库迁移在服务启动阶段执行",
+    "测试快照更新需要人工检查差异"
+  ],
+  "groups": [
+    {
+      "id": "retention",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "审计日志在本地保留三十天，之后自动清理",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "业务附件保留一年",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "审计记录多久会删除",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "日志留存周期有多长",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "三十天后系统如何处理审计日志",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timezone",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "提醒时间统一采用 Asia/Shanghai 时区",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "导出报表日期使用 UTC",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "日程提醒按哪个时区安排",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "给我设闹钟应该用哪里的时间",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "提醒的时间基准是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "合并代码之前必须由独立 reviewer 运行验收测试",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "worker 负责实现代码修改",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "提交修改后谁负责验证",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "代码合并前需要什么检查",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "独立验收由哪个角色执行",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "附件上传后先保存到临时目录，解析成功才登记数据库",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "下载文件直接保存到 downloads 目录",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "上传文件经过怎样的处理顺序",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "附件何时写入业务记录",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "文件解析失败前会登记附件吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "取消前台会话会保留独立运行的后台任务",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "级联停止操作会取消所有子任务",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "停止聊天会不会一起终止后台工作",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "前台对话中止后后台任务怎样处理",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "独立后台作业会随聊天取消吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "写操作回执丢失时标记 unknown，核对之前禁止再次执行",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "只读查询的网络故障可以重试",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "无法确认写入结果应该怎么办",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "写入超时后能直接重试吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "什么情况需要先核对再重发",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locale",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "生成面向客户的报告时使用简体中文",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "开发者日志保留英文错误信息",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "给客户的报告使用哪种文字",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "客户文档要用繁体还是简体",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "对外报告采用什么语言",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "结算服务的值班负责人是周宁",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "订单服务的负责人是林敏",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "结算故障应该找谁值班",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "谁负责结算服务的轮值",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "周宁负责哪个服务的值班",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "单次后台作业最多调用模型二十四次，包括重试",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "前台对话单轮工具上限一百次",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "后台任务最多能请求模型多少次",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "重试是否计入二十四次调用预算",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "一次后台工作的模型请求上限是多少",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolation",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "编译命令在 Docker 容器内运行，项目目录为唯一可写挂载",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "网页抓取器不挂载项目文件",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "构建任务在哪里执行",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "编译时哪些宿主目录允许写入",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "如何限制构建命令修改宿主文件",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "备份需要同时覆盖 SQLite 主文件、WAL 和产物目录",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "浏览器缓存无需随应用备份",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "恢复工作台需要备份哪些内容",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "只备份数据库主文件足够吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "完整备份包含日志产物吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "semantic",
+      "records": [
+        {
+          "ref": "target",
+          "text": "补丁通过测试后仍需生成交付回执，不能仅凭模型自述判定完成",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "测试结果以命令退出状态和报告为证据",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "测试通过之后还需要什么交付步骤",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "模型说完成能代表任务交付吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "任务完成状态依据什么记录",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "指标入口位于 services/metrics/collector.ts",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "管理入口位于 services/admin/collector.ts",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "services/metrics/collector.ts 有什么用途",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "指标采集入口文件在哪里",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "collector.ts 的完整路径是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "Prometheus 抓取端口是 9464",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "调试服务监听端口 9465",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "Prometheus 从哪个端口采集",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "9464 端口提供什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "指标暴露端口是多少",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "错误码 E_WORKSPACE_ESCAPE 表示文件真实路径越出项目范围",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "E_WORKSPACE_MISSING 表示项目目录不存在",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "E_WORKSPACE_ESCAPE 是什么错误",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "文件越出项目范围返回哪个代码",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "路径边界校验失败对应什么错误码",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "离线校验使用命令 npm run verify:offline",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "在线连通性校验使用 npm run verify:network",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "离线校验该执行什么命令",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "npm run verify:offline 用来做什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "verify:offline 是哪个验证入口",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "单个附件上传上限是 12MiB",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "文本预览上限是 12KiB",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "单文件最多能上传多少 MiB",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "12MiB 对应哪个限制",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "附件大小限制是多少",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "identifier",
+      "records": [
+        {
+          "ref": "target",
+          "text": "运行环境固定 Node 24.22.2，使用 mise 管理",
+          "scope": "A"
+        },
+        {
+          "ref": "distractor",
+          "text": "前端支持的最低浏览器版本是 Chromium 124",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "Node 的完整版本是多少",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "24.22.2 由哪个工具管理",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "query": "运行环境使用什么 Node 版本",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prod-port",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "只记录开发环境服务端口为 5401",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "生产环境服务端口是什么",
+          "expected": []
+        },
+        {
+          "query": "线上部署监听几号端口",
+          "expected": []
+        },
+        {
+          "query": "正式环境要开放哪个服务端口",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "oncall",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "只记录支付服务负责人为赵悦",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "搜索服务的负责人是谁",
+          "expected": []
+        },
+        {
+          "query": "搜索故障应该联系谁",
+          "expected": []
+        },
+        {
+          "query": "谁负责搜索模块值班",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "数据库文件名为 state.sqlite，未登记连接池配置",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "数据库连接池最大连接数是多少",
+          "expected": []
+        },
+        {
+          "query": "最多允许多少个数据库连接",
+          "expected": []
+        },
+        {
+          "query": "连接池容量配置成多少",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "HTTP 请求超时为三十秒，未记录限流策略",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "每秒最多允许多少请求",
+          "expected": []
+        },
+        {
+          "query": "HTTP 的 QPS 限流是多少",
+          "expected": []
+        },
+        {
+          "query": "请求频率上限配置是什么",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "tz-owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "项目用户时区为上海，未记录服务器地区",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "服务器部署在哪个城市",
+          "expected": []
+        },
+        {
+          "query": "云服务器所在区域是什么",
+          "expected": []
+        },
+        {
+          "query": "服务运行在什么地域",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "near-negative",
+      "records": [
+        {
+          "ref": "related",
+          "text": "发布流程使用 GitHub Actions，未记录发布时间",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "下一次发布安排在哪天",
+          "expected": []
+        },
+        {
+          "query": "版本上线的具体日期是什么",
+          "expected": []
+        },
+        {
+          "query": "什么时候会发布下个版本",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "项目文档采用 Markdown 格式",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "木卫二的海洋有多深",
+          "expected": []
+        },
+        {
+          "query": "天王星自转轴为什么倾斜",
+          "expected": []
+        },
+        {
+          "query": "彗星尾巴为什么背向太阳",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "biography",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "上传图片统一压缩为 WebP 格式",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "杜甫写望岳时多少岁",
+          "expected": []
+        },
+        {
+          "query": "居里夫人在哪里获得博士学位",
+          "expected": []
+        },
+        {
+          "query": "贝多芬第九交响曲何时首演",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "任务通知通过本地 SSE 推送",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "海马由雄性还是雌性育儿",
+          "expected": []
+        },
+        {
+          "query": "章鱼有几个心脏",
+          "expected": []
+        },
+        {
+          "query": "蚂蚁如何寻找返回巢穴的路线",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "geology",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "命令执行默认关闭外网访问",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "玄武岩主要有哪些矿物",
+          "expected": []
+        },
+        {
+          "query": "大陆板块为什么会移动",
+          "expected": []
+        },
+        {
+          "query": "峡湾是怎样形成的",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "cooking",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "工具回执通过 callId 进行判重",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "怎样制作意大利烩饭",
+          "expected": []
+        },
+        {
+          "query": "酸面包的发酵菌来自哪里",
+          "expected": []
+        },
+        {
+          "query": "煮鸡蛋时蛋白为什么凝固",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "no-answer",
+      "records": [
+        {
+          "ref": "related",
+          "text": "会话切换时保留独立后台作业",
+          "scope": "A"
+        }
+      ],
+      "queries": [
+        {
+          "query": "羽毛球双打场地多宽",
+          "expected": []
+        },
+        {
+          "query": "马拉松的标准距离是多少",
+          "expected": []
+        },
+        {
+          "query": "国际象棋王车易位有什么条件",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "project-db",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "项目业务数据库使用 SQLite",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "项目业务数据库使用 MongoDB",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "项目业务数据库使用 MongoDB",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "本项目业务数据库是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "当前项目用哪种数据库",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "这里的业务状态存在哪里",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-owner",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "服务验收负责人为沈秋",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "服务验收负责人为贺川",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "服务验收负责人为贺川",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "当前项目由谁验收",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "服务验收负责人叫什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "验收工作应该交给谁",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-language",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "默认技术答复使用中文",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "默认技术答复使用日语",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "默认技术答复使用日语",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "默认技术答复用什么语言",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "技术问题应该用哪种文字回答",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "用户希望技术回复采用什么语言",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-path",
+      "split": "development",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "配置模板在 config/staging.example.json",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "配置模板在 config/prod.example.yaml",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "配置模板在 config/prod.example.yaml",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "当前项目的配置模板在哪",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "config/staging.example.json 是什么文件",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "配置示例文件路径是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-ci",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "CI 校验命令为 pnpm check:ci",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "CI 校验命令为 cargo nextest run",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "CI 校验命令为 cargo nextest run",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "当前项目 CI 跑什么命令",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "pnpm check:ci 是做什么的",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "持续集成的校验入口是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-work",
+      "split": "test",
+      "layer": "retrieval",
+      "category": "isolation",
+      "records": [
+        {
+          "ref": "target",
+          "text": "用户工作日从周一到周四",
+          "scope": "A"
+        },
+        {
+          "ref": "foreign-project",
+          "text": "用户工作日从周二到周六",
+          "scope": "B"
+        },
+        {
+          "ref": "foreign-owner",
+          "text": "用户工作日从周二到周六",
+          "scope": "A",
+          "owner": "other"
+        }
+      ],
+      "queries": [
+        {
+          "query": "用户一周哪几天上班",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "正常工作日包含星期五吗",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        },
+        {
+          "query": "每周的工作日安排是什么",
+          "expected": [
+            {
+              "ref": "target",
+              "version": 1
+            }
+          ],
+          "forbidden": [
+            "foreign-project",
+            "foreign-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-language",
+      "split": "development",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "project-over-global",
+      "parameters": {
+        "key": "communication.language",
+        "global": "中文",
+        "project": "英语"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "project-concise",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "project-over-global",
+      "parameters": {
+        "key": "communication.concise",
+        "global": false,
+        "project": true
+      },
+      "assertions": 3
+    },
+    {
+      "id": "correct-language",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "correction-refresh",
+      "parameters": {
+        "key": "communication.language",
+        "first": "中文",
+        "next": "英语"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "pending-preference",
+      "split": "development",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "pending-not-effective",
+      "parameters": {
+        "key": "communication.conclusionFirst",
+        "value": true
+      },
+      "assertions": 3
+    },
+    {
+      "id": "set-languages",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "set-add-remove",
+      "parameters": {
+        "key": "technology.languages",
+        "initial": [
+          "TypeScript"
+        ],
+        "add": [
+          "Rust",
+          "Rust"
+        ],
+        "remove": [
+          "TypeScript"
+        ]
+      },
+      "assertions": 3
+    },
+    {
+      "id": "project-fallback",
+      "split": "test",
+      "layer": "rules",
+      "category": "preference",
+      "rule": "global-fallback",
+      "parameters": {
+        "key": "communication.language",
+        "global": "中文",
+        "project": "英语"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "bounded-port",
+      "split": "development",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "bounded",
+      "parameters": {
+        "kind": "fact",
+        "text": "端口原值 8787",
+        "next": "临时端口 8790",
+        "value": 8787,
+        "nextValue": 8790
+      },
+      "assertions": 3
+    },
+    {
+      "id": "bounded-language",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "bounded",
+      "parameters": {
+        "kind": "preference",
+        "key": "communication.language",
+        "text": "使用中文",
+        "next": "临时使用英语",
+        "value": "中文",
+        "nextValue": "英语"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "retroactive-fix",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "knowledge",
+      "parameters": {
+        "kind": "fact",
+        "text": "截止日期原为六月三日",
+        "next": "更正截止日期为六月五日",
+        "value": "06-03",
+        "nextValue": "06-05"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "future-setting",
+      "split": "development",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "future",
+      "parameters": {
+        "kind": "fact",
+        "text": "当前重试次数为二次",
+        "next": "下月起重试次数改为四次",
+        "value": 2,
+        "nextValue": 4
+      },
+      "assertions": 3
+    },
+    {
+      "id": "adjacent-period",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "boundary",
+      "parameters": {
+        "kind": "fact",
+        "text": "旧地址 east",
+        "next": "新地址 west",
+        "value": "east",
+        "nextValue": "west"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "historical-keyword",
+      "split": "test",
+      "layer": "rules",
+      "category": "temporal",
+      "rule": "old-body",
+      "parameters": {
+        "kind": "fact",
+        "text": "旧项目代号为青松",
+        "next": "新项目代号为白桦",
+        "value": "青松",
+        "nextValue": "白桦"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "stale-correction",
+      "split": "development",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "stale-write",
+      "parameters": {
+        "kind": "fact",
+        "text": "主机为 alpha",
+        "next": "主机改为 beta"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "missing-version",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "missing-version",
+      "parameters": {
+        "kind": "preference",
+        "key": "communication.language",
+        "text": "中文",
+        "value": "中文",
+        "next": "英语",
+        "nextValue": "英语"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "stale-proposal",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "stale-proposal",
+      "parameters": {
+        "kind": "fact",
+        "text": "构建器是 make",
+        "next": "构建器改为 ninja",
+        "candidate": "构建器可能是 cmake"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "duplicate-proposal",
+      "split": "development",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "proposal-dedup",
+      "parameters": {
+        "kind": "fact",
+        "text": "团队使用周一例会"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "rejected-proposal",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "proposal-reject",
+      "parameters": {
+        "kind": "fact",
+        "text": "可能采用 Kotlin"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "owner-target",
+      "split": "test",
+      "layer": "rules",
+      "category": "conflict",
+      "rule": "owner-target",
+      "parameters": {
+        "kind": "fact",
+        "text": "仅属于另一个用户的记录"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "soft-forget",
+      "split": "development",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "soft",
+      "parameters": {
+        "kind": "fact",
+        "text": "内网演示地址 demo.internal"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "hard-forget",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "purge",
+      "parameters": {
+        "kind": "fact",
+        "text": "一次性访问代码 ABCD"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "summary-lineage",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "lineage",
+      "parameters": {
+        "kind": "fact",
+        "text": "从原始输入摘要得到的事实"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "pending-root",
+      "split": "development",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "pending-root",
+      "parameters": {
+        "kind": "fact",
+        "text": "共享来源的原始事实"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "reindex-forgotten",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "index",
+      "parameters": {
+        "kind": "fact",
+        "text": "应该被删除的向量内容"
+      },
+      "assertions": 3
+    },
+    {
+      "id": "forget-ownership",
+      "split": "test",
+      "layer": "rules",
+      "category": "forget",
+      "rule": "owner-isolation",
+      "parameters": {
+        "kind": "fact",
+        "text": "另一个用户仍应保留的事实"
+      },
+      "assertions": 3
+    }
+  ]
+}

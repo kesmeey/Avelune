@@ -1,0 +1,2286 @@
+{
+  "runId": "token-efficiency-20261117-v1",
+  "state": "finished_all_selected",
+  "auditPassed": true,
+  "issues": [],
+  "knownDevelopmentTasksNotIndependentHoldout": true,
+  "budget": {
+    "authorizedTotal": 600,
+    "priorRequests": 480,
+    "supplementalRequests": 92,
+    "cumulativeRequests": 572,
+    "remaining": 28
+  },
+  "allProvider": {
+    "reservations": 92,
+    "byStatus": {
+      "completed": 92
+    },
+    "returnedModels": {
+      "deepseek-flash": 92
+    },
+    "completed": 92,
+    "inputComplete": true,
+    "outputComplete": true,
+    "cacheComplete": true,
+    "cacheConsistent": true,
+    "inputTokens": 831906,
+    "outputTokens": 13784,
+    "cachedInputTokens": 766464,
+    "estimatedUsd": 0.040772183999999996,
+    "missingOrUnsettledInputRequests": 0,
+    "missingOrUnsettledOutputRequests": 0,
+    "missingOrUnsettledCacheRequests": 0,
+    "knownReceiptLowerBound": {
+      "inputTokens": 831906,
+      "cachedInputTokens": 766464,
+      "outputTokens": 13784
+    },
+    "pricingSource": "Application model configuration; estimate, not provider invoice"
+  },
+  "groups": {
+    "baseline": {
+      "assigned": 2,
+      "officiallyGraded": 2,
+      "resolved": 2,
+      "appTimeouts": 0,
+      "appSelfReportedPassed": 0,
+      "provider": {
+        "reservations": 48,
+        "byStatus": {
+          "completed": 48
+        },
+        "returnedModels": {
+          "deepseek-flash": 48
+        },
+        "completed": 48,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 457791,
+        "outputTokens": 7226,
+        "cachedInputTokens": 421504,
+        "estimatedUsd": 0.022086324,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 457791,
+          "cachedInputTokens": 421504,
+          "outputTokens": 7226
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 9,
+          "byStatus": {
+            "completed": 9
+          },
+          "returnedModels": {
+            "deepseek-flash": 9
+          },
+          "completed": 9,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 76408,
+          "outputTokens": 2045,
+          "cachedInputTokens": 72576,
+          "estimatedUsd": 0.004039056,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 76408,
+            "cachedInputTokens": 72576,
+            "outputTokens": 2045
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 9,
+          "requestsWithApplicationRequestId": 9,
+          "schemaBytes": {
+            "knownRequests": 9,
+            "total": 171468,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 9
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 9
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 9
+          }
+        },
+        "worker": {
+          "reservations": 33,
+          "byStatus": {
+            "completed": 33
+          },
+          "returnedModels": {
+            "deepseek-flash": 33
+          },
+          "completed": 33,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 360291,
+          "outputTokens": 4736,
+          "cachedInputTokens": 333824,
+          "estimatedUsd": 0.015626243999999997,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 360291,
+            "cachedInputTokens": 333824,
+            "outputTokens": 4736
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 33,
+          "requestsWithApplicationRequestId": 33,
+          "schemaBytes": {
+            "knownRequests": 33,
+            "total": 144540,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 33
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 33
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 33
+          }
+        },
+        "maintenance": {
+          "reservations": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "returnedModels": {
+            "deepseek-flash": 2
+          },
+          "completed": 2,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 2251,
+          "outputTokens": 2,
+          "cachedInputTokens": 768,
+          "estimatedUsd": 0.00045190799999999994,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 2251,
+            "cachedInputTokens": 768,
+            "outputTokens": 2
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 2,
+          "requestsWithApplicationRequestId": 2,
+          "schemaBytes": {
+            "knownRequests": 2,
+            "total": 4,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 2
+          },
+          "offeredToolSetHistogram": {
+            "[]": 2
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 2
+          }
+        },
+        "reviewer": {
+          "reservations": 4,
+          "byStatus": {
+            "completed": 4
+          },
+          "returnedModels": {
+            "deepseek-flash": 4
+          },
+          "completed": 4,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 18841,
+          "outputTokens": 443,
+          "cachedInputTokens": 14336,
+          "estimatedUsd": 0.001969116,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 18841,
+            "cachedInputTokens": 14336,
+            "outputTokens": 443
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 4,
+          "requestsWithApplicationRequestId": 4,
+          "schemaBytes": {
+            "knownRequests": 4,
+            "total": 11888,
+            "minimum": 2972,
+            "maximum": 2972
+          },
+          "schemaByteLengthHistogram": {
+            "2972": 4
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"memory_explain\",\"read\",\"recall\"]": 4
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"memory_explain\",\"read\",\"recall\"],\"schemaBytes\":2972}": 4
+          }
+        }
+      }
+    },
+    "optimized": {
+      "assigned": 2,
+      "officiallyGraded": 2,
+      "resolved": 2,
+      "appTimeouts": 1,
+      "appSelfReportedPassed": 0,
+      "provider": {
+        "reservations": 44,
+        "byStatus": {
+          "completed": 44
+        },
+        "returnedModels": {
+          "deepseek-flash": 44
+        },
+        "completed": 44,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 374115,
+        "outputTokens": 6558,
+        "cachedInputTokens": 344960,
+        "estimatedUsd": 0.018685860000000002,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 374115,
+          "cachedInputTokens": 344960,
+          "outputTokens": 6558
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 10,
+          "byStatus": {
+            "completed": 10
+          },
+          "returnedModels": {
+            "deepseek-flash": 10
+          },
+          "completed": 10,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 87931,
+          "outputTokens": 2219,
+          "cachedInputTokens": 83072,
+          "estimatedUsd": 0.004618932,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 87931,
+            "cachedInputTokens": 83072,
+            "outputTokens": 2219
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 10,
+          "requestsWithApplicationRequestId": 10,
+          "schemaBytes": {
+            "knownRequests": 10,
+            "total": 190520,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 10
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 10
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 10
+          }
+        },
+        "worker": {
+          "reservations": 32,
+          "byStatus": {
+            "completed": 32
+          },
+          "returnedModels": {
+            "deepseek-flash": 32
+          },
+          "completed": 32,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 283935,
+          "outputTokens": 4337,
+          "cachedInputTokens": 261120,
+          "estimatedUsd": 0.013615619999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 283935,
+            "cachedInputTokens": 261120,
+            "outputTokens": 4337
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 32,
+          "requestsWithApplicationRequestId": 32,
+          "schemaBytes": {
+            "knownRequests": 32,
+            "total": 140160,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 32
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 32
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 32
+          }
+        },
+        "maintenance": {
+          "reservations": 2,
+          "byStatus": {
+            "completed": 2
+          },
+          "returnedModels": {
+            "deepseek-flash": 2
+          },
+          "completed": 2,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 2249,
+          "outputTokens": 2,
+          "cachedInputTokens": 768,
+          "estimatedUsd": 0.000451308,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 2249,
+            "cachedInputTokens": 768,
+            "outputTokens": 2
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 2,
+          "requestsWithApplicationRequestId": 2,
+          "schemaBytes": {
+            "knownRequests": 2,
+            "total": 4,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 2
+          },
+          "offeredToolSetHistogram": {
+            "[]": 2
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 2
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "pairs": 2,
+    "baselineInput": 457791,
+    "optimizedInput": 374115,
+    "inputReduction": 0.1827820992549002
+  },
+  "jointlySolved": {
+    "pairs": 2,
+    "baselineInput": 457791,
+    "optimizedInput": 374115,
+    "inputReduction": 0.1827820992549002
+  },
+  "postHocBothAppsSettled": {
+    "pairs": 1,
+    "baselineInput": 294967,
+    "optimizedInput": 219085,
+    "inputReduction": 0.2572558964223116,
+    "postHocDiagnostic": true
+  },
+  "results": [
+    {
+      "instanceId": "pytest-dev__pytest-5227",
+      "variant": "baseline",
+      "status": "settled",
+      "official": {
+        "resolved": true,
+        "evaluationStatus": "graded",
+        "testCounts": {
+          "FAIL_TO_PASS": {
+            "success": 3,
+            "failure": 0
+          },
+          "PASS_TO_PASS": {
+            "success": 34,
+            "failure": 0
+          }
+        }
+      },
+      "patchBytes": 2787,
+      "officialGradeValid": true,
+      "appSelfReportedPassed": false,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-1db904e111e7-64a47157-219",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-64a47157-219-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-64a47157-219-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-10ad5d32-31f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-10ad5d32-31f-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-10ad5d32-31f-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-a1108380-cd1",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-a1108380-cd1-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-a1108380-cd1-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-0e8b9bc6-17f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-0e8b9bc6-17f-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-0e8b9bc6-17f-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-505259fb-467",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-505259fb-467-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-505259fb-467-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-676e1d1b-870",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-676e1d1b-870-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1db904e111e7-676e1d1b-870-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-6eddef71-0e83-4e66-9b6b-ba7da3176e07",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-802ca994-460a-4938-afe4-103ca15b21be",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-d22080eb-251b-41a4-af99-68848e654aeb",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7772a9a1-6411-495b-91f1-66041936a11b",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-e5c032ad-1882-4007-a4c7-fb87eba9bd66",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7703014c-f44b-478f-a0b8-c0158651a2a7",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-e25d3bdc-3620-496b-a804-9234d89ce676",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-03a25cc1-3043-4ee2-997a-957b4c22d30d",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-fc8a1b2c-41e5-4976-aaa5-a64c70b35e59",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1013c101-7f54-4949-ac48-9f487bf1ff6f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-84525cbe-28f3-4699-a959-ed264f7c0c73",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1cb2f3d8-680f-406f-9c04-8875a701cd98",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-611d35e5-222c-4ab0-9f4f-0c0578ea4ec5",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-f69e9794-82db-437c-b395-c510c176a1ac",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1b8fb789-3a49-463b-a4d0-40b3e901dc8c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-899322e5-6028-4646-8df9-dfd6d6a7b36e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-8a6ee422-000e-4c91-af18-fb624a391a3b",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c010916e-5bab-4982-ba39-dc682c2430c7",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7d420318-3fbe-4b3e-a13a-95d977703d43",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c7953c1f-59ac-4529-9df7-063416767f4e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-fde5ee39-b98c-45c0-a8cf-ada30e1552bc",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-5d7019be-20e4-4ce6-b62a-905ad20d1754",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-e8f0ab4f-4690-4fb1-8400-9c36abc8e125",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-9f10b04e-6d21-419b-a4ed-139ee09b06ef",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "provider": {
+        "reservations": 24,
+        "byStatus": {
+          "completed": 24
+        },
+        "returnedModels": {
+          "deepseek-flash": 24
+        },
+        "completed": 24,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 294967,
+        "outputTokens": 3327,
+        "cachedInputTokens": 274176,
+        "estimatedUsd": 0.011874756,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 294967,
+          "cachedInputTokens": 274176,
+          "outputTokens": 3327
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 5,
+          "byStatus": {
+            "completed": 5
+          },
+          "returnedModels": {
+            "deepseek-flash": 5
+          },
+          "completed": 5,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 40525,
+          "outputTokens": 1014,
+          "cachedInputTokens": 39168,
+          "estimatedUsd": 0.0018589079999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 40525,
+            "cachedInputTokens": 39168,
+            "outputTokens": 1014
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 5,
+          "requestsWithApplicationRequestId": 5,
+          "schemaBytes": {
+            "knownRequests": 5,
+            "total": 95260,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 5
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 5
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 5
+          }
+        },
+        "worker": {
+          "reservations": 18,
+          "byStatus": {
+            "completed": 18
+          },
+          "returnedModels": {
+            "deepseek-flash": 18
+          },
+          "completed": 18,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 253307,
+          "outputTokens": 2312,
+          "cachedInputTokens": 234624,
+          "estimatedUsd": 0.009787044,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 253307,
+            "cachedInputTokens": 234624,
+            "outputTokens": 2312
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 18,
+          "requestsWithApplicationRequestId": 18,
+          "schemaBytes": {
+            "knownRequests": 18,
+            "total": 78840,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 18
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 18
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 18
+          }
+        },
+        "maintenance": {
+          "reservations": 1,
+          "byStatus": {
+            "completed": 1
+          },
+          "returnedModels": {
+            "deepseek-flash": 1
+          },
+          "completed": 1,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 1135,
+          "outputTokens": 1,
+          "cachedInputTokens": 384,
+          "estimatedUsd": 0.000228804,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 1135,
+            "cachedInputTokens": 384,
+            "outputTokens": 1
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 1,
+          "requestsWithApplicationRequestId": 1,
+          "schemaBytes": {
+            "knownRequests": 1,
+            "total": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 1
+          },
+          "offeredToolSetHistogram": {
+            "[]": 1
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 1
+          }
+        }
+      },
+      "contextProjection": {
+        "workerSessionsAvailable": true,
+        "localEvents": 0,
+        "eventsMayIncludeLocallyRejectedModelAttempts": true,
+        "countsOnly": []
+      }
+    },
+    {
+      "instanceId": "pytest-dev__pytest-5227",
+      "variant": "optimized",
+      "status": "settled",
+      "official": {
+        "resolved": true,
+        "evaluationStatus": "graded",
+        "testCounts": {
+          "FAIL_TO_PASS": {
+            "success": 3,
+            "failure": 0
+          },
+          "PASS_TO_PASS": {
+            "success": 34,
+            "failure": 0
+          }
+        }
+      },
+      "patchBytes": 3776,
+      "officialGradeValid": true,
+      "appSelfReportedPassed": false,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-22a6e98986cb-7089c4e4-953",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-7089c4e4-953-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-7089c4e4-953-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-39cfeb9b-155",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-39cfeb9b-155-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-39cfeb9b-155-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-cdc97c08-22a",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-cdc97c08-22a-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-cdc97c08-22a-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-0942cb32-10f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-0942cb32-10f-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-0942cb32-10f-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-e26fecc1-bfd",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-e26fecc1-bfd-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-e26fecc1-bfd-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-5dc1158b-752",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-5dc1158b-752-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-22a6e98986cb-5dc1158b-752-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-d41066db-3a56-4773-95ae-e823762accf8",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-3a37b2ae-f7fe-4119-a1da-c891252ea0d2",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-5fcb91ec-37d9-4b5a-b244-021fc71b46c3",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1ec9db44-38c3-4b1b-9feb-075083c69d36",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-3e9f83a9-1a1a-4fb7-ba25-d030c68477c2",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-0bf4dbbc-5ce4-44d9-985a-4db83fe4e25f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-8eed12d5-6ac8-4816-bfd1-ff169bb6806d",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-30a9020f-dbae-4856-b2e0-d0daeecb6333",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-a4313bc1-b2fb-4699-b1e9-aabb676ef527",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-0765f1df-7f48-4c0b-b15c-a76f61f096a0",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-049a79bd-dbb1-4caa-9f8d-8994f89232d4",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-cc105ed5-275c-4756-984f-95961c6a5b55",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-d6ad0744-ce67-4098-9206-52dfb38027d3",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-8e34aae2-1836-4b8c-b07f-90925bb8e431",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-0448faba-dca2-4992-b4c5-b5f20e6c57a9",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-49363f36-b094-4c53-8fc9-f57e28f64fb4",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c5de60ce-b7c4-43fb-a41d-6187a69eaff8",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-f395b5dd-8600-4f51-ae84-7976eb65f3be",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-958e6f03-c36d-47c8-834b-ffa102ca3e6e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c01bd344-b7f2-4dd8-8fb3-6fa5eee19afb",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-24aa8f76-0be8-4fba-876c-9224b5b5eb1c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-58bf9ab0-2358-4178-87f4-2dd1368e4a32",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-6e57d974-ce54-4b8d-b951-8ece2ebe251a",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-26d1d8d0-8998-498c-a768-d4c72a0ea0ec",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7e22e825-2062-4175-825a-daa414c4c70b",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-37a8197a-0586-46bf-8535-5ac4d7756acf",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "provider": {
+        "reservations": 24,
+        "byStatus": {
+          "completed": 24
+        },
+        "returnedModels": {
+          "deepseek-flash": 24
+        },
+        "completed": 24,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 219085,
+        "outputTokens": 3216,
+        "cachedInputTokens": 201088,
+        "estimatedUsd": 0.010464827999999999,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 219085,
+          "cachedInputTokens": 201088,
+          "outputTokens": 3216
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 6,
+          "byStatus": {
+            "completed": 6
+          },
+          "returnedModels": {
+            "deepseek-flash": 6
+          },
+          "completed": 6,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 51928,
+          "outputTokens": 1106,
+          "cachedInputTokens": 49664,
+          "estimatedUsd": 0.002304384,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 51928,
+            "cachedInputTokens": 49664,
+            "outputTokens": 1106
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 6,
+          "requestsWithApplicationRequestId": 6,
+          "schemaBytes": {
+            "knownRequests": 6,
+            "total": 114312,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 6
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 6
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 6
+          }
+        },
+        "worker": {
+          "reservations": 17,
+          "byStatus": {
+            "completed": 17
+          },
+          "returnedModels": {
+            "deepseek-flash": 17
+          },
+          "completed": 17,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 166023,
+          "outputTokens": 2109,
+          "cachedInputTokens": 151040,
+          "estimatedUsd": 0.007931939999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 166023,
+            "cachedInputTokens": 151040,
+            "outputTokens": 2109
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 17,
+          "requestsWithApplicationRequestId": 17,
+          "schemaBytes": {
+            "knownRequests": 17,
+            "total": 74460,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 17
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 17
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 17
+          }
+        },
+        "maintenance": {
+          "reservations": 1,
+          "byStatus": {
+            "completed": 1
+          },
+          "returnedModels": {
+            "deepseek-flash": 1
+          },
+          "completed": 1,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 1134,
+          "outputTokens": 1,
+          "cachedInputTokens": 384,
+          "estimatedUsd": 0.00022850399999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 1134,
+            "cachedInputTokens": 384,
+            "outputTokens": 1
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 1,
+          "requestsWithApplicationRequestId": 1,
+          "schemaBytes": {
+            "knownRequests": 1,
+            "total": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 1
+          },
+          "offeredToolSetHistogram": {
+            "[]": 1
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 1
+          }
+        }
+      },
+      "contextProjection": {
+        "workerSessionsAvailable": true,
+        "localEvents": 6,
+        "eventsMayIncludeLocallyRejectedModelAttempts": true,
+        "countsOnly": [
+          {
+            "version": 1,
+            "beforeChars": 50486,
+            "afterChars": 46932,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 3,
+            "keptErrorResults": 7,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          },
+          {
+            "version": 1,
+            "beforeChars": 51506,
+            "afterChars": 47952,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 4,
+            "keptErrorResults": 7,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          },
+          {
+            "version": 1,
+            "beforeChars": 52605,
+            "afterChars": 49051,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 3,
+            "keptErrorResults": 8,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          },
+          {
+            "version": 1,
+            "beforeChars": 52605,
+            "afterChars": 49051,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 3,
+            "keptErrorResults": 8,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          },
+          {
+            "version": 1,
+            "beforeChars": 52605,
+            "afterChars": 49051,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 3,
+            "keptErrorResults": 8,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          },
+          {
+            "version": 1,
+            "beforeChars": 52605,
+            "afterChars": 49051,
+            "triggerChars": 32000,
+            "targetChars": 24000,
+            "replacedResults": 1,
+            "artifactReceipts": 1,
+            "duplicateReadReceipts": 0,
+            "keptRecentResults": 3,
+            "keptErrorResults": 8,
+            "keptLatestReads": 0,
+            "keptWithoutReference": 0,
+            "overTarget": true
+          }
+        ]
+      }
+    },
+    {
+      "instanceId": "pytest-dev__pytest-7373",
+      "variant": "optimized",
+      "status": "timed_out",
+      "official": {
+        "resolved": true,
+        "evaluationStatus": "graded",
+        "testCounts": {
+          "FAIL_TO_PASS": {
+            "success": 1,
+            "failure": 0
+          },
+          "PASS_TO_PASS": {
+            "success": 81,
+            "failure": 0
+          }
+        }
+      },
+      "patchBytes": 3024,
+      "officialGradeValid": true,
+      "appSelfReportedPassed": false,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-ec145a87c8e9-92ae32cc-ec9",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-92ae32cc-ec9-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-92ae32cc-ec9-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-1ee6bc17-573",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-1ee6bc17-573-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-1ee6bc17-573-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-a3639565-322",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-a3639565-322-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-ec145a87c8e9-a3639565-322-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-561882ab-2cbb-4f90-97a3-95beb067973b",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-8678a2f6-7d87-4cdf-aed2-005926444657",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-4d5d29ca-2b1a-4f98-806f-578eba0eee6c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-6333c8ca-25fd-443f-baec-6c208d3b8580",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c307bff2-f125-4246-a6e8-319c296ec36c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-a6768a0a-d3af-42fb-a932-08cff0828acb",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-b2176824-95ea-4322-9510-2e1162d811d6",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-52e16b13-ddc5-47c0-a096-5f3730697101",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-6726e4c9-ec0e-463e-bc68-ef52e6c7107f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-a2978ee4-c895-4f25-ac5b-9a072614f55f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-dc144a29-8eed-4bb5-b084-d766d955c7c4",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-e4ed9d7c-3fc2-4287-a2f2-a35e98acbb17",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-d405dd48-6101-4a70-9a40-1b4b0d941c2e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c7cd811b-e185-4428-9e22-488d2fac0888",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-bb5db0b7-f69b-4e4d-9b83-7385f22b825f",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-d79ac854-19cc-479a-a243-fb9e39367057",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1832db11-acc1-43b4-ae3b-524a465fd955",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-5180eb0e-d33f-43a4-a5a3-6b2264498497",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-0f1975b3-23d4-48f8-8d98-a8cec041fa5e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-36f59af9-d9ef-4afa-b845-416315548a88",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "provider": {
+        "reservations": 20,
+        "byStatus": {
+          "completed": 20
+        },
+        "returnedModels": {
+          "deepseek-flash": 20
+        },
+        "completed": 20,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 155030,
+        "outputTokens": 3342,
+        "cachedInputTokens": 143872,
+        "estimatedUsd": 0.008221032,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 155030,
+          "cachedInputTokens": 143872,
+          "outputTokens": 3342
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 4,
+          "byStatus": {
+            "completed": 4
+          },
+          "returnedModels": {
+            "deepseek-flash": 4
+          },
+          "completed": 4,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 36003,
+          "outputTokens": 1113,
+          "cachedInputTokens": 33408,
+          "estimatedUsd": 0.0023145479999999996,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 36003,
+            "cachedInputTokens": 33408,
+            "outputTokens": 1113
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 4,
+          "requestsWithApplicationRequestId": 4,
+          "schemaBytes": {
+            "knownRequests": 4,
+            "total": 76208,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 4
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 4
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 4
+          }
+        },
+        "worker": {
+          "reservations": 15,
+          "byStatus": {
+            "completed": 15
+          },
+          "returnedModels": {
+            "deepseek-flash": 15
+          },
+          "completed": 15,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 117912,
+          "outputTokens": 2228,
+          "cachedInputTokens": 110080,
+          "estimatedUsd": 0.00568368,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 117912,
+            "cachedInputTokens": 110080,
+            "outputTokens": 2228
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 15,
+          "requestsWithApplicationRequestId": 15,
+          "schemaBytes": {
+            "knownRequests": 15,
+            "total": 65700,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 15
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 15
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 15
+          }
+        },
+        "maintenance": {
+          "reservations": 1,
+          "byStatus": {
+            "completed": 1
+          },
+          "returnedModels": {
+            "deepseek-flash": 1
+          },
+          "completed": 1,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 1115,
+          "outputTokens": 1,
+          "cachedInputTokens": 384,
+          "estimatedUsd": 0.00022280399999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 1115,
+            "cachedInputTokens": 384,
+            "outputTokens": 1
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 1,
+          "requestsWithApplicationRequestId": 1,
+          "schemaBytes": {
+            "knownRequests": 1,
+            "total": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 1
+          },
+          "offeredToolSetHistogram": {
+            "[]": 1
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 1
+          }
+        }
+      },
+      "contextProjection": {
+        "workerSessionsAvailable": true,
+        "localEvents": 0,
+        "eventsMayIncludeLocallyRejectedModelAttempts": true,
+        "countsOnly": []
+      }
+    },
+    {
+      "instanceId": "pytest-dev__pytest-7373",
+      "variant": "baseline",
+      "status": "settled",
+      "official": {
+        "resolved": true,
+        "evaluationStatus": "graded",
+        "testCounts": {
+          "FAIL_TO_PASS": {
+            "success": 1,
+            "failure": 0
+          },
+          "PASS_TO_PASS": {
+            "success": 81,
+            "failure": 0
+          }
+        }
+      },
+      "patchBytes": 2870,
+      "officialGradeValid": true,
+      "appSelfReportedPassed": false,
+      "cleanup": {
+        "confirmed": true,
+        "checks": [
+          {
+            "name": "pa-c716657a35dc-9005b681-1dc",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-9005b681-1dc-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-9005b681-1dc-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-569cd77e-930",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-569cd77e-930-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-569cd77e-930-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-e79da647-ba8",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-e79da647-ba8-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-e79da647-ba8-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-863cd371-ce2",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-863cd371-ce2-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-863cd371-ce2-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-27c53b32-675",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-27c53b32-675-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-27c53b32-675-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-49a3ca11-ac1",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-49a3ca11-ac1-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-49a3ca11-ac1-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-0da6b94c-d1b",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-0da6b94c-d1b-proxy",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-c716657a35dc-0da6b94c-d1b-net",
+            "kind": "network",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-4a665123-c759-48e3-ab6c-f5748dfc30f1",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-4ea834a8-aa64-40a9-b907-1b89d26225c9",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-f38f23d5-965c-4377-b3d7-bd3953562631",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-bf014796-83e0-4d16-9b90-15e80f2ffd9e",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-3ad3f410-f75f-44c2-a48d-35601950d623",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-bdf9195e-55ab-4807-90aa-fa1d752b0364",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-53cbbe71-eb03-429d-b4a6-919d5b34f647",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-a5f897c2-484b-40fe-a2d0-8bae12d3466a",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-58f243f0-03fb-4551-8b6c-722b998711b6",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-1fe54613-065a-4ff3-b93f-9a0c9f83c565",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-5dc6d76d-00f5-426e-86e2-3119fedfa6d7",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-a43142a1-2a70-4037-aa5d-070f954ed204",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-64acc118-9bfa-47a1-a274-9548dba93ad0",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-b288e263-3933-41f9-8c1e-c878aadddf87",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-3a2b2bf4-aa70-4009-b8c7-e483a87b7017",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-774d882d-2dcb-4029-9447-fa7af6c7fedd",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-35bea008-1550-4ee4-9f4f-079bf2cf2386",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-9d448a0e-ded4-4893-b696-b2e95259b060",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          },
+          {
+            "name": "pa-7f20db1d-1778-4942-9f95-3d5385115d8c",
+            "kind": "container",
+            "confirmed": true,
+            "absent": true
+          }
+        ]
+      },
+      "provider": {
+        "reservations": 24,
+        "byStatus": {
+          "completed": 24
+        },
+        "returnedModels": {
+          "deepseek-flash": 24
+        },
+        "completed": 24,
+        "inputComplete": true,
+        "outputComplete": true,
+        "cacheComplete": true,
+        "cacheConsistent": true,
+        "inputTokens": 162824,
+        "outputTokens": 3899,
+        "cachedInputTokens": 147328,
+        "estimatedUsd": 0.010211567999999999,
+        "missingOrUnsettledInputRequests": 0,
+        "missingOrUnsettledOutputRequests": 0,
+        "missingOrUnsettledCacheRequests": 0,
+        "knownReceiptLowerBound": {
+          "inputTokens": 162824,
+          "cachedInputTokens": 147328,
+          "outputTokens": 3899
+        },
+        "pricingSource": "Application model configuration; estimate, not provider invoice"
+      },
+      "roles": {
+        "assistant": {
+          "reservations": 4,
+          "byStatus": {
+            "completed": 4
+          },
+          "returnedModels": {
+            "deepseek-flash": 4
+          },
+          "completed": 4,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 35883,
+          "outputTokens": 1031,
+          "cachedInputTokens": 33408,
+          "estimatedUsd": 0.0021801480000000002,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 35883,
+            "cachedInputTokens": 33408,
+            "outputTokens": 1031
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 4,
+          "requestsWithApplicationRequestId": 4,
+          "schemaBytes": {
+            "knownRequests": 4,
+            "total": 76208,
+            "minimum": 19052,
+            "maximum": 19052
+          },
+          "schemaByteLengthHistogram": {
+            "19052": 4
+          },
+          "offeredToolSetHistogram": {
+            "[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"]": 4
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"agent_cancel\",\"agent_close\",\"agent_dispatch\",\"agent_integrate\",\"agent_keys\",\"agent_read\",\"agent_reply\",\"agent_status\",\"agent_wait\",\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"forget\",\"memory_correct\",\"memory_explain\",\"memory_propose\",\"model_manage\",\"read\",\"recall\",\"remember\",\"task_manage\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":19052}": 4
+          }
+        },
+        "worker": {
+          "reservations": 15,
+          "byStatus": {
+            "completed": 15
+          },
+          "returnedModels": {
+            "deepseek-flash": 15
+          },
+          "completed": 15,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 106984,
+          "outputTokens": 2424,
+          "cachedInputTokens": 99200,
+          "estimatedUsd": 0.005839199999999999,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 106984,
+            "cachedInputTokens": 99200,
+            "outputTokens": 2424
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 15,
+          "requestsWithApplicationRequestId": 15,
+          "schemaBytes": {
+            "knownRequests": 15,
+            "total": 65700,
+            "minimum": 4380,
+            "maximum": 4380
+          },
+          "schemaByteLengthHistogram": {
+            "4380": 15
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"]": 15
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"edit\",\"memory_explain\",\"read\",\"recall\",\"web_read\",\"web_search\",\"write\"],\"schemaBytes\":4380}": 15
+          }
+        },
+        "maintenance": {
+          "reservations": 1,
+          "byStatus": {
+            "completed": 1
+          },
+          "returnedModels": {
+            "deepseek-flash": 1
+          },
+          "completed": 1,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 1116,
+          "outputTokens": 1,
+          "cachedInputTokens": 384,
+          "estimatedUsd": 0.00022310399999999998,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 1116,
+            "cachedInputTokens": 384,
+            "outputTokens": 1
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 1,
+          "requestsWithApplicationRequestId": 1,
+          "schemaBytes": {
+            "knownRequests": 1,
+            "total": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "schemaByteLengthHistogram": {
+            "2": 1
+          },
+          "offeredToolSetHistogram": {
+            "[]": 1
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[],\"schemaBytes\":2}": 1
+          }
+        },
+        "reviewer": {
+          "reservations": 4,
+          "byStatus": {
+            "completed": 4
+          },
+          "returnedModels": {
+            "deepseek-flash": 4
+          },
+          "completed": 4,
+          "inputComplete": true,
+          "outputComplete": true,
+          "cacheComplete": true,
+          "cacheConsistent": true,
+          "inputTokens": 18841,
+          "outputTokens": 443,
+          "cachedInputTokens": 14336,
+          "estimatedUsd": 0.001969116,
+          "missingOrUnsettledInputRequests": 0,
+          "missingOrUnsettledOutputRequests": 0,
+          "missingOrUnsettledCacheRequests": 0,
+          "knownReceiptLowerBound": {
+            "inputTokens": 18841,
+            "cachedInputTokens": 14336,
+            "outputTokens": 443
+          },
+          "pricingSource": "Application model configuration; estimate, not provider invoice",
+          "distinctApplicationRequestIds": 4,
+          "requestsWithApplicationRequestId": 4,
+          "schemaBytes": {
+            "knownRequests": 4,
+            "total": 11888,
+            "minimum": 2972,
+            "maximum": 2972
+          },
+          "schemaByteLengthHistogram": {
+            "2972": 4
+          },
+          "offeredToolSetHistogram": {
+            "[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"memory_explain\",\"read\",\"recall\"]": 4
+          },
+          "offeredSchemaMetadataHistogram": {
+            "{\"toolNames\":[\"artifact_read\",\"ask_user\",\"bash\",\"current_time\",\"memory_explain\",\"read\",\"recall\"],\"schemaBytes\":2972}": 4
+          }
+        }
+      },
+      "contextProjection": {
+        "workerSessionsAvailable": true,
+        "localEvents": 0,
+        "eventsMayIncludeLocallyRejectedModelAttempts": true,
+        "countsOnly": []
+      }
+    }
+  ],
+  "interpretation": "Two previously observed tasks, once per variant, three optimizations bundled. Observed total differences are not per-component causal effects or a general SWE score. Local character counters are not provider tokens."
+}

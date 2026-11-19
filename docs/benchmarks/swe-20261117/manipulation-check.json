@@ -1,0 +1,99 @@
+{
+  "modelRequests": 0,
+  "stage": "Coverage diagnostic on all frozen formal tasks after the first formal pair; no task selection or product strategy changes",
+  "cases": [
+    {
+      "instance": "pytest-dev__pytest-5227",
+      "chars": 1560,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "pytest-dev__pytest-7373",
+      "chars": 1551,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "psf__requests-2674",
+      "chars": 1029,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "psf__requests-2317",
+      "chars": 1360,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "pytest-dev__pytest-8365",
+      "chars": 2392,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "sphinx-doc__sphinx-10325",
+      "chars": 1651,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "sphinx-doc__sphinx-8506",
+      "chars": 1700,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "ambiguous_task",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "sphinx-doc__sphinx-8801",
+      "chars": 1416,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    },
+    {
+      "instance": "pytest-dev__pytest-5221",
+      "chars": 758,
+      "prunedCount": 15,
+      "fullCount": 26,
+      "reason": "matched_task_groups",
+      "mode": "task",
+      "identicalDefinitions": false
+    },
+    {
+      "instance": "sphinx-doc__sphinx-8435",
+      "chars": 1389,
+      "prunedCount": 26,
+      "fullCount": 26,
+      "reason": "unrecognised_file_action",
+      "mode": "fallback",
+      "identicalDefinitions": true
+    }
+  ],
+  "unchanged": 9,
+  "total": 10,
+  "checkedAt": "2026-11-17T07:29:29.183Z"
+}

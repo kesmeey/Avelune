@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "sizes": [
+    100,
+    1000
+  ],
+  "jobs": 4,
+  "owner": "synthetic-extraction-benchmark",
+  "topics": [
+    "发票归档使用年度目录",
+    "图片上传保留原始比例",
+    "部署日志写入本地文件",
+    "测试报告注明依赖版本",
+    "通知汇总每周发送一次",
+    "静态资源使用内容哈希"
+  ],
+  "sourceTexts": [
+    "收据文件在审批后归档",
+    "账单模板采用统一页脚",
+    "检索报告需说明语料规模",
+    "界面按钮统一使用圆角"
+  ],
+  "corpusRule": "One global language preference; N-1 project facts labelled SYN-i, cyclic topics. Same workspace and text generator in every arm.",
+  "responseRule": "Deterministic stub returns each supplied source verbatim as one project fact candidate, with the original sourceId and quote.",
+  "arms": [
+    "baseline-separate",
+    "current-bounded-separate-legacy-payload",
+    "current-bounded-owned-batch"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "runtimeImageCandidates": [
+    "personal-agent-runtime:69aba399b194b0e07d84",
+    "personal-agent-runtime:c0f3cba13b22faffa228",
+    "personal-agent-runtime:7c8fd13c5580669aab51",
+    "personal-agent-runtime:4a95239c1d783e56055b",
+    "personal-agent-runtime:443c8c12d9379761a344",
+    "personal-agent-runtime:92f10c79d03a34175d8b",
+    "personal-agent-runtime:558ddf00bebf9012fec7",
+    "personal-agent-runtime:2c85ad447e8a0c7cc621",
+    "personal-agent-runtime:d4356669916bb6e076fe",
+    "personal-agent-runtime:f706b2bf148ec7cf29a4",
+    "personal-agent-runtime:5ccd70e51442c781ad98",
+    "personal-agent-runtime:4f3d60841c7ad2b53bf4",
+    "personal-agent-runtime:d1721624e9896a645502"
+  ],
+  "dockerServer": "29.1.3",
+  "node": "v24.22.2",
+  "pi": "1.5.2",
+  "measuredAt": "2026-11-15T14:44:48.0260555Z",
+  "actualRuntimeImage": "personal-agent-runtime:69aba399b194b0e07d84"
+}

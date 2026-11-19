@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "paidRequests": 0,
+  "model": "scripted synthetic SSE; never forwarded externally",
+  "status": "settled",
+  "selfReportedPassed": true,
+  "cleanup": {
+    "confirmed": true,
+    "checks": [
+      {
+        "name": "pa-462ed9ea7cc9-c3da2c42-b04",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-c3da2c42-b04-proxy",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-c3da2c42-b04-net",
+        "kind": "network",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-fda9e05b-c64",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-fda9e05b-c64-proxy",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-fda9e05b-c64-net",
+        "kind": "network",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-121bbfd0-390",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-121bbfd0-390-proxy",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-121bbfd0-390-net",
+        "kind": "network",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-39542c47-9ef",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-39542c47-9ef-proxy",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-39542c47-9ef-net",
+        "kind": "network",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-c4c02bdb-da3",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-c4c02bdb-da3-proxy",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-462ed9ea7cc9-c4c02bdb-da3-net",
+        "kind": "network",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-13f8ddc2-10d6-4eba-abaf-352ec7e8189e",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-55f5d138-b7f8-48c1-9d79-e9bcc4416def",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-04be8619-d800-4df5-939f-1ea9bcaf5ae9",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-016ebfd9-65de-4f81-8555-71e0779682d6",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-06f4f509-e665-43ce-8d6b-cce0b490b71c",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-9e24669c-1381-4ad9-a145-ca8922087ff8",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-3def7542-3692-4ce6-b7f9-b90c07303f30",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-3d4385b1-5bb6-4d75-95ce-f89d034c930e",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-776c0245-dfac-476c-b347-27ae0f7df00d",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      },
+      {
+        "name": "pa-a37bf83f-867b-4d1a-b8bd-2dc3ee16dec6",
+        "kind": "container",
+        "confirmed": true,
+        "absent": true
+      }
+    ]
+  },
+  "syntheticProviderRequests": 17,
+  "historyProjectionEvents": 5,
+  "projections": [
+    {
+      "version": 1,
+      "beforeChars": 32398,
+      "afterChars": 26811,
+      "triggerChars": 32000,
+      "targetChars": 24000,
+      "replacedResults": 1,
+      "artifactReceipts": 1,
+      "duplicateReadReceipts": 0,
+      "keptRecentResults": 4,
+      "keptErrorResults": 0,
+      "keptLatestReads": 0,
+      "keptWithoutReference": 0,
+      "overTarget": true
+    },
+    {
+      "version": 1,
+      "beforeChars": 38726,
+      "afterChars": 27552,
+      "triggerChars": 32000,
+      "targetChars": 24000,
+      "replacedResults": 2,
+      "artifactReceipts": 2,
+      "duplicateReadReceipts": 0,
+      "keptRecentResults": 4,
+      "keptErrorResults": 0,
+      "keptLatestReads": 0,
+      "keptWithoutReference": 0,
+      "overTarget": true
+    },
+    {
+      "version": 1,
+      "beforeChars": 45054,
+      "afterChars": 28293,
+      "triggerChars": 32000,
+      "targetChars": 24000,
+      "replacedResults": 3,
+      "artifactReceipts": 3,
+      "duplicateReadReceipts": 0,
+      "keptRecentResults": 4,
+      "keptErrorResults": 0,
+      "keptLatestReads": 0,
+      "keptWithoutReference": 0,
+      "overTarget": true
+    },
+    {
+      "version": 1,
+      "beforeChars": 51382,
+      "afterChars": 29034,
+      "triggerChars": 32000,
+      "targetChars": 24000,
+      "replacedResults": 4,
+      "artifactReceipts": 4,
+      "duplicateReadReceipts": 0,
+      "keptRecentResults": 4,
+      "keptErrorResults": 0,
+      "keptLatestReads": 0,
+      "keptWithoutReference": 0,
+      "overTarget": true
+    },
+    {
+      "version": 1,
+      "beforeChars": 57710,
+      "afterChars": 29775,
+      "triggerChars": 32000,
+      "targetChars": 24000,
+      "replacedResults": 5,
+      "artifactReceipts": 5,
+      "duplicateReadReceipts": 0,
+      "keptRecentResults": 4,
+      "keptErrorResults": 0,
+      "keptLatestReads": 0,
+      "keptWithoutReference": 0,
+      "overTarget": true
+    }
+  ],
+  "purpose": "Actual SDK worker loop, bounded shell results, archived history projection, independent reviewer, patch capture and cleanup; not a model benchmark score"
+}

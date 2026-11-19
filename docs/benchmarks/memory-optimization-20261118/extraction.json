@@ -1,0 +1,149 @@
+{
+  "kind": "offline-extraction-engineering-comparison",
+  "version": 1,
+  "measuredAt": "2026-11-17T18:22:04.329Z",
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpus": 16
+  },
+  "paidRequests": 0,
+  "baselineAvailable": true,
+  "planHash": "bb8be1b126a0fd31113f3858b87afb1ccd28ce8cffa930ca086453b7534cf830",
+  "scriptHash": "318afbbf6d73686a1658037654ba2785009e2f94c13c207767de2a2358a75d59",
+  "limitations": [
+    "All model responses are deterministic stubs. This validates engineering contracts, not LLM extraction quality.",
+    "Character and UTF-8 byte counts cover complete prompts including schema, instructions and metadata; they are not provider Token usage.",
+    "Batching applies to eligible jobs already queued in one conversation/project. Four independent messages do not always become one request in a live service.",
+    "The baseline source snapshot is optional; pass --baseline-root to reproduce a comparison after deployment."
+  ],
+  "sourceHashes": {
+    "current": {
+      "memory-maintenance.ts": "5b8445562d0697d5b8695640cf57eb1a9c348ab5eaa28db3e6b631a5be94fe72",
+      "memory-service.ts": "48985477a785d7de858a287cf8cd5d18fca640d170665aa2459a54984f67d8c4",
+      "memory-extraction-context.ts": "654fd185cb21fc00effa1da23ae560e5f59f37ab60aa2435ed469266b346d4ac",
+      "preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+      "durable-jobs.ts": "0d802c50d1138d4f039da5a1e431a3e5265cf07f5472e9fdbaeeb817facfc50e"
+    },
+    "baseline": {
+      "memory-maintenance.ts": "213be5e53b5c174d9717f294ffc31e6d59c6d6a6cdb25f9d83c46e0a024bc73a",
+      "memory-service.ts": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28",
+      "preferences.ts": "3f7378555459897d176a13e71e216a25e65f543f8bff7e948c1df168cdc3ba09",
+      "durable-jobs.ts": "0d802c50d1138d4f039da5a1e431a3e5265cf07f5472e9fdbaeeb817facfc50e"
+    }
+  },
+  "cases": [
+    {
+      "corpusItems": 100,
+      "baseline": {
+        "label": "baseline",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 96041,
+        "inputUtf8Bytes": 122251,
+        "perCallChars": [
+          24010,
+          24010,
+          24011,
+          24010
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedSingle": {
+        "label": "bounded-single",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 15541,
+        "inputUtf8Bytes": 20615,
+        "perCallChars": [
+          7218,
+          1431,
+          5461,
+          1431
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedBatch": {
+        "label": "bounded-batch",
+        "corpusItems": 100,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 1,
+        "inputChars": 7477,
+        "inputUtf8Bytes": 9691,
+        "perCallChars": [
+          7477
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "fullPromptCharacterReduction": {
+        "boundedSingle": 0.8381836923813788,
+        "boundedBatch": 0.9221478326964525
+      }
+    },
+    {
+      "corpusItems": 1000,
+      "baseline": {
+        "label": "baseline",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 952841,
+        "inputUtf8Bytes": 1202251,
+        "perCallChars": [
+          238210,
+          238210,
+          238211,
+          238210
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedSingle": {
+        "label": "bounded-single",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 4,
+        "inputChars": 17357,
+        "inputUtf8Bytes": 22907,
+        "perCallChars": [
+          7245,
+          1433,
+          7246,
+          1433
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "boundedBatch": {
+        "label": "bounded-batch",
+        "corpusItems": 1000,
+        "queuedJobs": 4,
+        "simulatedExtractionCalls": 1,
+        "inputChars": 7504,
+        "inputUtf8Bytes": 9718,
+        "perCallChars": [
+          7504
+        ],
+        "proposals": 4,
+        "completedJobs": 4,
+        "allCandidatesStillPending": true
+      },
+      "fullPromptCharacterReduction": {
+        "boundedSingle": 0.9817839492633084,
+        "boundedBatch": 0.9921246042099364
+      }
+    }
+  ],
+  "integrityPassed": true
+}

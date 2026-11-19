@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { normalizeSource, type ReplySource } from "./protocol.ts";
+import type { RecordStorage } from "./database.ts";
 
 export interface NotificationRecord {
   id: string;
@@ -14,6 +15,7 @@ export interface NotificationRecord {
 
 export interface NotificationStoreOptions {
   file: string;
+  storage?: RecordStorage;
   now?: () => number;
 }
 
@@ -69,11 +71,13 @@ function writeAtomic(file: string, value: unknown): void {
 
 /** 单进程、单实例持有一个文件。只存储 outbox，不执行任何网络发送。 */
 export class NotificationStore {
+  private readonly storage?: RecordStorage;
   private readonly file: string;
   private readonly now: () => number;
   private records = new Map<string, NotificationRecord>();
 
   constructor(options: NotificationStoreOptions) {
+    this.storage = options.storage;
     if (!options || typeof options.file !== "string" || !options.file.trim() || options.file.includes("\0")) {
       throw new Error("通知存储 file 无效");
     }
@@ -81,7 +85,7 @@ export class NotificationStore {
     this.file = path.resolve(options.file);
     this.now = options.now ?? Date.now;
     let content: string;
-    try { content = readFileSync(this.file, "utf8"); }
+    try { content = this.storage ? JSON.stringify(this.storage.read()) : readFileSync(this.file, "utf8"); }
     catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
       throw new Error(`无法读取通知存储 ${this.file}；原文件未覆盖`, { cause: error });
@@ -96,6 +100,7 @@ export class NotificationStore {
         if (this.records.has(input.id)) throw new Error(`重复通知 id: ${input.id}`);
         this.records.set(input.id, { ...input, createdAt: value.createdAt, ...(value.ackedAt === undefined ? {} : { ackedAt: value.ackedAt as string }) });
       }
+      this.storage?.commitImport?.();
     } catch (error) {
       throw new Error(`通知存储损坏或格式不兼容：${this.file}；拒绝覆盖原文件`, { cause: error });
     }
@@ -103,6 +108,7 @@ export class NotificationStore {
 
   /** 同 id、同内容返回原记录（包括已确认记录）；不同内容拒绝，避免静默丢掉通知。 */
   put(input: NotificationInput): NotificationRecord {
+    this.refresh();
     const normalized = normalizeInput(input);
     const existing = this.records.get(normalized.id);
     if (existing) {
@@ -120,6 +126,7 @@ export class NotificationStore {
 
   /** 按入库顺序返回最早的未确认通知；读取不会确认或删除。 */
   pending(channel?: ReplySource["channel"], limit = 20): NotificationRecord[] {
+    this.refresh();
     if (channel !== undefined && !["gui", "qq", "telegram"].includes(channel)) throw new Error("通知 channel 无效");
     if (!Number.isSafeInteger(limit) || limit < 0) throw new Error("通知 limit 必须是非负整数");
     const result: NotificationRecord[] = [];
@@ -132,6 +139,7 @@ export class NotificationStore {
 
   /** 存在即返回 true，重复确认不改时间也不写盘；未知 id 返回 false。 */
   ack(id: string): boolean {
+    this.refresh();
     const record = this.records.get(id);
     if (!record) return false;
     if (record.ackedAt) return true;
@@ -142,13 +150,21 @@ export class NotificationStore {
   }
 
   get(id: string): NotificationRecord | undefined {
+    this.refresh();
     const record = this.records.get(id);
     return record === undefined ? undefined : structuredClone(record);
   }
 
+  private refresh(): void {
+    if (!this.storage) return;
+    const data = this.storage.read() as { notifications: NotificationRecord[] };
+    this.records = new Map(data.notifications.map(record => [record.id, record]));
+  }
+
   private save(next: Map<string, NotificationRecord>): void {
     // 已确认记录也保留，以保证通知 id 的持久幂等性；未确认记录永不清理。
-    writeAtomic(this.file, { version: 1, notifications: [...next.values()] });
+    const data = { version: 1, notifications: [...next.values()] };
+    if (this.storage) this.storage.write(data); else writeAtomic(this.file, data);
     this.records = next;
   }
 }

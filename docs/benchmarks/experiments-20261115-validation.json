@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-11-15T14:51:04.916Z",
+  "passed": true,
+  "paidRequestsByValidation": 0,
+  "checks": [
+    {
+      "check": "syntax",
+      "file": "experiment-common.mjs",
+      "passed": true
+    },
+    {
+      "check": "syntax",
+      "file": "experiment-live.mjs",
+      "passed": true
+    },
+    {
+      "check": "syntax",
+      "file": "experiment-memory.mjs",
+      "passed": true
+    },
+    {
+      "check": "syntax",
+      "file": "experiment-offline.mjs",
+      "passed": true
+    },
+    {
+      "check": "syntax",
+      "file": "experiment-report.mjs",
+      "passed": true
+    },
+    {
+      "check": "syntax",
+      "file": "experiment-runtime.mjs",
+      "passed": true
+    },
+    {
+      "check": "reject-out-of-range-cap",
+      "cap": 0,
+      "passed": true
+    },
+    {
+      "check": "reject-out-of-range-cap",
+      "cap": 31,
+      "passed": true
+    },
+    {
+      "check": "existing-ledger-prevents-paid-rerun",
+      "cap": 30,
+      "passed": true
+    }
+  ],
+  "jsonFiles": 12,
+  "jsonlEvents": 54,
+  "credentialPatternScanPassed": true
+}

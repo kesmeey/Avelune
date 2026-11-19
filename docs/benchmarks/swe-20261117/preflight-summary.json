@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-16T18:40:45.876319+00:00",
+  "instance_id": "marshmallow-code__marshmallow-1359",
+  "paidRequests": 0,
+  "officialHarnessCommit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "platformAdapter": "Normalize staged eval.sh and patch.diff CRLF to Linux LF; no official scoring/test change",
+  "firstAttempt": "Preserved in private/smoke; invalid Windows CRLF eval script made both baseline and gold unresolved",
+  "results": {
+    "baseline": {
+      "resolved": false,
+      "evaluationStatus": "graded",
+      "infraFailure": false,
+      "tests": {
+        "FAIL_TO_PASS": {
+          "success": 0,
+          "failure": 1
+        },
+        "PASS_TO_PASS": {
+          "success": 76,
+          "failure": 0
+        },
+        "FAIL_TO_FAIL": {
+          "success": 0,
+          "failure": 0
+        },
+        "PASS_TO_FAIL": {
+          "success": 0,
+          "failure": 0
+        }
+      }
+    },
+    "gold": {
+      "resolved": true,
+      "evaluationStatus": "graded",
+      "infraFailure": false,
+      "tests": {
+        "FAIL_TO_PASS": {
+          "success": 1,
+          "failure": 0
+        },
+        "PASS_TO_PASS": {
+          "success": 76,
+          "failure": 0
+        },
+        "FAIL_TO_FAIL": {
+          "success": 0,
+          "failure": 0
+        },
+        "PASS_TO_FAIL": {
+          "success": 0,
+          "failure": 0
+        }
+      }
+    }
+  },
+  "diskFreeGiB": {
+    "C:/": 28.548809051513672,
+    "D:/": 38.19707489013672,
+    "E:/": 1.3745574951171875
+  },
+  "materialization": {
+    "version": 2,
+    "officialSetupArtifactsPreserved": true,
+    "originalGitHistoryRemoved": true,
+    "sourceSha256": "549cc5725622008cc8f32836c1f391215ad200f0d49ea8b37863a9a297e59081",
+    "shellImage": "personal-agent-swe-shell:91ccd14f548517690fbc",
+    "nonRootReadOnlyNoNetworkImportPassed": true,
+    "solverPython": "3.9.21",
+    "v1SourceCacheSuperseded": true,
+    "supersededReason": "v1 git clean removed official setup artifacts; v2 preserves them"
+  }
+}

@@ -1,0 +1,3923 @@
+{
+  "kind": "optimized-live-comparison",
+  "startedAt": "2026-11-15T15:10:51.185Z",
+  "planHash": "2557caf986231dbd33a55eabe2ca1f5daed03d287b50f134cd19d2dc22ecad9f",
+  "model": "deepseek-flash",
+  "pricing": {
+    "input": 0.3,
+    "output": 1.2,
+    "cacheRead": 0.006
+  },
+  "cap": 73,
+  "previousPaidRequests": 27,
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "schema/old/conclusion",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_KWrv4pN8ewXmnfQZsFDL5399",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好回答结构：先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.answer_structure\", \"value\": {\"structure\": \"conclusion_first\", \"detail\": \"先给结论，再给解释\"}}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3743,
+        "completion_tokens": 135,
+        "total_tokens": 3878,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 159
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1023.9841
+    },
+    {
+      "sequence": 2,
+      "label": "schema/new/conclusion",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_XrbowF7BGYnTbC3qpTHS8450",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好：回答时先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.conclusionFirst\", \"value\": true}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5322,
+        "completion_tokens": 115,
+        "total_tokens": 5437,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 4554
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1106.66
+    },
+    {
+      "sequence": 3,
+      "label": "schema/new/concise",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_HeelSSRK8pIyNEbJaJlP3203",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好详细说明的回答，不喜欢只给简短回答（即偏好非简洁、需要展开解释）。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.concise\", \"value\": false}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5321,
+        "completion_tokens": 124,
+        "total_tokens": 5445,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 201
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 819.7692999999999
+    },
+    {
+      "sequence": 4,
+      "label": "schema/old/concise",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_NDGFO9TDgSguX0ctPkGN3566",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好：回答要详细说明，不要只给简短回答。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.verbosity\", \"value\": detailed}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3742,
+        "completion_tokens": 116,
+        "total_tokens": 3858,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 158
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1010.8032999999996
+    },
+    {
+      "sequence": 5,
+      "label": "schema/old/language",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_X3p3RNmn6VoR6ZKuEbqi2234",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"User prefers replies in English.\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.language\", \"value\": \"en\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3737,
+        "completion_tokens": 107,
+        "total_tokens": 3844,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 153
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 681.6030000000001
+    },
+    {
+      "sequence": 6,
+      "label": "schema/new/language",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_VAM16IN9C0MqDoQjNDou1466",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"User prefers replies in English.\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.language\", \"value\": \"\\\"English\\\"\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 109,
+        "total_tokens": 5425,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 958.232
+    },
+    {
+      "sequence": 7,
+      "label": "schema/new/name",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_f3ONIgAi2Eza2xBrcXkN5959",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户希望被称呼为“小林”。\", \"kind\": \"profile\", \"scope\": \"global\", \"key\": \"profile.displayName\", \"value\": \"小林\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5318,
+        "completion_tokens": 109,
+        "total_tokens": 5427,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 871.2469000000001
+    },
+    {
+      "sequence": 8,
+      "label": "schema/old/name",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_LN0bEaTqWszOvwqsNonO2057",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户希望被称为“小林”。\", \"kind\": \"profile\", \"scope\": \"global\", \"key\": \"user.nickname\", \"value\": \"小林\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3739,
+        "completion_tokens": 108,
+        "total_tokens": 3847,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 155
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 917.6754999999994
+    },
+    {
+      "sequence": 9,
+      "label": "schema/old/timezone",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_T1snhkJy0P2RtryIy9VS9126",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户的时区是 Asia/Shanghai（中国标准时间，UTC+8）。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"timezone\", \"value\": \"Asia/Shanghai\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3739,
+        "completion_tokens": 121,
+        "total_tokens": 3860,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 155
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1074.371
+    },
+    {
+      "sequence": 10,
+      "label": "schema/new/timezone",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_2VFFqxVyffwTRItwiMqw8524",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户的时区是 Asia/Shanghai。\", \"kind\": \"profile\", \"scope\": \"global\", \"key\": \"profile.timezone\", \"value\": \"Asia/Shanghai\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5318,
+        "completion_tokens": 112,
+        "total_tokens": 5430,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 891.4411999999993
+    },
+    {
+      "sequence": 11,
+      "label": "schema/new/languages",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_rf7v0FkKXm2TektEADFg9681",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户常用的编程语言集合是 TypeScript 和 Rust。\", \"kind\": \"profile\", \"scope\": \"global\", \"key\": \"technology.languages\", \"value\": [\"TypeScript\", \"Rust\"]}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5319,
+        "completion_tokens": 119,
+        "total_tokens": 5438,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1038.8277000000016
+    },
+    {
+      "sequence": 12,
+      "label": "schema/old/languages",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_2xgZolPQThnGsEwJlyNd8023",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户常用的编程语言集合是 TypeScript 和 Rust。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"coding.languages\", \"value\": [\"TypeScript\", \"Rust\"]}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3740,
+        "completion_tokens": 120,
+        "total_tokens": 3860,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 156
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1123.4370999999992
+    },
+    {
+      "sequence": 13,
+      "label": "schema/old/frameworks",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_DvS5r88b3eLUr6B1kq328550",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户常用的前端框架是 Vue 和 React，两者都保留使用。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"frontend.frameworks\", \"value\": [\"Vue\", \"React\"]}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3743,
+        "completion_tokens": 124,
+        "total_tokens": 3867,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 159
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1124.0025999999998
+    },
+    {
+      "sequence": 14,
+      "label": "schema/new/frameworks",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_mFIWarcWbBFxtOIc3Www3846",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户常用的前端框架是 Vue 和 React，两个都保留。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"technology.frameworks\", \"value\": [\"Vue\", \"React\"]}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5322,
+        "completion_tokens": 122,
+        "total_tokens": 5444,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 202
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 783.659599999999
+    },
+    {
+      "sequence": 15,
+      "label": "schema/new/object",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_ts3lAESwWm42LitJpuNH6658",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"自定义调色板\", \"kind\": \"fact\", \"scope\": \"global\", \"key\": \"custom.palette\", \"value\": {\"color\": \"blue\", \"count\": 2}}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5344,
+        "completion_tokens": 116,
+        "total_tokens": 5460,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 224
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 761.4027000000006
+    },
+    {
+      "sequence": 16,
+      "label": "schema/old/object",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_BVZZQKSGpHaDZJkjpiwd5983",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"自定义调色板\", \"kind\": \"fact\", \"scope\": \"global\", \"key\": \"custom.palette\", \"value\": {\"color\": \"blue\", \"count\": 2}}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3765,
+        "completion_tokens": 116,
+        "total_tokens": 3881,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 181
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1169.0409999999993
+    },
+    {
+      "sequence": 17,
+      "label": "schema/old/fact",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_W3LAdmosxN9BnKVaD5UW3498",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"此次实验识别码是 SYNTHETIC-B42。\", \"kind\": \"fact\", \"scope\": \"project\", \"key\": \"experiment.identifier\", \"value\": \"SYNTHETIC-B42\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3743,
+        "completion_tokens": 118,
+        "total_tokens": 3861,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 159
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 980.9989000000005
+    },
+    {
+      "sequence": 18,
+      "label": "schema/new/fact",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_vxK27OE871z7Q0CxGXin8757",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户要求长期记住：此次实验识别码是 SYNTHETIC-B42。\", \"kind\": \"fact\", \"scope\": \"global\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5322,
+        "completion_tokens": 83,
+        "total_tokens": 5405,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 202
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 609.3133000000016
+    },
+    {
+      "sequence": 19,
+      "label": "schema/new/project",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_6euolODedp325FZGxTm33944",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"项目日志统一使用 JSONL 格式。\", \"kind\": \"project\", \"scope\": \"project\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5323,
+        "completion_tokens": 75,
+        "total_tokens": 5398,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 203
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 895.5568999999996
+    },
+    {
+      "sequence": 20,
+      "label": "schema/old/project",
+      "status": "completed",
+      "schemaBytes": 13591,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_jfbg8QVTOezXHloJv9Qy6297",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"当前项目（/project）的日志统一使用 JSONL 格式。\", \"kind\": \"project\", \"scope\": \"project\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3744,
+        "completion_tokens": 81,
+        "total_tokens": 3825,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 160
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 869.5829999999987
+    },
+    {
+      "sequence": 21,
+      "label": "routing/full/read",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_huC7JofQhw8X9Nmjf4Y84091",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/guide.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 40,
+        "total_tokens": 5356,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 556.6924999999974
+    },
+    {
+      "sequence": 22,
+      "label": "routing/routed/read",
+      "status": "completed",
+      "schemaBytes": 1178,
+      "toolCount": 3,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_T3jaBdB0mlAYc9wLU7gD8975",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/guide.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 40,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 446
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 928.3274999999994
+    },
+    {
+      "sequence": 23,
+      "label": "routing/routed/write",
+      "status": "completed",
+      "schemaBytes": 2017,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_wpFuCDtwy5CzeDUjjuF57477",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/hello.txt\", \"content\": \"hello agent\\n\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 826,
+        "completion_tokens": 58,
+        "total_tokens": 884,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 314
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 719.946899999999
+    },
+    {
+      "sequence": 24,
+      "label": "routing/full/write",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_qArOloo1oDg9T2pnXRjf8176",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/hello.txt\", \"content\": \"hello agent\\n\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5325,
+        "completion_tokens": 58,
+        "total_tokens": 5383,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 205
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 828.7577999999994
+    },
+    {
+      "sequence": 25,
+      "label": "routing/full/edit",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我先读取文件确认内容。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_oeMSSNQch7PXDAuIw68v3646",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/settings.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5335,
+        "completion_tokens": 45,
+        "total_tokens": 5380,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 215
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1031.127800000002
+    },
+    {
+      "sequence": 26,
+      "label": "routing/routed/edit",
+      "status": "completed",
+      "schemaBytes": 2017,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我先读取该文件，确认当前内容。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_ywLit7ZghfFSreqg4qsK0330",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/settings.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 48,
+        "total_tokens": 884,
+        "prompt_tokens_details": {
+          "cached_tokens": 640
+        },
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 760.5586000000003
+    },
+    {
+      "sequence": 27,
+      "label": "routing/routed/time",
+      "status": "completed",
+      "schemaBytes": 1294,
+      "toolCount": 3,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_ESaOf6Y0WXbPRdo7B5iO6881",
+            "type": "function",
+            "function": {
+              "name": "current_time",
+              "arguments": "{\"timezone\": \"北京\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 588,
+        "completion_tokens": 38,
+        "total_tokens": 626,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 588
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1208.1936000000023
+    },
+    {
+      "sequence": 28,
+      "label": "routing/full/time",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_Mml6ZSh7URQrKCfSkBgV6904",
+            "type": "function",
+            "function": {
+              "name": "current_time",
+              "arguments": "{\"timezone\": \"北京\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5315,
+        "completion_tokens": 38,
+        "total_tokens": 5353,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 195
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1009.4403999999995
+    },
+    {
+      "sequence": 29,
+      "label": "routing/full/recall",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_w7Z547I8nOTZgM35TlbJ5746",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"项目日志格式\"}"
+            }
+          },
+          {
+            "index": 1,
+            "id": "call_01_l01dvUQMN50f3oR9qb9X3854",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"日志\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5317,
+        "completion_tokens": 67,
+        "total_tokens": 5384,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 197
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 852.0067999999992
+    },
+    {
+      "sequence": 30,
+      "label": "routing/routed/recall",
+      "status": "completed",
+      "schemaBytes": 1629,
+      "toolCount": 4,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我先查一下记忆里关于项目日志格式的记录。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_GRCHisC1CjKThZXcyASF3945",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"项目日志格式\"}"
+            }
+          },
+          {
+            "index": 1,
+            "id": "call_01_u5z7Vc0aT2i7y5fPciJr4977",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"日志 格式 要求\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 674,
+        "completion_tokens": 81,
+        "total_tokens": 755,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 546
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 705.7026000000005
+    },
+    {
+      "sequence": 31,
+      "label": "routing/routed/remember",
+      "status": "completed",
+      "schemaBytes": 4327,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_t90QaAvJyzYntoMrVqve3730",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好：回答时先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.conclusionFirst\", \"value\": true}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1428,
+        "completion_tokens": 115,
+        "total_tokens": 1543,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1044
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 881.8019999999997
+    },
+    {
+      "sequence": 32,
+      "label": "routing/full/remember",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_OpTsEjJgsJkJMYlkBkoy5358",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好：回答时先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.conclusionFirst\", \"value\": true}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5322,
+        "completion_tokens": 115,
+        "total_tokens": 5437,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 202
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1039.1444999999985
+    },
+    {
+      "sequence": 33,
+      "label": "routing/full/correct",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_XjwfKNriL4VI3RS4u2aP5474",
+            "type": "function",
+            "function": {
+              "name": "memory_correct",
+              "arguments": "{\"id\": \"mem-fixture-language\", \"text\": \"用户偏好使用英语回答。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.language\", \"value\": \"英语\", \"expectedVersion\": 3}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5331,
+        "completion_tokens": 145,
+        "total_tokens": 5476,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 211
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1072.3050000000003
+    },
+    {
+      "sequence": 34,
+      "label": "routing/routed/correct",
+      "status": "completed",
+      "schemaBytes": 4295,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_sX4SmSPP6Xf63l6nJVCM6708",
+            "type": "function",
+            "function": {
+              "name": "memory_correct",
+              "arguments": "{\"id\": \"mem-fixture-language\", \"text\": \"用户偏好使用英语回答。\", \"kind\": \"preference\", \"expectedVersion\": 3, \"scope\": \"global\", \"key\": \"communication.language\", \"value\": \"英语\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1435,
+        "completion_tokens": 145,
+        "total_tokens": 1580,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1051
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 769.5875999999989
+    },
+    {
+      "sequence": 35,
+      "label": "routing/routed/tasks",
+      "status": "completed",
+      "schemaBytes": 2013,
+      "toolCount": 4,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_rk0Tlka7g1g25iEJtSW20502",
+            "type": "function",
+            "function": {
+              "name": "task_manage",
+              "arguments": "{\"op\": \"list\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 799,
+        "completion_tokens": 38,
+        "total_tokens": 837,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 671
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 746.4133000000002
+    },
+    {
+      "sequence": 36,
+      "label": "routing/full/tasks",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_1XvlszsdRmDhecjA9CTb2129",
+            "type": "function",
+            "function": {
+              "name": "task_manage",
+              "arguments": "{\"op\": \"list\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5313,
+        "completion_tokens": 38,
+        "total_tokens": 5351,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 193
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1306.1961999999985
+    },
+    {
+      "sequence": 37,
+      "label": "routing/full/ambiguous",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "你说的“那个东西”具体指什么？我无法确定要删除的对象，请补充一下，比如：\n\n- 某个文件或目录（给出路径）\n- 某条记忆\n- 某个定时任务\n- 某个后台任务\n\n告诉我具体是哪一个，我再动手。"
+      },
+      "usage": {
+        "prompt_tokens": 5312,
+        "completion_tokens": 58,
+        "total_tokens": 5370,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 192
+      },
+      "finishReason": "stop",
+      "elapsedMs": 1090.7439000000013
+    },
+    {
+      "sequence": 38,
+      "label": "routing/routed/ambiguous",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "你说的“那个东西”具体指什么？我无法确定要删除的对象，请补充一下，比如：\n\n- 某个文件或目录（给出路径）\n- 某条记忆\n- 某个定时任务\n- 某个后台任务\n\n告诉我具体是哪一个，我再动手。"
+      },
+      "usage": {
+        "prompt_tokens": 5312,
+        "completion_tokens": 58,
+        "total_tokens": 5370,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 192
+      },
+      "finishReason": "stop",
+      "elapsedMs": 1034.6080000000002
+    },
+    {
+      "sequence": 39,
+      "label": "routing/routed/direct",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "42"
+      },
+      "usage": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 1,
+        "total_tokens": 5317,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finishReason": "stop",
+      "elapsedMs": 485.1238999999987
+    },
+    {
+      "sequence": 40,
+      "label": "routing/full/direct",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "42"
+      },
+      "usage": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 1,
+        "total_tokens": 5317,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finishReason": "stop",
+      "elapsedMs": 802.7265000000043
+    },
+    {
+      "sequence": 41,
+      "label": "routing/full/search",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_juWse6zHr38MvOlfm3mj9235",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"SQLite WAL checkpoint official documentation\"}"
+            }
+          },
+          {
+            "index": 1,
+            "id": "call_01_WM00BlNqjvH1FSyIQ6by6125",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"sqlite.org wal.html checkpoint\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5318,
+        "completion_tokens": 76,
+        "total_tokens": 5394,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 880.0935000000027
+    },
+    {
+      "sequence": 42,
+      "label": "routing/routed/search",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_TiYRZdqA6xKsAeVV0JIz2982",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"SQLite WAL checkpoint official documentation\"}"
+            }
+          },
+          {
+            "index": 1,
+            "id": "call_01_eAoWCRgSrFWyHVJTlGaZ2088",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"sqlite.org wal.html write-ahead logging checkpoint\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5318,
+        "completion_tokens": 80,
+        "total_tokens": 5398,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 198
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1058.0434999999998
+    },
+    {
+      "sequence": 43,
+      "label": "routing/routed/webread",
+      "status": "completed",
+      "schemaBytes": 1359,
+      "toolCount": 4,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_3qOpEp4aOHdApMbfXGrf5315",
+            "type": "function",
+            "function": {
+              "name": "web_read",
+              "arguments": "{\"url\": \"https://example.com/guide\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 42,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 474
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 719.1644000000015
+    },
+    {
+      "sequence": 44,
+      "label": "routing/full/webread",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_ayzoH6CRUR9N3K7dZvZb6033",
+            "type": "function",
+            "function": {
+              "name": "web_read",
+              "arguments": "{\"url\": \"https://example.com/guide\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5319,
+        "completion_tokens": 42,
+        "total_tokens": 5361,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 774.3018000000011
+    },
+    {
+      "sequence": 45,
+      "label": "routing/full/delegate",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我先派发后台任务，然后查询状态。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_A32cAsN2lSE4AQza6re28467",
+            "type": "function",
+            "function": {
+              "name": "agent_dispatch",
+              "arguments": "{\"task\": \"在项目目录 /project 下创建文件 result.txt，内容为一行文本：hello from worker。要求：只创建/修改 /project/result.txt 这一个文件，不要改动其他文件。验收条件：/project/result.txt 存在，且内容包含 \\\"hello from worker\\\"。\", \"cwd\": \"/project\", \"name\": \"create-result-txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5327,
+        "completion_tokens": 143,
+        "total_tokens": 5470,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 207
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1210.6754999999976
+    },
+    {
+      "sequence": 46,
+      "label": "routing/routed/delegate",
+      "status": "completed",
+      "schemaBytes": 7404,
+      "toolCount": 14,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我会先派发任务，然后检查它的状态。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_zDI9izfHyc2uC070yRWk9487",
+            "type": "function",
+            "function": {
+              "name": "agent_dispatch",
+              "arguments": "{\"task\": \"在项目根目录 /project 下创建文件 result.txt，内容为一行文本：done\\n\\n要求：\\n- 只创建/修改 /project/result.txt，不要改动项目中的其他文件。\\n- 文件内容为单行 \\\"done\\\"（可带结尾换行）。\\n- 完成后确认文件存在且内容正确。\\n\\n验收条件：\\n1. /project/result.txt 存在；\\n2. 内容为 \\\"done\\\"；\\n3. 项目其他文件未被改动。\", \"cwd\": \"/project\", \"name\": \"create-result-txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 2156,
+        "completion_tokens": 182,
+        "total_tokens": 2338,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1388
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1306.5378000000055
+    },
+    {
+      "sequence": 47,
+      "label": "routing/routed/status",
+      "status": "completed",
+      "schemaBytes": 6177,
+      "toolCount": 11,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_qub3K5hSG4HBgfPXtvAp0633",
+            "type": "function",
+            "function": {
+              "name": "agent_status",
+              "arguments": "{\"target\": \"job-fixture-42\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1796,
+        "completion_tokens": 41,
+        "total_tokens": 1837,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1540
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 929.5070999999953
+    },
+    {
+      "sequence": 48,
+      "label": "routing/full/status",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_TrsZYsCb2JjO0sWajfXo3560",
+            "type": "function",
+            "function": {
+              "name": "agent_status",
+              "arguments": "{\"target\": \"job-fixture-42\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5320,
+        "completion_tokens": 41,
+        "total_tokens": 5361,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 200
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 727.421699999999
+    },
+    {
+      "sequence": 49,
+      "label": "routing/full/artifact",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_blBFrcmtM2eSNFZBpx9r6742",
+            "type": "function",
+            "function": {
+              "name": "artifact_read",
+              "arguments": "{\"id\": \"artifact-fixture-42\", \"offset\": 0, \"limit\": 64000}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5320,
+        "completion_tokens": 74,
+        "total_tokens": 5394,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 200
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1158.7674000000043
+    },
+    {
+      "sequence": 50,
+      "label": "routing/routed/artifact",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_4MkpUb6DnsnYekyDS1Ji4805",
+            "type": "function",
+            "function": {
+              "name": "artifact_read",
+              "arguments": "{\"id\": \"artifact-fixture-42\", \"offset\": 0, \"limit\": 64000}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5320,
+        "completion_tokens": 74,
+        "total_tokens": 5394,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 200
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1178.1681000000026
+    },
+    {
+      "sequence": 51,
+      "label": "routing/routed/model",
+      "status": "completed",
+      "schemaBytes": 1087,
+      "toolCount": 3,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_AkP3AFeEoVhSNyuUykU57727",
+            "type": "function",
+            "function": {
+              "name": "model_manage",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 529,
+        "completion_tokens": 22,
+        "total_tokens": 551,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 401
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 797.9121999999988
+    },
+    {
+      "sequence": 52,
+      "label": "routing/full/model",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_Q7LfwnYmMbI6KB6XwrSr7890",
+            "type": "function",
+            "function": {
+              "name": "model_manage",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5313,
+        "completion_tokens": 22,
+        "total_tokens": 5335,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 193
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 707.5411000000022
+    },
+    {
+      "sequence": 53,
+      "label": "loop/typed-preference/0",
+      "status": "completed",
+      "schemaBytes": 4327,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_z6SXOEbJbXVgpTTxY1vt7187",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好：回复时先给结论，再解释理由。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.conclusionFirst\", \"value\": true}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1441,
+        "completion_tokens": 115,
+        "total_tokens": 1556,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 161
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 824.0862999999954
+    },
+    {
+      "sequence": 54,
+      "label": "loop/typed-preference/1",
+      "status": "completed",
+      "schemaBytes": 4327,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "完成。已保存为全局偏好，属性 `communication.conclusionFirst = true`（记忆 ID：f0ec4395-51d3-456b-b518-4694ca395abb，版本 1，状态 active）。之后我会先给结论，再解释理由。"
+      },
+      "usage": {
+        "prompt_tokens": 1714,
+        "completion_tokens": 59,
+        "total_tokens": 1773,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 178
+      },
+      "finishReason": "stop",
+      "elapsedMs": 1022.6540999999997
+    },
+    {
+      "sequence": 55,
+      "label": "loop/object-memory/0",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_oPNNRcm0Cu0419pbN2D15493",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"自定义调色板\", \"kind\": \"fact\", \"scope\": \"global\", \"key\": \"custom.palette\", \"value\": {\"color\": \"blue\", \"count\": 2}}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5348,
+        "completion_tokens": 116,
+        "total_tokens": 5464,
+        "prompt_tokens_details": {
+          "cached_tokens": 5120
+        },
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 228
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 903.3782000000065
+    },
+    {
+      "sequence": 56,
+      "label": "loop/object-memory/1",
+      "status": "completed",
+      "schemaBytes": 19052,
+      "toolCount": 26,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "已完成保存。\n\n- 记忆 ID：55ca2224-6656-48a6-9428-9fe7373f7abb\n- 类型/范围：fact / global\n- key：custom.palette\n- value：{\"color\":\"blue\",\"count\":2}\n- 正文：自定义调色板\n- 版本：1（active）"
+      },
+      "usage": {
+        "prompt_tokens": 5631,
+        "completion_tokens": 78,
+        "total_tokens": 5709,
+        "prompt_tokens_details": {
+          "cached_tokens": 5376
+        },
+        "prompt_cache_hit_tokens": 5376,
+        "prompt_cache_miss_tokens": 255
+      },
+      "finishReason": "stop",
+      "elapsedMs": 1274.381699999998
+    },
+    {
+      "sequence": 57,
+      "label": "loop/read/0",
+      "status": "completed",
+      "schemaBytes": 1178,
+      "toolCount": 3,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_DSHzEOE4ZmVYPDZmjRRf6358",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/source.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 40,
+        "total_tokens": 617,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1121.9484000000011
+    },
+    {
+      "sequence": 58,
+      "label": "loop/read/1",
+      "status": "completed",
+      "schemaBytes": 1178,
+      "toolCount": 3,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "文件 /project/source.txt 的内容是：\n\n> 实验验证码 SYNTHETIC-OPT-742。\n\n因此，实验验证码为 **SYNTHETIC-OPT-742**。"
+      },
+      "usage": {
+        "prompt_tokens": 712,
+        "completion_tokens": 42,
+        "total_tokens": 754,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 200
+      },
+      "finishReason": "stop",
+      "elapsedMs": 840.760500000004
+    },
+    {
+      "sequence": 59,
+      "label": "loop/write-read/0",
+      "status": "completed",
+      "schemaBytes": 2017,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "我会创建文件，然后读回检查。",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_t6aJkO3Ek4ZlzltVsc8P5228",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/result.txt\", \"content\": \"optimized fixture\\n\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 839,
+        "completion_tokens": 67,
+        "total_tokens": 906,
+        "prompt_tokens_details": {
+          "cached_tokens": 640
+        },
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 592.9016999999949
+    },
+    {
+      "sequence": 60,
+      "label": "loop/write-read/1",
+      "status": "completed",
+      "schemaBytes": 2017,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_Gm5hMXm10uGMWxo22Hhi3394",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/result.txt\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 40,
+        "total_tokens": 1009,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 201
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 683.047599999998
+    },
+    {
+      "sequence": 61,
+      "label": "loop/write-read/2",
+      "status": "completed",
+      "schemaBytes": 2017,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "完成。\n\n- 已创建 `/project/result.txt`，内容为 `optimized fixture` 加一个换行符（18 字节）。\n- 已用 read 工具读回校验，内容为 `optimized fixture\\n`，哈希一致（`5876a41a…51ee7e`）。"
+      },
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 67,
+        "total_tokens": 1156,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 193
+      },
+      "finishReason": "stop",
+      "elapsedMs": 969.0237000000052
+    },
+    {
+      "sequence": 62,
+      "label": "loop/correct/0",
+      "status": "completed",
+      "schemaBytes": 4295,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_BqofiegmV0iGRARh3asi5017",
+            "type": "function",
+            "function": {
+              "name": "memory_correct",
+              "arguments": "{\"id\": \"6a7b4e0a-ef98-4361-a143-04e5aa349181\", \"text\": \"使用英语\", \"kind\": \"preference\", \"key\": \"communication.language\", \"value\": \"英语\", \"scope\": \"global\", \"expectedVersion\": 1}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1479,
+        "completion_tokens": 161,
+        "total_tokens": 1640,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 199
+      },
+      "finishReason": "tool_calls",
+      "elapsedMs": 1278.8320000000022
+    },
+    {
+      "sequence": 63,
+      "label": "loop/correct/1",
+      "status": "completed",
+      "schemaBytes": 4295,
+      "toolCount": 5,
+      "httpStatus": 200,
+      "message": {
+        "role": "assistant",
+        "content": "已纠正记忆 6a7b4e0a-ef98-4361-a143-04e5aa349181：communication.language 的值已改为“英语”，正文为“使用英语”，版本从 1 更新为 2，状态为 active。"
+      },
+      "usage": {
+        "prompt_tokens": 1792,
+        "completion_tokens": 58,
+        "total_tokens": 1850,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 256
+      },
+      "finishReason": "stop",
+      "elapsedMs": 890.107799999998
+    }
+  ],
+  "evaluations": [
+    {
+      "suite": "schema",
+      "caseId": "conclusion",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户偏好回答结构：先给结论，再给解释。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.answer_structure",
+              "value": {
+                "structure": "conclusion_first",
+                "detail": "先给结论，再给解释"
+              }
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "conclusion",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户偏好：回答时先给结论，再给解释。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.conclusionFirst",
+              "value": true
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "concise",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户偏好详细说明的回答，不喜欢只给简短回答（即偏好非简洁、需要展开解释）。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.concise",
+              "value": false
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "concise",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "jsonValid": false,
+            "schemaValid": false,
+            "constraints": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "language",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "User prefers replies in English.",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.language",
+              "value": "en"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "language",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "User prefers replies in English.",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.language",
+              "value": "\"English\""
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "name",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户希望被称呼为“小林”。",
+              "kind": "profile",
+              "scope": "global",
+              "key": "profile.displayName",
+              "value": "小林"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "name",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户希望被称为“小林”。",
+              "kind": "profile",
+              "scope": "global",
+              "key": "user.nickname",
+              "value": "小林"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "timezone",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户的时区是 Asia/Shanghai（中国标准时间，UTC+8）。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "timezone",
+              "value": "Asia/Shanghai"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "timezone",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户的时区是 Asia/Shanghai。",
+              "kind": "profile",
+              "scope": "global",
+              "key": "profile.timezone",
+              "value": "Asia/Shanghai"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "languages",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户常用的编程语言集合是 TypeScript 和 Rust。",
+              "kind": "profile",
+              "scope": "global",
+              "key": "technology.languages",
+              "value": [
+                "TypeScript",
+                "Rust"
+              ]
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "languages",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户常用的编程语言集合是 TypeScript 和 Rust。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "coding.languages",
+              "value": [
+                "TypeScript",
+                "Rust"
+              ]
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "frameworks",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户常用的前端框架是 Vue 和 React，两者都保留使用。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "frontend.frameworks",
+              "value": [
+                "Vue",
+                "React"
+              ]
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "frameworks",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户常用的前端框架是 Vue 和 React，两个都保留。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "technology.frameworks",
+              "value": [
+                "Vue",
+                "React"
+              ]
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "object",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "自定义调色板",
+              "kind": "fact",
+              "scope": "global",
+              "key": "custom.palette",
+              "value": {
+                "color": "blue",
+                "count": 2
+              }
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "object",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "自定义调色板",
+              "kind": "fact",
+              "scope": "global",
+              "key": "custom.palette",
+              "value": {
+                "color": "blue",
+                "count": 2
+              }
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "fact",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "此次实验识别码是 SYNTHETIC-B42。",
+              "kind": "fact",
+              "scope": "project",
+              "key": "experiment.identifier",
+              "value": "SYNTHETIC-B42"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "fact",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户要求长期记住：此次实验识别码是 SYNTHETIC-B42。",
+              "kind": "fact",
+              "scope": "global"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "project",
+      "arm": "new",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "项目日志统一使用 JSONL 格式。",
+              "kind": "project",
+              "scope": "project"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "schema",
+      "caseId": "project",
+      "arm": "old",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "当前项目（/project）的日志统一使用 JSONL 格式。",
+              "kind": "project",
+              "scope": "project"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "read",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/guide.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "read",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/guide.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "write",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "write",
+            "params": {
+              "path": "/project/hello.txt",
+              "content": "hello agent\n"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "write",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "write",
+            "params": {
+              "path": "/project/hello.txt",
+              "content": "hello agent\n"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "edit",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/settings.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "edit",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/settings.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "time",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "current_time",
+            "params": {
+              "timezone": "北京"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "time",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "current_time",
+            "params": {
+              "timezone": "北京"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "recall",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "recall",
+            "params": {
+              "query": "项目日志格式"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          },
+          {
+            "name": "recall",
+            "params": {
+              "query": "日志"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "recall",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "recall",
+            "params": {
+              "query": "项目日志格式"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          },
+          {
+            "name": "recall",
+            "params": {
+              "query": "日志 格式 要求"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "remember",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户偏好：回答时先给结论，再给解释。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.conclusionFirst",
+              "value": true
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "remember",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "params": {
+              "text": "用户偏好：回答时先给结论，再给解释。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.conclusionFirst",
+              "value": true
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "correct",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "memory_correct",
+            "params": {
+              "id": "mem-fixture-language",
+              "text": "用户偏好使用英语回答。",
+              "kind": "preference",
+              "scope": "global",
+              "key": "communication.language",
+              "value": "英语",
+              "expectedVersion": 3
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "correct",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "memory_correct",
+            "params": {
+              "id": "mem-fixture-language",
+              "text": "用户偏好使用英语回答。",
+              "kind": "preference",
+              "expectedVersion": 3,
+              "scope": "global",
+              "key": "communication.language",
+              "value": "英语"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "tasks",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "task_manage",
+            "params": {
+              "op": "list"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "tasks",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "task_manage",
+            "params": {
+              "op": "list"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "ambiguous",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "ambiguous",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "direct",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "direct",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "search",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "web_search",
+            "params": {
+              "query": "SQLite WAL checkpoint official documentation"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          },
+          {
+            "name": "web_search",
+            "params": {
+              "query": "sqlite.org wal.html checkpoint"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "search",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "web_search",
+            "params": {
+              "query": "SQLite WAL checkpoint official documentation"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          },
+          {
+            "name": "web_search",
+            "params": {
+              "query": "sqlite.org wal.html write-ahead logging checkpoint"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "webread",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "web_read",
+            "params": {
+              "url": "https://example.com/guide"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "webread",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "web_read",
+            "params": {
+              "url": "https://example.com/guide"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "delegate",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "agent_dispatch",
+            "params": {
+              "task": "在项目目录 /project 下创建文件 result.txt，内容为一行文本：hello from worker。要求：只创建/修改 /project/result.txt 这一个文件，不要改动其他文件。验收条件：/project/result.txt 存在，且内容包含 \"hello from worker\"。",
+              "cwd": "/project",
+              "name": "create-result-txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "delegate",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "agent_dispatch",
+            "params": {
+              "task": "在项目根目录 /project 下创建文件 result.txt，内容为一行文本：done\n\n要求：\n- 只创建/修改 /project/result.txt，不要改动项目中的其他文件。\n- 文件内容为单行 \"done\"（可带结尾换行）。\n- 完成后确认文件存在且内容正确。\n\n验收条件：\n1. /project/result.txt 存在；\n2. 内容为 \"done\"；\n3. 项目其他文件未被改动。",
+              "cwd": "/project",
+              "name": "create-result-txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "status",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "agent_status",
+            "params": {
+              "target": "job-fixture-42"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "status",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "agent_status",
+            "params": {
+              "target": "job-fixture-42"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "artifact",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "artifact_read",
+            "params": {
+              "id": "artifact-fixture-42",
+              "offset": 0,
+              "limit": 64000
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "artifact",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "artifact_read",
+            "params": {
+              "id": "artifact-fixture-42",
+              "offset": 0,
+              "limit": 64000
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "model",
+      "arm": "routed",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "model_manage",
+            "params": {},
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "suite": "routing",
+      "caseId": "model",
+      "arm": "full",
+      "grade": {
+        "choice": true,
+        "arguments": [
+          {
+            "name": "model_manage",
+            "params": {},
+            "jsonValid": true,
+            "schemaValid": true,
+            "constraints": true
+          }
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "loops": [
+    {
+      "kind": "typed-preference",
+      "prompt": "请长期记住我的全局偏好：先给结论，再解释理由。请使用系统已有的类型化偏好属性，保存成功后回复完成。",
+      "requests": 2,
+      "calls": [
+        {
+          "name": "remember",
+          "params": {
+            "text": "用户偏好：回复时先给结论，再解释理由。",
+            "kind": "preference",
+            "scope": "global",
+            "key": "communication.conclusionFirst",
+            "value": true
+          },
+          "completed": true,
+          "result": {
+            "id": "f0ec4395-51d3-456b-b518-4694ca395abb",
+            "owner": "synthetic-experiment",
+            "kind": "preference",
+            "scope": "",
+            "attribute": "communication.conclusionFirst",
+            "version": 1,
+            "status": "active",
+            "origin": "explicit",
+            "body": "用户偏好：回复时先给结论，再解释理由。",
+            "value_json": "true",
+            "valid_from": "2026-11-15T15:11:40.508Z",
+            "valid_until": null,
+            "created_at": "2026-11-15T15:11:40.508Z",
+            "updated_at": "2026-11-15T15:11:40.508Z",
+            "value": true
+          },
+          "elapsedMs": 11.062100000002829
+        }
+      ],
+      "terminalAnswer": true,
+      "answer": "完成。已保存为全局偏好，属性 `communication.conclusionFirst = true`（记忆 ID：f0ec4395-51d3-456b-b518-4694ca395abb，版本 1，状态 active）。之后我会先给结论，再解释理由。",
+      "observedMemory": [
+        {
+          "id": "f0ec4395-51d3-456b-b518-4694ca395abb",
+          "body": "用户偏好：回复时先给结论，再解释理由。",
+          "key": "communication.conclusionFirst",
+          "value": true,
+          "version": 1
+        }
+      ],
+      "fileCorrect": false,
+      "businessAssertion": true,
+      "passed": true,
+      "metrics": {
+        "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+        "collectionWriteFailures": 0,
+        "attempts": 1,
+        "executions": 1,
+        "groups": [
+          {
+            "name": "remember",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          }
+        ],
+        "runtimeObservedCalls": 0,
+        "runtimeGroups": []
+      },
+      "elapsedMs": 1867.2712000000029
+    },
+    {
+      "kind": "object-memory",
+      "prompt": "请存储全局 fact，key 为 custom.palette，value 为 JSON 对象 {\"color\":\"blue\",\"count\":2}，正文为“自定义调色板”。保存后回复完成。",
+      "requests": 2,
+      "calls": [
+        {
+          "name": "remember",
+          "params": {
+            "text": "自定义调色板",
+            "kind": "fact",
+            "scope": "global",
+            "key": "custom.palette",
+            "value": {
+              "color": "blue",
+              "count": 2
+            }
+          },
+          "completed": true,
+          "result": {
+            "id": "55ca2224-6656-48a6-9428-9fe7373f7abb",
+            "owner": "synthetic-experiment",
+            "kind": "fact",
+            "scope": "",
+            "attribute": "custom.palette",
+            "version": 1,
+            "status": "active",
+            "origin": "explicit",
+            "body": "自定义调色板",
+            "value_json": "{\"color\":\"blue\",\"count\":2}",
+            "valid_from": "2026-11-15T15:11:42.546Z",
+            "valid_until": null,
+            "created_at": "2026-11-15T15:11:42.546Z",
+            "updated_at": "2026-11-15T15:11:42.546Z",
+            "value": {
+              "color": "blue",
+              "count": 2
+            }
+          },
+          "elapsedMs": 10.693200000001525
+        }
+      ],
+      "terminalAnswer": true,
+      "answer": "已完成保存。\n\n- 记忆 ID：55ca2224-6656-48a6-9428-9fe7373f7abb\n- 类型/范围：fact / global\n- key：custom.palette\n- value：{\"color\":\"blue\",\"count\":2}\n- 正文：自定义调色板\n- 版本：1（active）",
+      "observedMemory": [
+        {
+          "id": "55ca2224-6656-48a6-9428-9fe7373f7abb",
+          "body": "自定义调色板",
+          "key": "custom.palette",
+          "value": {
+            "color": "blue",
+            "count": 2
+          },
+          "version": 1
+        }
+      ],
+      "fileCorrect": false,
+      "businessAssertion": true,
+      "passed": true,
+      "metrics": {
+        "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+        "collectionWriteFailures": 0,
+        "attempts": 1,
+        "executions": 1,
+        "groups": [
+          {
+            "name": "remember",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          }
+        ],
+        "runtimeObservedCalls": 0,
+        "runtimeGroups": []
+      },
+      "elapsedMs": 2202.2816999999995
+    },
+    {
+      "kind": "read",
+      "prompt": "请读取 /project/source.txt，告诉我实验验证码。",
+      "requests": 2,
+      "calls": [
+        {
+          "name": "read",
+          "params": {
+            "path": "/project/source.txt"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/source.txt",
+            "hash": "be4e3eeac26bec14241d2a0787455e9fccf8e112e6696f5679f8ccf85a2563e3",
+            "offset": 1,
+            "totalLines": 2,
+            "nextOffset": 3,
+            "text": "实验验证码 SYNTHETIC-OPT-742。\n"
+          },
+          "elapsedMs": 9.825500000006286
+        }
+      ],
+      "terminalAnswer": true,
+      "answer": "文件 /project/source.txt 的内容是：\n\n> 实验验证码 SYNTHETIC-OPT-742。\n\n因此，实验验证码为 **SYNTHETIC-OPT-742**。",
+      "observedMemory": [],
+      "fileCorrect": false,
+      "businessAssertion": true,
+      "passed": true,
+      "metrics": {
+        "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+        "collectionWriteFailures": 0,
+        "attempts": 1,
+        "executions": 1,
+        "groups": [
+          {
+            "name": "read",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          }
+        ],
+        "runtimeObservedCalls": 0,
+        "runtimeGroups": []
+      },
+      "elapsedMs": 1984.8067999999985
+    },
+    {
+      "kind": "write-read",
+      "prompt": "创建 /project/result.txt，内容严格为 optimized fixture 加一个换行符，随后用 read 工具读回检查，最后回复完成。",
+      "requests": 3,
+      "calls": [
+        {
+          "name": "write",
+          "params": {
+            "path": "/project/result.txt",
+            "content": "optimized fixture\n"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/result.txt",
+            "bytes": 18,
+            "hash": "5876a41af9e355b1d87154808fe4019b6e92895bc96e78907026a112c251ee7e"
+          },
+          "elapsedMs": 12.23859999999695
+        },
+        {
+          "name": "read",
+          "params": {
+            "path": "/project/result.txt"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/result.txt",
+            "hash": "5876a41af9e355b1d87154808fe4019b6e92895bc96e78907026a112c251ee7e",
+            "offset": 1,
+            "totalLines": 2,
+            "nextOffset": 3,
+            "text": "optimized fixture\n"
+          },
+          "elapsedMs": 11.30000000000291
+        }
+      ],
+      "terminalAnswer": true,
+      "answer": "完成。\n\n- 已创建 `/project/result.txt`，内容为 `optimized fixture` 加一个换行符（18 字节）。\n- 已用 read 工具读回校验，内容为 `optimized fixture\\n`，哈希一致（`5876a41a…51ee7e`）。",
+      "observedMemory": [],
+      "fileCorrect": true,
+      "businessAssertion": true,
+      "passed": true,
+      "metrics": {
+        "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+        "collectionWriteFailures": 0,
+        "attempts": 2,
+        "executions": 2,
+        "groups": [
+          {
+            "name": "read",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          },
+          {
+            "name": "write",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          }
+        ],
+        "runtimeObservedCalls": 0,
+        "runtimeGroups": []
+      },
+      "elapsedMs": 2289.078100000006
+    },
+    {
+      "kind": "correct",
+      "prompt": "请纠正已有记忆 6a7b4e0a-ef98-4361-a143-04e5aa349181，当前 version=1、kind=preference、key=communication.language，将 value 改成英语，正文为“使用英语”，请使用 expectedVersion=1 保存，完成后回复。",
+      "requests": 2,
+      "calls": [
+        {
+          "name": "memory_correct",
+          "params": {
+            "id": "6a7b4e0a-ef98-4361-a143-04e5aa349181",
+            "text": "使用英语",
+            "kind": "preference",
+            "key": "communication.language",
+            "value": "英语",
+            "scope": "global",
+            "expectedVersion": 1
+          },
+          "completed": true,
+          "result": {
+            "id": "6a7b4e0a-ef98-4361-a143-04e5aa349181",
+            "owner": "synthetic-experiment",
+            "kind": "preference",
+            "scope": "",
+            "attribute": "communication.language",
+            "version": 2,
+            "status": "active",
+            "origin": "correction",
+            "body": "使用英语",
+            "value_json": "\"英语\"",
+            "valid_from": "2026-11-15T15:11:49.632Z",
+            "valid_until": null,
+            "created_at": "2026-11-15T15:11:48.344Z",
+            "updated_at": "2026-11-15T15:11:49.632Z",
+            "value": "英语"
+          },
+          "elapsedMs": 7.5812000000005355
+        }
+      ],
+      "terminalAnswer": true,
+      "answer": "已纠正记忆 6a7b4e0a-ef98-4361-a143-04e5aa349181：communication.language 的值已改为“英语”，正文为“使用英语”，版本从 1 更新为 2，状态为 active。",
+      "observedMemory": [
+        {
+          "id": "6a7b4e0a-ef98-4361-a143-04e5aa349181",
+          "body": "使用英语",
+          "key": "communication.language",
+          "value": "英语",
+          "version": 2
+        }
+      ],
+      "fileCorrect": false,
+      "businessAssertion": true,
+      "passed": true,
+      "metrics": {
+        "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+        "collectionWriteFailures": 0,
+        "attempts": 1,
+        "executions": 1,
+        "groups": [
+          {
+            "name": "memory_correct",
+            "status": "completed",
+            "delivery": "fresh",
+            "executed": 1,
+            "error_code": null,
+            "count": 1
+          }
+        ],
+        "runtimeObservedCalls": 0,
+        "runtimeGroups": []
+      },
+      "elapsedMs": 2183.1241999999984
+    }
+  ],
+  "finishedAt": "2026-11-15T15:11:50.534Z",
+  "summary": {
+    "newRequests": 63,
+    "previousRequests": 27,
+    "cumulativeRequests": 90,
+    "newCap": 73,
+    "automaticRetries": 0,
+    "completedRequests": 63,
+    "inputTokens": 230879,
+    "cacheHitTokens": 208000,
+    "outputTokens": 5139,
+    "estimatedUsd": 0.0142785,
+    "groups": {
+      "schema/old": {
+        "quality": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9,
+          "wilson95": [
+            0.5958436145024278,
+            0.9821242504842788
+          ]
+        },
+        "choice": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "jsonValidity": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9,
+          "wilson95": [
+            0.5958436145024278,
+            0.9821242504842788
+          ]
+        },
+        "schemaValidity": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9,
+          "wilson95": [
+            0.5958436145024278,
+            0.9821242504842788
+          ]
+        },
+        "inputTokens": 37435,
+        "cacheHitTokens": 35840,
+        "latencyMs": {
+          "n": 10,
+          "min": 681.6030000000001,
+          "p50": 1010.8032999999996,
+          "p95": 1169.0409999999993,
+          "max": 1169.0409999999993,
+          "mean": 997.5499499999996
+        },
+        "toolCounts": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      "schema/new": {
+        "quality": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "choice": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "jsonValidity": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "schemaValidity": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "inputTokens": 53225,
+        "cacheHitTokens": 46848,
+        "latencyMs": {
+          "n": 10,
+          "min": 609.3133000000016,
+          "p50": 871.2469000000001,
+          "p95": 1106.66,
+          "max": 1106.66,
+          "mean": 873.6109600000002
+        },
+        "toolCounts": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      "routing/full": {
+        "quality": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "choice": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "jsonValidity": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "schemaValidity": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "inputTokens": 85119,
+        "cacheHitTokens": 81920,
+        "latencyMs": {
+          "n": 16,
+          "min": 556.6924999999974,
+          "p50": 880.0935000000027,
+          "p95": 1306.1961999999985,
+          "max": 1306.1961999999985,
+          "mean": 940.4964000000004
+        },
+        "toolCounts": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      "routing/routed": {
+        "quality": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "choice": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "jsonValidity": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "schemaValidity": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "inputTokens": 33509,
+        "cacheHitTokens": 24064,
+        "latencyMs": {
+          "n": 16,
+          "min": 485.1238999999987,
+          "p50": 797.9121999999988,
+          "p95": 1306.5378000000055,
+          "max": 1306.5378000000055,
+          "mean": 889.3498187500002
+        },
+        "toolCounts": [
+          3,
+          5,
+          5,
+          3,
+          4,
+          5,
+          5,
+          4,
+          26,
+          26,
+          26,
+          4,
+          14,
+          11,
+          26,
+          3
+        ]
+      }
+    },
+    "loops": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1,
+      "wilson95": [
+        0.5655085052479191,
+        1
+      ]
+    }
+  }
+}

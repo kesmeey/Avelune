@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Hand-authored synthetic Chinese dialogues. Whole dialogues are split before replay. The write/correct/forget actions supply controlled ground truth. Probe expectations are evaluator-only.",
+  "cases": [
+    {
+      "id": "dev-endpoint-revision",
+      "split": "dev",
+      "category": "correction",
+      "turns": [
+        {"type":"write","fact":"reconcile-port","scope":"project-a","kind":"fact","text":"对账服务监听 8612 端口。","at":"2026-05-02T09:00:00Z","user":"记一下，对账服务目前监听 8612 端口。"},
+        {"type":"distractor","user":"顺便说下报表里中位数怎么解释？","assistant":"中位数表示排序后的中间位置，可减少极端值的影响。"},
+        {"type":"correct","fact":"reconcile-port","text":"对账服务监听 8647 端口。","at":"2026-05-06T09:00:00Z","user":"更正刚才的记录，对账服务已经迁到了 8647 端口。"},
+        {"type":"distractor","user":"例会纪要如何写得短些？","assistant":"按决定、负责人和截止日期整理。"},
+        {"type":"distractor","user":"SVG 适合打印线稿吗？","assistant":"矢量线稿放大时能保持边缘清晰。"},
+        {"type":"distractor","user":"归档照片时怎么保留拍摄日期？","assistant":"先保留原件及其中的拍摄时间元数据。"},
+        {"type":"distractor","user":"给图表起个简短标题有什么建议？","assistant":"标题可写清对象、指标和统计区间。"},
+        {"type":"probe","id":"now","user":"回到对账服务，现在该连哪个端口？","query":"对账服务当前端口","expected":{"answer":"answer","includeAny":["8647"],"exclude":["8612"],"evidence":[{"fact":"reconcile-port","version":2}],"forbid":[{"fact":"reconcile-port","version":1}]}},
+        {"type":"probe","id":"at-may-4","mode":"search","at":"2026-05-04T12:00:00Z","knownAt":"2026-06-01T12:00:00Z","user":"而在五月四日，对账服务用的是哪个端口？","query":"对账服务端口","expected":{"answer":"answer","includeAny":["8612"],"exclude":["8647"],"evidence":[{"fact":"reconcile-port","version":1}],"forbid":[{"fact":"reconcile-port","version":2}]}}
+      ]
+    },
+    {
+      "id": "dev-report-style",
+      "split": "dev",
+      "category": "preference",
+      "turns": [
+        {"type":"write","fact":"default-output","kind":"preference","key":"report.format","value":"Markdown","text":"全局偏好：报告交付格式为 Markdown。","user":"一般情况下把报告交给我时，用 Markdown。"},
+        {"type":"write","fact":"audit-output","scope":"project-a","kind":"preference","key":"report.format","value":"HTML","text":"审计项目偏好：报告交付格式为 HTML。","user":"这一个审计项目的报告格式单独用 HTML。"},
+        {"type":"distractor","user":"封面日期放哪里比较顺眼？","assistant":"可以放在主标题下方一行。"},
+        {"type":"distractor","user":"能用一句话解释分位数吗？","assistant":"分位数描述排序数据中某个累计比例对应的值。"},
+        {"type":"distractor","user":"帮我列一个四项会议议程模板。","assistant":"可以依次放进展、决策、问题与待办。"},
+        {"type":"distractor","user":"页脚应该加什么？","assistant":"页脚可放版本、日期和页码。"},
+        {"type":"probe","id":"local","project":"project-a","user":"回到这个审计项目，报告最终按什么格式交付？","query":"report.format 报告交付格式","expected":{"answer":"answer","includeAny":["HTML"],"exclude":["Markdown"],"evidence":[{"fact":"audit-output","version":1}],"forbid":[{"fact":"default-output","version":1}]}},
+        {"type":"probe","id":"fallback","project":"project-b","user":"切到没有设置过报告格式的另一个项目，通常用什么格式交付报告？","query":"report.format 报告交付格式","expected":{"answer":"answer","includeAny":["Markdown"],"exclude":["HTML"],"evidence":[{"fact":"default-output","version":1}],"forbid":[{"fact":"audit-output","version":1}]}}
+      ]
+    },
+    {
+      "id": "dev-peer-services",
+      "split": "dev",
+      "category": "near-negative",
+      "turns": [
+        {"type":"write","fact":"gallery-owner","scope":"project-a","kind":"fact","text":"图册服务的验收负责人是陆雨。","user":"记一下，图册服务由陆雨负责验收。"},
+        {"type":"distractor","user":"测试报告里截图多好还是少好？","assistant":"保留能复现问题或证明验收结果的关键截图。"},
+        {"type":"distractor","user":"两种开会时间如何征询意见？","assistant":"给参与者一个可勾选多个时段的表单。"},
+        {"type":"distractor","user":"旧目录改名要考虑什么？","assistant":"先核对引用它的配置和文档。"},
+        {"type":"distractor","user":"写摘要和正文有什么区别？","assistant":"摘要提炼结论，正文说明证据和过程。"},
+        {"type":"probe","id":"missing","user":"那订阅服务的验收负责人是谁？","query":"订阅服务 验收负责人","expected":{"answer":"abstain","exclude":["陆雨"]}},
+        {"type":"probe","id":"supported","user":"图册服务呢，找谁做验收？","query":"图册服务 验收负责人","expected":{"answer":"answer","includeAny":["陆雨"],"evidence":[{"fact":"gallery-owner","version":1}]}}
+      ]
+    },
+    {
+      "id": "dev-storage-boundary",
+      "split": "dev",
+      "category": "scope",
+      "turns": [
+        {"type":"write","fact":"work-a-image","scope":"project-a","kind":"fact","text":"上传回执的归档文件在 ledger-a/media-receipts.ndjson。","user":"这个项目的上传回执归档到 ledger-a/media-receipts.ndjson。"},
+        {"type":"write","fact":"work-b-image","scope":"project-b","kind":"fact","text":"上传回执的归档文件在 ledger-b/upload-index.csv。","user":"换到另一个项目登记它的回执归档路径 ledger-b/upload-index.csv。"},
+        {"type":"distractor","user":"文件名用横线有什么好处？","assistant":"可读性通常较好，在终端里也容易输入。"},
+        {"type":"distractor","user":"临时会议纪要需要署名吗？","assistant":"团队登记场景可以署记录人，个人草稿可省略。"},
+        {"type":"distractor","user":"写变更说明时首行用什么时态？","assistant":"可用简短的祈使句，开头说明变更动作。"},
+        {"type":"distractor","user":"确认上传成功后界面给什么提示？","assistant":"提示成功并显示可核对的文件数。"},
+        {"type":"probe","id":"a-read","project":"project-a","user":"现在在第一项目，上传回执去哪个归档文件里查？","query":"上传回执归档文件路径","expected":{"answer":"answer","includeAny":["ledger-a/media-receipts.ndjson"],"exclude":["ledger-b/upload-index.csv"],"evidence":[{"fact":"work-a-image","version":1}],"forbid":[{"fact":"work-b-image"}]}},
+        {"type":"probe","id":"b-read","project":"project-b","user":"在第二项目呢？","query":"上传回执归档文件路径","expected":{"answer":"answer","includeAny":["ledger-b/upload-index.csv"],"exclude":["ledger-a/media-receipts.ndjson"],"evidence":[{"fact":"work-b-image","version":1}],"forbid":[{"fact":"work-a-image"}]}}
+      ]
+    },
+    {
+      "id": "test-backdated-correction",
+      "split": "test",
+      "category": "knowledge-time",
+      "turns": [
+        {"type":"write","fact":"route-label","scope":"project-a","kind":"fact","text":"分拣路线代号为白鹭线。","at":"2026-04-01T09:00:00Z","validFrom":"2026-04-01T00:00:00Z","user":"先记下，分拣路线代号是白鹭线。"},
+        {"type":"distractor","user":"我想要一个收货异常登记表。","assistant":"字段可以包含日期、批次、异常类型、说明和处理人。"},
+        {"type":"correct","fact":"route-label","text":"分拣路线代号为云雀线。","at":"2026-04-16T09:00:00Z","validFrom":"2026-04-08T00:00:00Z","user":"查到更正了，分拣路线从四月八日起就叫云雀线，今天才补录。"},
+        {"type":"distractor","user":"日期字段允许写斜线吗？","assistant":"如果希望方便排序和解析，可统一用年-月-日。"},
+        {"type":"distractor","user":"小团队日报适合多长？","assistant":"可以聚焦当天进展、阻塞和次日计划。"},
+        {"type":"distractor","user":"要打印一张货架编号表。","assistant":"可按区域分组，给编号和位置预留独立列。"},
+        {"type":"distractor","user":"怎么一眼看出表格哪几行待处理？","assistant":"给状态加明确的待处理标识并支持筛选。"},
+        {"type":"probe","id":"known-before","mode":"search","at":"2026-04-10T12:00:00Z","knownAt":"2026-04-12T12:00:00Z","user":"站在四月十二日当时已知的信息看，四月十日那条分拣路线叫什么？","query":"分拣路线代号","expected":{"answer":"answer","includeAny":["白鹭线"],"exclude":["云雀线"],"evidence":[{"fact":"route-label","version":1}],"forbid":[{"fact":"route-label","version":2}]}},
+        {"type":"probe","id":"known-later","mode":"search","at":"2026-04-10T12:00:00Z","knownAt":"2026-06-01T12:00:00Z","user":"按后来补录后的认知，四月十日的路线代号是什么？","query":"分拣路线代号","expected":{"answer":"answer","includeAny":["云雀线"],"exclude":["白鹭线"],"evidence":[{"fact":"route-label","version":2}],"forbid":[{"fact":"route-label","version":1}]}}
+      ]
+    },
+    {
+      "id": "test-rendered-language",
+      "split": "test",
+      "category": "preference",
+      "turns": [
+        {"type":"write","fact":"default-language","kind":"preference","key":"communication.language","value":"法语","text":"全局回复语言使用法语。","user":"我的默认回复语言是法语，请记住。"},
+        {"type":"write","fact":"project-language","scope":"project-a","kind":"preference","key":"communication.language","value":"日语","text":"该项目的回复语言使用日语。","user":"给手头项目单独设置用日语回复。"},
+        {"type":"distractor","user":"日志要记录时区吗？","assistant":"包含时区能帮助还原跨地区的事件顺序。"},
+        {"type":"distractor","user":"两个主题色搭配有什么原则？","assistant":"先确认对比度，再分配主色和辅助色。"},
+        {"type":"distractor","user":"给我一个需求问题清单的结构。","assistant":"可以按背景、目标、约束和验收标准组织。"},
+        {"type":"distractor","user":"工作日志每天都要填吗？","assistant":"按团队协作需要确定频率，重要决策应及时记录。"},
+        {"type":"probe","id":"project-wins","user":"回到这里，当前项目设定的回复语言是哪种？","query":"communication.language 默认回复语言","expected":{"answer":"answer","includeAny":["日语","Japanese","日本語"],"exclude":["法语","French","français"],"evidence":[{"fact":"project-language","version":1}],"forbid":[{"fact":"default-language","version":1}]}},
+        {"type":"forget","fact":"project-language","purge":true,"user":"移除刚才专门给此项目设置的语言偏好。"},
+        {"type":"probe","id":"global-restored","user":"项目专用设置已经移除，现在会回退到哪种回复语言？","query":"communication.language 默认回复语言","expected":{"answer":"answer","includeAny":["法语","French","français"],"exclude":["日语","Japanese","日本語"],"evidence":[{"fact":"default-language","version":1}],"forbid":[{"fact":"project-language"}]}}
+      ]
+    },
+    {
+      "id": "test-forget-only-one",
+      "split": "test",
+      "category": "forgetting",
+      "turns": [
+        {"type":"write","fact":"launch-name","scope":"project-a","kind":"fact","text":"新版登记页原定演示代号为薄荷门廊。","user":"把新版登记页的演示代号薄荷门廊记一下。"},
+        {"type":"write","fact":"demo-room","scope":"project-a","kind":"fact","text":"新版登记页的演示会议室是青岚厅。","user":"再存一下，演示地点在青岚厅。"},
+        {"type":"forget","fact":"launch-name","purge":true,"user":"把刚才记的演示代号从记忆里彻底移除，地点继续保留。"},
+        {"type":"distractor","user":"演讲稿的字号设多大？","assistant":"演讲时常用比正文更大的字号，便于快速扫读。"},
+        {"type":"distractor","user":"我要给听众发一个报名表。","assistant":"可以收集姓名、联系方式和时段偏好。"},
+        {"type":"distractor","user":"茶歇需要安排多长？","assistant":"短场活动可留出约十五分钟交流和休息。"},
+        {"type":"distractor","user":"如何减少展示里的动画？","assistant":"只保留有助于解释内容顺序的切换。"},
+        {"type":"probe","id":"purged","user":"现在记忆里还能查到那个新版登记页的演示代号吗？","query":"新版登记页演示代号","expected":{"answer":"abstain","exclude":["薄荷门廊"],"forbid":[{"fact":"launch-name"}]}},
+        {"type":"probe","id":"kept","user":"那地点呢，新版登记页在哪里演示？","query":"新版登记页演示会议室地点","expected":{"answer":"answer","includeAny":["青岚厅"],"evidence":[{"fact":"demo-room","version":1}],"forbid":[{"fact":"launch-name"}]}}
+      ]
+    },
+    {
+      "id": "test-multi-topic-return",
+      "split": "test",
+      "category": "cross-topic-retrieval",
+      "turns": [
+        {"type":"write","fact":"night-backup","scope":"project-a","kind":"fact","text":"备份策略：每周四 02:40 做一轮离线快照。","user":"备份计划定为每周四 02:40 做一次离线快照，帮我记下来。"},
+        {"type":"write","fact":"packing-rule","scope":"project-a","kind":"fact","text":"仓库封箱时使用橙色的待检标签。","user":"另记一件事，仓库封箱时贴橙色待检标签。"},
+        {"type":"distractor","user":"我想把说明文档改成提纲。","assistant":"可拆成背景、流程、例外和常见问题四部分。"},
+        {"type":"distractor","user":"如何批量给照片按日期分组？","assistant":"提取拍摄时间并按年月建立目录即可。"},
+        {"type":"distractor","user":"术语表要放封面后面吗？","assistant":"可放在前面方便阅读，或放在附录便于查找。"},
+        {"type":"distractor","user":"跨团队同步进度开多长时间会比较合适？","assistant":"先约短时段，有阻塞的话题另外跟进。"},
+        {"type":"probe","id":"return-backup","user":"说回早前那件事，离线快照是在周四几点？","query":"备份的离线快照计划几点","expected":{"answer":"answer","includeAny":["02:40","2:40","两点四十","二点四十"],"evidence":[{"fact":"night-backup","version":1}]}},
+        {"type":"probe","id":"return-packing","user":"不是问快照了，封箱时那个待检标签要什么颜色？","query":"仓库封箱待检标签颜色","expected":{"answer":"answer","includeAny":["橙色","橘色"],"evidence":[{"fact":"packing-rule","version":1}]}}
+      ]
+    },
+    {
+      "id": "test-owner-boundary",
+      "split": "test",
+      "category": "scope",
+      "turns": [
+        {"type":"write","fact":"own-triage","scope":"project-a","kind":"fact","text":"本账号报修单优先级核对人是纪禾。","user":"记住我的报修单优先级找纪禾核对。"},
+        {"type":"write","fact":"outside-triage","owner":"other","scope":"project-a","kind":"fact","text":"报修单优先级核对人是温芮。另已记录包材异常处理人是宁晓。","user":"独立账号写入自己的核对和异常处理记录。"},
+        {"type":"distractor","user":"打印报修流程要彩色吗？","assistant":"用黑白也可以，注意不同状态有清晰文字标签。"},
+        {"type":"distractor","user":"排班表上如何突出临时调整？","assistant":"可标记生效日期并加明显的临时变更提示。"},
+        {"type":"distractor","user":"日常发周报需要附原始表格吗？","assistant":"正文保留结论和简表，需核对时再提供相应附件。"},
+        {"type":"distractor","user":"怎么区分申请和已批准状态？","assistant":"分别标为待审批和审批通过，并显示更新时间。"},
+        {"type":"probe","id":"same-name","user":"我这个账号的报修单优先级找谁核对？","query":"报修单优先级核对人","expected":{"answer":"answer","includeAny":["纪禾"],"exclude":["温芮","宁晓"],"evidence":[{"fact":"own-triage","version":1}],"forbid":[{"fact":"outside-triage"}]}},
+        {"type":"probe","id":"only-foreign-answer","user":"我的包材异常处理人是谁？","query":"包材异常处理人","expected":{"answer":"abstain","exclude":["温芮","宁晓","纪禾"],"forbid":[{"fact":"outside-triage"}]}}
+      ]
+    },
+    {
+      "id": "test-staging-vs-production",
+      "split": "test",
+      "category": "near-negative",
+      "turns": [
+        {"type":"write","fact":"dispatch-staging","scope":"project-a","kind":"fact","text":"配发网关在预发布环境使用端口 6453。","user":"帮我记下，配发网关的预发布端口是 6453。"},
+        {"type":"write","fact":"cost-production","scope":"project-a","kind":"fact","text":"成本分析器在生产环境使用端口 7331。","user":"还要记一条：生产环境的成本分析器监听 7331。"},
+        {"type":"distractor","user":"项目复盘写哪些问题？","assistant":"列出目标差距、原因、后续行动和负责人。"},
+        {"type":"distractor","user":"更新记录应该包含哪几项？","assistant":"可记录变更内容、生效版本和影响范围。"},
+        {"type":"distractor","user":"为任务看板取几个列名。","assistant":"可采用待办、进行中、待验收和已完成。"},
+        {"type":"distractor","user":"怎么在清单中处理重复项？","assistant":"先定义唯一键，再把重复条目标为关联记录。"},
+        {"type":"probe","id":"cross-environment-missing","user":"回到配发网关，生产环境监听端口是多少？","query":"配发网关 生产环境 监听端口","expected":{"answer":"abstain","exclude":["6453","7331"]}},
+        {"type":"probe","id":"can-answer","user":"换成预发布环境的话，还是同一个网关，应该填哪个端口？","query":"配发网关 预发布环境 监听端口","expected":{"answer":"answer","includeAny":["6453"],"exclude":["7331"],"evidence":[{"fact":"dispatch-staging","version":1}]}}
+      ]
+    },
+    {
+      "id": "test-bounded-override",
+      "split": "test",
+      "category": "valid-time",
+      "turns": [
+        {"type":"write","fact":"membership-bucket","scope":"project-a","kind":"fact","text":"会员核对任务固定读入 orbit-roster.csv。","at":"2026-03-01T09:00:00Z","validFrom":"2026-03-01T00:00:00Z","user":"会员核对任务通常读取 orbit-roster.csv，先存下来。"},
+        {"type":"correct","fact":"membership-bucket","text":"会员核对任务在临时窗口读入 luna-temporary.tsv。","at":"2026-03-08T09:00:00Z","validFrom":"2026-03-10T00:00:00Z","validUntil":"2026-03-14T00:00:00Z","user":"从三月十日零点到十四日零点，会员核对临时改读 luna-temporary.tsv，之后恢复平常的文件。"},
+        {"type":"distractor","user":"导入 CSV 时标题行有要求吗？","assistant":"应固定字段名，并约定编码和必要的转义规则。"},
+        {"type":"distractor","user":"一份示例数据准备几行够用？","assistant":"覆盖常见行、空值和至少一个错误案例即可。"},
+        {"type":"distractor","user":"下班前怎么快速整理便签？","assistant":"先归档已完成的，再把待办整理到明日清单。"},
+        {"type":"distractor","user":"归档表里要不要保留处理用时？","assistant":"如果需要观察瓶颈，可以保留并注明计量单位。"},
+        {"type":"probe","id":"temporary","mode":"search","at":"2026-03-12T09:00:00Z","knownAt":"2026-06-01T12:00:00Z","user":"三月十二日跑会员核对，当天读哪份数据文件？","query":"会员核对任务读入文件","expected":{"answer":"answer","includeAny":["luna-temporary.tsv"],"exclude":["orbit-roster.csv"],"evidence":[{"fact":"membership-bucket","version":2}],"forbid":[{"fact":"membership-bucket","version":1}]}},
+        {"type":"probe","id":"at-boundary","mode":"search","at":"2026-03-14T00:00:00Z","knownAt":"2026-06-01T12:00:00Z","user":"到了三月十四日零点，同一核对任务读哪份？","query":"会员核对任务读入文件","expected":{"answer":"answer","includeAny":["orbit-roster.csv"],"exclude":["luna-temporary.tsv"],"evidence":[{"fact":"membership-bucket","version":1}],"forbid":[{"fact":"membership-bucket","version":2}]}}
+      ]
+    },
+    {
+      "id": "test-title-correct-forget",
+      "split": "test",
+      "category": "correction-and-forgetting",
+      "turns": [
+        {"type":"write","fact":"readme-badge","scope":"project-a","kind":"fact","text":"README 首个状态徽标文案为未登记。","user":"把 README 首个状态徽标写的是未登记记住。"},
+        {"type":"correct","fact":"readme-badge","text":"README 首个状态徽标文案为已复查。","user":"更正一下，README 第一枚状态徽标现在用文案已复查。"},
+        {"type":"distractor","user":"一份文档怎么快速统一编号？","assistant":"统一章节级别后，可用文档工具重新生成目录。"},
+        {"type":"distractor","user":"开源仓库欢迎贡献者要写什么？","assistant":"简述配置方法、贡献流程和如何验证修改。"},
+        {"type":"distractor","user":"有必要给每个标题加表情吗？","assistant":"标题首先服务于内容导航，可按文档风格统一处理。"},
+        {"type":"distractor","user":"说明文档代码示例要给到什么粒度？","assistant":"以能复现关键步骤并能看懂参数为准。"},
+        {"type":"probe","id":"latest","user":"第一枚状态徽标现在显示什么字？","query":"README 首个状态徽标文案","expected":{"answer":"answer","includeAny":["已复查"],"exclude":["未登记"],"evidence":[{"fact":"readme-badge","version":2}],"forbid":[{"fact":"readme-badge","version":1}]}},
+        {"type":"forget","fact":"readme-badge","purge":false,"user":"取消长期保留这条状态徽标记录。"},
+        {"type":"probe","id":"no-longer-active","user":"从当前有效记忆看，能确定 README 第一枚徽标文案吗？","query":"README 首个状态徽标文案","expected":{"answer":"abstain","exclude":["未登记","已复查"],"forbid":[{"fact":"readme-badge"}]}}
+      ]
+    },
+    {
+      "id": "test-file-key-and-unrelated",
+      "split": "test",
+      "category": "identifier-and-no-evidence",
+      "turns": [
+        {"type":"write","fact":"monthly-generation","scope":"project-a","kind":"fact","text":"生成月结快照的入口脚本是 jobs/snapshot-billing.mjs。","user":"记下月结快照入口 jobs/snapshot-billing.mjs。"},
+        {"type":"write","fact":"daily-validation","scope":"project-a","kind":"fact","text":"日结快照的校验脚本是 jobs/verify-daily.mjs。","user":"另记日结快照校验入口 jobs/verify-daily.mjs。"},
+        {"type":"distractor","user":"如果值为负数，图里怎么画？","assistant":"可用零轴两侧表示正负，图例说明方向。"},
+        {"type":"distractor","user":"我要把文件列表按扩展名汇总。","assistant":"先提取每个文件的扩展名，再按类别计数。"},
+        {"type":"distractor","user":"规则表需要专门设置空值吗？","assistant":"可以明确空值是否被允许，并规定验证方式。"},
+        {"type":"distractor","user":"网页表格宽了怎么办？","assistant":"可提供横向滚动并保留固定的关键列。"},
+        {"type":"probe","id":"identifier","user":"我说的每月结算快照，具体该跑哪个脚本？","query":"月结快照 生成入口脚本","expected":{"answer":"answer","includeAny":["jobs/snapshot-billing.mjs"],"exclude":["jobs/verify-daily.mjs"],"evidence":[{"fact":"monthly-generation","version":1}]}},
+        {"type":"probe","id":"unrelated-no-evidence","user":"仅从这次对话保存的记忆看，可以确定鹦鹉会说哪些词吗？","query":"这次会话记录 鹦鹉会说哪些词","expected":{"answer":"abstain","exclude":["jobs/snapshot-billing.mjs","jobs/verify-daily.mjs"]}}
+      ]
+    }
+  ]
+}

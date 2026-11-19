@@ -1,0 +1,818 @@
+{
+  "startedAt": "2026-11-17T06:58:50.693214+00:00",
+  "paidRequests": 0,
+  "taskSelectionChanged": false,
+  "formalPrefixCount": 10,
+  "results": [
+    {
+      "instance_id": "pvlib__pvlib-python-1154",
+      "purpose": "development",
+      "fixtureValid": false,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "invalid_test_run",
+          "exitCode": 2,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {},
+          "diagnosticFlags": {
+            "numpyInfRemoved": true,
+            "numpyFloatRemoved": false,
+            "importError": true,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "invalid_test_run",
+          "exitCode": 2,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {},
+          "diagnosticFlags": {
+            "numpyInfRemoved": true,
+            "numpyFloatRemoved": false,
+            "importError": true,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 27.462047576904297,
+        "D:/": 34.10654067993164
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5227",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 3
+            },
+            "PASS_TO_PASS": {
+              "success": 34,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 3,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 34,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 25.938472747802734,
+        "D:/": 31.605854034423828
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7373",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 81,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": true,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 81,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": true,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 25.08880615234375,
+        "D:/": 28.968700408935547
+      }
+    },
+    {
+      "instance_id": "psf__requests-2674",
+      "purpose": "formal",
+      "fixtureValid": false,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 11,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 138,
+              "failure": 4
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 11,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 138,
+              "failure": 4
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 25.086273193359375,
+        "D:/": 27.581119537353516
+      }
+    },
+    {
+      "instance_id": "psf__requests-2317",
+      "purpose": "formal",
+      "fixtureValid": false,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 6,
+              "failure": 2
+            },
+            "PASS_TO_PASS": {
+              "success": 127,
+              "failure": 6
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 7,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 127,
+              "failure": 6
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 24.68791961669922,
+        "D:/": 27.373916625976562
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-8365",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 32,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 32,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 18.829063415527344,
+        "D:/": 25.874839782714844
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10325",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 5,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 5,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 18.804519653320312,
+        "D:/": 24.452213287353516
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8506",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 14,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 14,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 18.675098419189453,
+        "D:/": 22.240398406982422
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8801",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 8,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 8,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 20.891109466552734,
+        "D:/": 22.174114227294922
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5221",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 2
+            },
+            "PASS_TO_PASS": {
+              "success": 170,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": true,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 2,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 170,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": true,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 18.673870086669922,
+        "D:/": 22.106948852539062
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8435",
+      "purpose": "formal",
+      "fixtureValid": true,
+      "checks": [
+        {
+          "kind": "baseline",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": false,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 0,
+              "failure": 1
+            },
+            "PASS_TO_PASS": {
+              "success": 16,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        },
+        {
+          "kind": "gold",
+          "evaluationStatus": "graded",
+          "exitCode": 0,
+          "resolved": true,
+          "infraFailure": false,
+          "tests": {
+            "FAIL_TO_PASS": {
+              "success": 1,
+              "failure": 0
+            },
+            "PASS_TO_PASS": {
+              "success": 16,
+              "failure": 0
+            },
+            "FAIL_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            },
+            "PASS_TO_FAIL": {
+              "success": 0,
+              "failure": 0
+            }
+          },
+          "diagnosticFlags": {
+            "numpyInfRemoved": false,
+            "numpyFloatRemoved": false,
+            "importError": false,
+            "collectionError": false,
+            "timeout": false
+          }
+        }
+      ],
+      "diskFreeGiB": {
+        "C:/": 18.672748565673828,
+        "D:/": 20.310527801513672
+      }
+    }
+  ],
+  "resourceStops": [],
+  "finishedAt": "2026-11-17T07:20:35.543310+00:00",
+  "summary": {
+    "checked": 11,
+    "valid": 8,
+    "invalid": 3,
+    "resourceStopped": false,
+    "byPurpose": {
+      "formal": {
+        "checked": 10,
+        "valid": 8
+      },
+      "development": {
+        "checked": 1,
+        "valid": 0
+      }
+    }
+  },
+  "validityRule": "Official gold must be graded/resolved and checked baseline must be graded/unresolved; diagnosticFlags are mere text indicators and never determine validity."
+}

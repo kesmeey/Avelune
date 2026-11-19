@@ -1,0 +1,206 @@
+{
+  "passed": true,
+  "metrics": {
+    "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+    "collectionWriteFailures": 0,
+    "attempts": 9,
+    "executions": 2,
+    "groups": [
+      {
+        "name": "read",
+        "status": "cancelled",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "CANCELLED",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "cached",
+        "executed": 0,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "fresh",
+        "executed": 1,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "joined",
+        "executed": 0,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "INVALID_ARGUMENT",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "PERMISSION_DENIED",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "unknown",
+        "delivery": "fresh",
+        "executed": 1,
+        "error_code": "LOST_RECEIPT",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "unknown",
+        "delivery": "joined",
+        "executed": 0,
+        "error_code": "LOST_RECEIPT",
+        "count": 1
+      },
+      {
+        "name": "unknown",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "UNKNOWN_CAPABILITY",
+        "count": 1
+      }
+    ],
+    "runtimeObservedCalls": 0,
+    "runtimeGroups": []
+  },
+  "rows": [
+    {
+      "id": "5c59c23e-5c24-42be-8c96-c7d33524cef7",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "status": "rejected",
+      "delivery": "fresh",
+      "executed": 0,
+      "error_code": "INVALID_ARGUMENT",
+      "created_at": "2026-11-15T15:17:35.337Z",
+      "finished_at": "2026-11-15T15:17:35.342Z",
+      "duration_ms": 5.5548
+    },
+    {
+      "id": "add56d8b-9d1f-49fa-8ab2-31d386751340",
+      "run_id": "4abf1c62-6e5b-4193-ac86-9de89d7660a5",
+      "name": "remember",
+      "call_id_hash": "62d6c2330036f64bcf71b95791743d6c77c38e0d7c8cbedcbc525c77c57cf0ee",
+      "status": "rejected",
+      "delivery": "fresh",
+      "executed": 0,
+      "error_code": "PERMISSION_DENIED",
+      "created_at": "2026-11-15T15:17:35.345Z",
+      "finished_at": "2026-11-15T15:17:35.349Z",
+      "duration_ms": 3.7912000000000035
+    },
+    {
+      "id": "e757e8c8-4ef8-4ddd-ba28-fd9e754e9e2d",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "e24a5a32c9b8c8637ee33cd72bff6a05a140a48891a1c1a3b06447e1900b6446",
+      "status": "completed",
+      "delivery": "fresh",
+      "executed": 1,
+      "error_code": null,
+      "created_at": "2026-11-15T15:17:35.350Z",
+      "finished_at": "2026-11-15T15:17:35.389Z",
+      "duration_ms": 38.18010000000004
+    },
+    {
+      "id": "f317dd48-510a-4038-80b0-4096124d431b",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "e24a5a32c9b8c8637ee33cd72bff6a05a140a48891a1c1a3b06447e1900b6446",
+      "status": "completed",
+      "delivery": "joined",
+      "executed": 0,
+      "error_code": null,
+      "created_at": "2026-11-15T15:17:35.358Z",
+      "finished_at": "2026-11-15T15:17:35.391Z",
+      "duration_ms": 32.34739999999999
+    },
+    {
+      "id": "b6badd1a-7ee1-4761-bad3-adf35dda000e",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "e24a5a32c9b8c8637ee33cd72bff6a05a140a48891a1c1a3b06447e1900b6446",
+      "status": "completed",
+      "delivery": "cached",
+      "executed": 0,
+      "error_code": null,
+      "created_at": "2026-11-15T15:17:35.392Z",
+      "finished_at": "2026-11-15T15:17:35.395Z",
+      "duration_ms": 3.0996999999999844
+    },
+    {
+      "id": "95b0ed9f-ee4e-4f10-a8f4-b77c3dc40de3",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "status": "unknown",
+      "delivery": "fresh",
+      "executed": 1,
+      "error_code": "LOST_RECEIPT",
+      "created_at": "2026-11-15T15:17:35.397Z",
+      "finished_at": "2026-11-15T15:17:35.438Z",
+      "duration_ms": 41.86419999999998
+    },
+    {
+      "id": "c9498d88-e9ac-4e5b-81ee-6ad53412d8af",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "remember",
+      "call_id_hash": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "status": "unknown",
+      "delivery": "joined",
+      "executed": 0,
+      "error_code": "LOST_RECEIPT",
+      "created_at": "2026-11-15T15:17:35.404Z",
+      "finished_at": "2026-11-15T15:17:35.440Z",
+      "duration_ms": 35.73559999999998
+    },
+    {
+      "id": "ac10d488-e523-4373-ac91-4e248f5c3bab",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "unknown",
+      "call_id_hash": "299cee2c41e8930db87ce9d6abcb1f0f69a055928363c77a62f0448f91e1ea1b",
+      "status": "rejected",
+      "delivery": "fresh",
+      "executed": 0,
+      "error_code": "UNKNOWN_CAPABILITY",
+      "created_at": "2026-11-15T15:17:35.441Z",
+      "finished_at": "2026-11-15T15:17:35.443Z",
+      "duration_ms": 1.8261999999999716
+    },
+    {
+      "id": "e8cefd28-6d7e-4a9c-ab01-fe37dc5765d1",
+      "run_id": "b58248d7-259b-4894-9cf6-689d7767b24d",
+      "name": "read",
+      "call_id_hash": "2374d91794b79f4fb4ec9587d2cf00aecc4f9953fab3ed1dd12ab147a0b721f9",
+      "status": "cancelled",
+      "delivery": "fresh",
+      "executed": 0,
+      "error_code": "CANCELLED",
+      "created_at": "2026-11-15T15:17:35.445Z",
+      "finished_at": "2026-11-15T15:17:35.447Z",
+      "duration_ms": 1.758100000000013
+    }
+  ],
+  "actualExecutions": 2,
+  "privateTextStored": false
+}

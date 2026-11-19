@@ -3,7 +3,9 @@ interface ExtensionAPI {
 }
 
 import dns from "node:dns/promises";
-import { spawn } from "node:child_process";
+import { runJsonCommand } from "../../../src/tool-command.ts";
+import { abortable, currentToolSignal, scopedTool, toolError } from "../../../src/tool-http.ts";
+import { isPublicAddress, publicWebUrl } from "../../../src/public-web.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,7 +16,7 @@ interface ToolRegistration {
   promptSnippet: string;
   promptGuidelines?: string[];
   parameters: Record<string, unknown>;
-  execute(toolCallId: string, params: Record<string, unknown>): Promise<ToolResult>;
+  execute(toolCallId: string, params: Record<string, unknown>, signal?: AbortSignal): Promise<ToolResult>;
 }
 
 interface ToolResult {
@@ -49,7 +51,7 @@ const SCHEMA = {
 };
 
 export default function videoSubtitleToolsExtension(pi: ExtensionAPI) {
-  pi.registerTool({
+  pi.registerTool(scopedTool({
     name: "video_subtitle",
     label: "Video Subtitle",
     description: "读取公开视频平台已有字幕。只下载字幕，不下载视频或音频，不做语音识别；没有字幕、或该站点要登录态才给字幕时会明确失败并说明卡在哪一步。装了 ego lite 时可用它的登录态兜底读页面。",
@@ -64,21 +66,20 @@ export default function videoSubtitleToolsExtension(pi: ExtensionAPI) {
     ],
     parameters: SCHEMA,
     async execute(_id, params) {
-      const raw = String(params.url ?? "").trim();
-      let url: URL;
-      try {
-        url = new URL(raw);
-      } catch {
-        return text(`无效的 URL：${raw}`);
-      }
-      if (url.protocol !== "http:" && url.protocol !== "https:") return text("只支持 http/https 视频链接。");
-      if (url.port && url.port !== "80" && url.port !== "443") return text("只支持 80/443 端口。");
-      if (url.username || url.password) return text("链接里不能包含账号或密码。");
-      const guard = await ssrfGuard(url.hostname).catch((err) => `地址检查失败：${errMsg(err)}`);
-      if (guard) return text(`拒绝读取该地址：${guard}`);
+      if (typeof params.url !== "string" || !params.url.trim()) throw toolError("validation", "VIDEO_URL", "视频 URL 必须是非空文本。");
+      const url = publicWebUrl(params.url.trim());
+      const signal = currentToolSignal()!;
+      let addresses;
+      try { addresses = await abortable(dns.lookup(url.hostname.replace(/^\[|\]$/g, ""), { all: true }), signal); }
+      catch { signal.throwIfAborted(); throw toolError("network", "VIDEO_DNS", "视频地址解析失败。"); }
+      if (!addresses.length || addresses.some((entry) => !isPublicAddress(entry.address))) throw toolError("permission", "VIDEO_ADDRESS", "视频地址解析到非公网地址，已拒绝访问。");
 
-      const result = await runSubtitleTool(url.href).catch((err) => ({ error: errMsg(err) } as SubtitleResult));
-      if (result.error || !result.ok || !result.transcript?.trim()) {
+      const result = await runSubtitleTool(url.href);
+      if ((result.error !== undefined && typeof result.error !== "string") || (result.title !== undefined && typeof result.title !== "string") ||
+        (result.url !== undefined && typeof result.url !== "string") || (result.durationSec !== undefined && (!Number.isFinite(result.durationSec) || result.durationSec < 0))) {
+        throw toolError("protocol", "SUBTITLE_RESULT", "字幕命令返回的字段类型不符合约定。", { outcome: "failed" });
+      }
+      if (result.error || result.ok !== true || typeof result.transcript !== "string" || !result.transcript.trim()) {
         return text(result.error ?? "没有读取到字幕内容。当前只支持平台已有字幕的视频。");
       }
       const heading = [
@@ -92,84 +93,18 @@ export default function videoSubtitleToolsExtension(pi: ExtensionAPI) {
         details: { url: result.url, title: result.title, durationSec: result.durationSec },
       };
     },
-  });
+  }, DEFAULT_TIMEOUT_MS));
 }
 
 function runSubtitleTool(url: string): Promise<SubtitleResult> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [SCRIPT_PATH, url], {
-      cwd: ROOT_DIR,
-      windowsHide: true,
-      stdio: ["ignore", "pipe", "pipe"],
-      env: process.env,
-    });
-    let stdout = "";
-    let stderr = "";
-    const timer = setTimeout(() => child.kill(), DEFAULT_TIMEOUT_MS);
-    child.stdout.on("data", (data: Buffer) => {
-      if (stdout.length < 5_000_000) stdout += data.toString("utf8");
-    });
-    child.stderr.on("data", (data: Buffer) => {
-      if (stderr.length < 20_000) stderr += data.toString("utf8");
-    });
-    child.on("error", (err) => {
-      clearTimeout(timer);
-      reject(err);
-    });
-    child.on("exit", (code) => {
-      clearTimeout(timer);
-      let parsed: SubtitleResult = {};
-      try {
-        parsed = JSON.parse(stdout.trim().split(/\r?\n/).at(-1) ?? "{}") as SubtitleResult;
-      } catch {
-        parsed = { error: stderr.trim() || "字幕读取结果无法解析。" };
-      }
-      if (code !== 0 && !parsed.error) parsed.error = stderr.trim() || `字幕读取退出码 ${code}`;
-      resolve(parsed);
-    });
-  });
+  const allowed = new Set(["path", "pathext", "systemroot", "windir", "comspec", "temp", "tmp", "tmpdir", "home", "userprofile", "appdata", "localappdata", "http_proxy", "https_proxy", "all_proxy", "no_proxy", "node_extra_ca_certs", "ssl_cert_file", "lang", "lc_all"]);
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => allowed.has(key.toLowerCase())));
+  return runJsonCommand<SubtitleResult>({ command: process.execPath, args: [SCRIPT_PATH, url], cwd: ROOT_DIR, env,
+    signal: currentToolSignal(), timeoutMs: DEFAULT_TIMEOUT_MS });
 }
 
 function text(t: string): ToolResult {
   return { content: [{ type: "text", text: t }] };
-}
-
-function errMsg(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
-}
-
-async function ssrfGuard(hostname: string): Promise<string> {
-  const h = hostname.toLowerCase().replace(/\.$/, "");
-  if (h === "localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".lan")) return "不允许访问内网地址";
-  let addrs: string[];
-  try {
-    addrs = (await dns.lookup(h, { all: true })).map((a) => a.address);
-  } catch {
-    return `域名解析失败：${h}`;
-  }
-  for (const ip of addrs) {
-    if (isPrivateIp(ip)) return `目标解析到内网地址（${ip}），已拦截`;
-  }
-  return "";
-}
-
-function isPrivateIp(ip: string): boolean {
-  const v4 = ip.match(/^(?:\d{1,3}\.){3}\d{1,3}$/)
-    ? ip
-    : ip.toLowerCase().match(/^::ffff:((?:\d{1,3}\.){3}\d{1,3})$/)?.[1];
-  if (v4) {
-    const [a, b] = v4.split(".").map(Number);
-    if (a === 0 || a === 10 || a === 127) return true;
-    if (a === 169 && b === 254) return true;
-    if (a === 172 && b >= 16 && b <= 31) return true;
-    if (a === 192 && b === 168) return true;
-    return false;
-  }
-  const low = ip.toLowerCase();
-  if (low === "::1" || low === "::") return true;
-  if (/^f[cd]/.test(low)) return true;
-  if (/^fe[89ab]/.test(low)) return true;
-  return false;
 }
 
 function formatDuration(seconds: number): string {

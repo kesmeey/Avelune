@@ -1,0 +1,628 @@
+{
+  "measuredAt": "2026-11-15T14:51:46.421Z",
+  "measurementStart": "2026-11-15T14:38:35.173Z",
+  "measurementEnd": "2026-11-15T14:48:32.538Z",
+  "auditPassed": true,
+  "source": {
+    "originalRoot": "E:/personal-agent",
+    "checkedRoot": "E:\\personal-agent",
+    "files": 113,
+    "capturedAt": "2026-11-15T14:26:14.601Z",
+    "head": "7da86cc7def2c36382f5524822f32f73f0687c40",
+    "branch": "codex/tools-reliability",
+    "note": "Source includes pre-existing uncommitted changes; source hashes identify what was actually tested."
+  },
+  "finalHarnessHashes": {
+    "scripts/experiment-common.mjs": "7c851e8b3d9e065c2302af5903b25fd8fce01af6e93415b2aca7b487b61fabda",
+    "scripts/experiment-live.mjs": "e676e711d9bba35a4e51e389e1f035f531f2ffb3ba72faa48016ae9a2fc685bc",
+    "scripts/experiment-memory.mjs": "38e13ed123313a8864898069ff8713ba828e3dad273ca1168d1516707492b842",
+    "scripts/experiment-offline.mjs": "140a83bf07ee9ee4630551ebe4e7cb0541def53a7507b890a399e6e4543fd956",
+    "scripts/experiment-report.mjs": "c301489d491a0674ca9fadeb10fec4c5bb5451c8278ef08d14ea6954eb2fb695",
+    "scripts/experiment-runtime.mjs": "ad00624b6d28858c62461606f6c2730828c5d94a4df2752c9fcb7205fcd0ea33"
+  },
+  "environment": {
+    "runtimeImageCandidates": [
+      "personal-agent-runtime:69aba399b194b0e07d84",
+      "personal-agent-runtime:c0f3cba13b22faffa228",
+      "personal-agent-runtime:7c8fd13c5580669aab51",
+      "personal-agent-runtime:4a95239c1d783e56055b",
+      "personal-agent-runtime:443c8c12d9379761a344",
+      "personal-agent-runtime:92f10c79d03a34175d8b",
+      "personal-agent-runtime:558ddf00bebf9012fec7",
+      "personal-agent-runtime:2c85ad447e8a0c7cc621",
+      "personal-agent-runtime:d4356669916bb6e076fe",
+      "personal-agent-runtime:f706b2bf148ec7cf29a4",
+      "personal-agent-runtime:5ccd70e51442c781ad98",
+      "personal-agent-runtime:4f3d60841c7ad2b53bf4",
+      "personal-agent-runtime:d1721624e9896a645502"
+    ],
+    "dockerServer": "29.1.3",
+    "node": "v24.22.2",
+    "pi": "1.5.2",
+    "measuredAt": "2026-11-15T14:44:48.0260555Z",
+    "actualRuntimeImage": "personal-agent-runtime:69aba399b194b0e07d84"
+  },
+  "live": {
+    "reservedRequests": 27,
+    "completedRequests": 27,
+    "cap": 30,
+    "remaining": 3,
+    "automaticRetries": 0,
+    "inputTokens": 57497,
+    "cacheHitInputTokens": 47488,
+    "outputTokens": 1379,
+    "totalTokens": 58876,
+    "configuredEstimateUsd": 0.004942428,
+    "allRequestLatencyMs": {
+      "n": 27,
+      "min": 626.9255999999987,
+      "p50": 862.5671999999977,
+      "p95": 1261.9101000000005,
+      "max": 1672.5621000000028,
+      "mean": 903.0456185185185
+    },
+    "arms": {
+      "full": {
+        "pass": {
+          "passed": 6,
+          "total": 10,
+          "rate": 0.6,
+          "wilson95": [
+            0.3126695474501864,
+            0.8318224187964902
+          ]
+        },
+        "choice": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677321997956516,
+            0.892210712513788
+          ]
+        },
+        "schemaValidity": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.5649937852319399,
+            0.9801096286728695
+          ]
+        },
+        "callsByTool": {
+          "read": 2,
+          "write": 1,
+          "current_time": 1,
+          "recall": 2,
+          "remember": 1,
+          "memory_explain": 1,
+          "task_manage": 1
+        },
+        "promptTokens": 37439,
+        "cacheHitInputTokens": 32256,
+        "latencyMs": {
+          "n": 10,
+          "min": 701.5609000000004,
+          "p50": 869.1228999999994,
+          "p95": 1672.5621000000028,
+          "max": 1672.5621000000028,
+          "mean": 979.4388900000006
+        }
+      },
+      "core": {
+        "pass": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677321997956516,
+            0.892210712513788
+          ]
+        },
+        "choice": {
+          "passed": 8,
+          "total": 10,
+          "rate": 0.8,
+          "wilson95": [
+            0.49015684672072335,
+            0.9433190520193067
+          ]
+        },
+        "schemaValidity": {
+          "passed": 7,
+          "total": 8,
+          "rate": 0.875,
+          "wilson95": [
+            0.5291051942301386,
+            0.9775830911367038
+          ]
+        },
+        "callsByTool": {
+          "read": 2,
+          "write": 1,
+          "current_time": 1,
+          "recall": 2,
+          "remember": 1,
+          "task_manage": 1
+        },
+        "promptTokens": 16059,
+        "cacheHitInputTokens": 13184,
+        "latencyMs": {
+          "n": 10,
+          "min": 626.9255999999987,
+          "p50": 762.7519000000002,
+          "p95": 1129.3413999999975,
+          "max": 1129.3413999999975,
+          "mean": 874.4896599999996
+        }
+      }
+    },
+    "closedLoops": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1,
+      "wilson95": [
+        0.43849391955098227,
+        1
+      ]
+    },
+    "inputReduction": 0.571062261278346,
+    "selectionToolCalls": 17,
+    "selectionCallsByTool": {
+      "read": 4,
+      "write": 2,
+      "current_time": 2,
+      "recall": 4,
+      "remember": 2,
+      "memory_explain": 1,
+      "task_manage": 2
+    },
+    "malformedWireArguments": {
+      "passed": 2,
+      "total": 17,
+      "rate": 0.11764705882352941,
+      "wilson95": [
+        0.03287908001292092,
+        0.3433684249770991
+      ]
+    },
+    "parsingReplay": [
+      {
+        "label": "selection/core/remember",
+        "sdkReportsArgumentsError": true,
+        "toolServiceError": {
+          "name": "ToolHttpError",
+          "code": "INVALID_ARGUMENT",
+          "category": "validation",
+          "outcome": "not_started"
+        },
+        "sideEffectEntered": false
+      },
+      {
+        "label": "selection/full/remember",
+        "sdkReportsArgumentsError": true,
+        "toolServiceError": {
+          "name": "ToolHttpError",
+          "code": "INVALID_ARGUMENT",
+          "category": "validation",
+          "outcome": "not_started"
+        },
+        "sideEffectEntered": false
+      }
+    ],
+    "executedLoopTools": 4,
+    "loopLatencyMs": {
+      "n": 3,
+      "min": 1553.9485999999997,
+      "p50": 1631.9997000000003,
+      "p95": 2713.642200000002,
+      "max": 2713.642200000002,
+      "mean": 1966.5301666666674
+    },
+    "loopToolLatencyMs": {
+      "n": 4,
+      "min": 8.247199999997974,
+      "p50": 8.914699999997538,
+      "p95": 11.918499999999767,
+      "max": 11.918499999999767,
+      "mean": 9.626474999999118
+    }
+  },
+  "memory": {
+    "quality": {
+      "keyword": {
+        "hitAt1": {
+          "passed": 29,
+          "total": 36,
+          "rate": 0.8055555555555556,
+          "wilson95": [
+            0.6497163793648479,
+            0.9024702798054665
+          ]
+        },
+        "recallAt3": {
+          "passed": 30,
+          "total": 36,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.6810888526532568,
+            0.9212965937143589
+          ]
+        },
+        "mrrAt3": 0.8194444444444444,
+        "scopeLeaks": 0,
+        "negativeFalsePositives": {
+          "passed": 0,
+          "total": 30,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.113517091390478
+          ]
+        },
+        "retrievalPaths": [
+          {
+            "path": "keyword",
+            "count": 36
+          }
+        ]
+      },
+      "hybrid": {
+        "hitAt1": {
+          "passed": 33,
+          "total": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817298972308114,
+            0.9712519107287082
+          ]
+        },
+        "recallAt3": {
+          "passed": 35,
+          "total": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8582996626496918,
+            0.9950797197044302
+          ]
+        },
+        "mrrAt3": 0.9444444444444444,
+        "scopeLeaks": 0,
+        "negativeFalsePositives": {
+          "passed": 2,
+          "total": 30,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.01847663532769335,
+            0.21323817721072091
+          ]
+        },
+        "retrievalPaths": [
+          {
+            "path": "hybrid",
+            "count": 36
+          }
+        ]
+      }
+    },
+    "indexing": {
+      "documents": 13,
+      "elapsedMs": 2537.7629,
+      "status": {
+        "model": "Xenova/bge-small-zh-v1.5",
+        "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+        "jobs": [
+          {
+            "status": "completed",
+            "count": 13
+          }
+        ],
+        "vectors": 13
+      }
+    },
+    "latency": {
+      "keyword": {
+        "n": 180,
+        "min": 0.23250000000007276,
+        "p50": 0.2908999999999651,
+        "p95": 0.42410000000018044,
+        "max": 0.831300000000283,
+        "mean": 0.31222611111110027
+      },
+      "hybrid": {
+        "n": 180,
+        "min": 2.914800000000014,
+        "p50": 3.786000000000058,
+        "p95": 4.916099999999915,
+        "max": 6.369200000000092,
+        "mean": 3.935171111111102
+      }
+    }
+  },
+  "runtime": {
+    "runner": {
+      "measuredAt": "2026-11-15T14:38:57.123Z",
+      "node": "v24.22.2",
+      "pi": "1.5.2",
+      "platform": "win32",
+      "model": "local synthetic SSE; no external account or billing",
+      "json": [
+        {
+          "durationMs": 1828.7618,
+          "firstTextMs": 1809.6176,
+          "tokens": 13
+        },
+        {
+          "durationMs": 338.4054000000001,
+          "firstTextMs": 325.2329999999997,
+          "tokens": 13
+        },
+        {
+          "durationMs": 331.1947,
+          "firstTextMs": 318.60199999999986,
+          "tokens": 13
+        },
+        {
+          "durationMs": 377.9906000000001,
+          "firstTextMs": 358.0718999999999,
+          "tokens": 13
+        },
+        {
+          "durationMs": 483.2345,
+          "firstTextMs": 468.81060000000025,
+          "tokens": 13
+        },
+        {
+          "durationMs": 348.8296,
+          "firstTextMs": 334.78740000000016,
+          "tokens": 13
+        },
+        {
+          "durationMs": 372.3444999999997,
+          "firstTextMs": 357.94299999999976,
+          "tokens": 13
+        },
+        {
+          "durationMs": 377.0724999999993,
+          "firstTextMs": 364.03229999999985,
+          "tokens": 13
+        },
+        {
+          "durationMs": 338.97469999999976,
+          "firstTextMs": 324.4314999999997,
+          "tokens": 13
+        },
+        {
+          "durationMs": 348.8136999999997,
+          "firstTextMs": 335.1147000000001,
+          "tokens": 13
+        },
+        {
+          "durationMs": 335.15539999999964,
+          "firstTextMs": 321.21869999999944,
+          "tokens": 13
+        },
+        {
+          "durationMs": 330.1373999999996,
+          "firstTextMs": 316.77340000000004,
+          "tokens": 13
+        },
+        {
+          "durationMs": 335.1359000000002,
+          "firstTextMs": 321.72299999999996,
+          "tokens": 13
+        },
+        {
+          "durationMs": 333.6239999999998,
+          "firstTextMs": 320.54609999999957,
+          "tokens": 13
+        },
+        {
+          "durationMs": 334.2043999999996,
+          "firstTextMs": 321.39800000000014,
+          "tokens": 13
+        },
+        {
+          "durationMs": 343.1376,
+          "firstTextMs": 330.79329999999936,
+          "tokens": 13
+        },
+        {
+          "durationMs": 339.1360999999997,
+          "firstTextMs": 326.03200000000015,
+          "tokens": 13
+        },
+        {
+          "durationMs": 346.92029999999977,
+          "firstTextMs": 333.7510999999995,
+          "tokens": 13
+        },
+        {
+          "durationMs": 343.5060000000003,
+          "firstTextMs": 330.1452999999992,
+          "tokens": 13
+        },
+        {
+          "durationMs": 346.2274000000016,
+          "firstTextMs": 332.1941999999999,
+          "tokens": 13
+        },
+        {
+          "durationMs": 347.4294000000009,
+          "firstTextMs": 333.64609999999993,
+          "tokens": 13
+        }
+      ],
+      "rpc": [
+        {
+          "durationMs": 338.65980000000127,
+          "firstTextMs": 332.34039999999914,
+          "tokens": 13
+        },
+        {
+          "durationMs": 6.992400000000998,
+          "firstTextMs": 6.458900000001449,
+          "tokens": 13
+        },
+        {
+          "durationMs": 7.508499999999913,
+          "firstTextMs": 6.5240000000012515,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.8136000000013155,
+          "firstTextMs": 5.258700000000317,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.866899999999077,
+          "firstTextMs": 5.285099999999147,
+          "tokens": 13
+        },
+        {
+          "durationMs": 7.306200000000899,
+          "firstTextMs": 6.4857000000010885,
+          "tokens": 13
+        },
+        {
+          "durationMs": 6.533400000000256,
+          "firstTextMs": 5.813199999998687,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.91320000000087,
+          "firstTextMs": 5.184600000000501,
+          "tokens": 13
+        },
+        {
+          "durationMs": 6.2429000000011,
+          "firstTextMs": 5.628899999999703,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.554600000001301,
+          "firstTextMs": 5.025799999999435,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.3769999999985885,
+          "firstTextMs": 4.738999999999578,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.321399999998903,
+          "firstTextMs": 3.8783999999996013,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.0877999999993335,
+          "firstTextMs": 3.657100000000355,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.3054000000011,
+          "firstTextMs": 3.830599999999322,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.948100000001432,
+          "firstTextMs": 4.367699999998877,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.137800000000425,
+          "firstTextMs": 3.6718999999993684,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.054500000000189,
+          "firstTextMs": 3.680399999999281,
+          "tokens": 13
+        },
+        {
+          "durationMs": 3.8935999999994237,
+          "firstTextMs": 3.5195999999996275,
+          "tokens": 13
+        },
+        {
+          "durationMs": 5.20129999999881,
+          "firstTextMs": 4.600300000000061,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.400399999998626,
+          "firstTextMs": 3.9672000000009575,
+          "tokens": 13
+        },
+        {
+          "durationMs": 4.22360000000117,
+          "firstTextMs": 3.753500000000713,
+          "tokens": 13
+        }
+      ],
+      "workingSetBytes": 116174848,
+      "idleReclaimed": true,
+      "jsonLatencyMs": {
+        "n": 21,
+        "min": 330.1373999999996,
+        "p50": 343.5060000000003,
+        "p95": 483.2345,
+        "max": 1828.7618,
+        "mean": 422.86837619047617
+      },
+      "rpcColdMs": 338.65980000000127,
+      "rpcWarmLatencyMs": {
+        "n": 20,
+        "min": 3.8935999999994237,
+        "p50": 5.20129999999881,
+        "p95": 7.306200000000899,
+        "max": 7.508499999999913,
+        "mean": 5.3341300000001866
+      },
+      "warmMeanSpeedup": 79.27597868639523
+    },
+    "summary": {
+      "workflows": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1,
+        "wilson95": [
+          0.43849391955098227,
+          1
+        ]
+      },
+      "workflowWallMs": {
+        "n": 3,
+        "min": 11393,
+        "p50": 11413,
+        "p95": 11851,
+        "max": 11851,
+        "mean": 11552.333333333334
+      },
+      "toolCounts": {
+        "agent_dispatch": 3,
+        "write": 3,
+        "bash": 3
+      },
+      "cleanedRuntimes": 15,
+      "totalRuntimes": 15
+    }
+  },
+  "engineering": {
+    "passed": true,
+    "sections": [
+      "inventory",
+      "valid_calls",
+      "input_validation",
+      "result_validation",
+      "permission_rejection",
+      "idempotency",
+      "unknown_write_and_restart",
+      "query_concurrency",
+      "output_artifacts",
+      "loop_guards",
+      "http_retry_and_unknown"
+    ]
+  }
+}

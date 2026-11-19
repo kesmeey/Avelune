@@ -1,6 +1,23 @@
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+  openSync,
+  closeSync,
+  fstatSync,
+  readSync,
+} from "node:fs";
 import path from "node:path";
-import { BINARY_EXTS, DOC_EXTS, FORMAT_HINT, TEXT_EXTS, convertDocument, sniffDocExt } from "./docparse.ts";
+import {
+  BINARY_EXTS,
+  DOC_EXTS,
+  FORMAT_HINT,
+  TEXT_EXTS,
+  convertDocument,
+  sniffDocExt,
+} from "./docparse.ts";
 
 /**
  * 上传附件落地：把 GUI 传上来的文件变成 pi 能吃的形式。
@@ -13,6 +30,7 @@ import { BINARY_EXTS, DOC_EXTS, FORMAT_HINT, TEXT_EXTS, convertDocument, sniffDo
  */
 
 export interface IngestOptions {
+  signal?: AbortSignal;
   /** 取文产物与临时文件的落地目录 */
   dir: string;
   log?: (...args: unknown[]) => void;
@@ -21,6 +39,13 @@ export interface IngestOptions {
   /** 一条消息所有附件文本总量上限（字符） */
   maxTotalChars?: number;
   pdftotext?: string;
+  onConverted?: (file: string, source: string) => void;
+  convert?: (
+    buffer: Buffer,
+    ext: string,
+    maxChars: number,
+    signal?: AbortSignal,
+  ) => Promise<import("./docparse.ts").ConvertResult>;
 }
 
 export interface Ingested {
@@ -47,8 +72,16 @@ function extOf(name: string): string {
 
 /** 按文件头判断是不是图片（浏览器偶尔给不出扩展名）。 */
 function isImageBytes(buf: Buffer): boolean {
-  if (buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return true;
-  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return true;
+  if (
+    buf.length >= 4 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  )
+    return true;
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff)
+    return true;
   if (buf.length >= 4 && buf.toString("ascii", 0, 4) === "GIF8") return true;
   if (buf.length >= 12 && buf.toString("ascii", 8, 12) === "WEBP") return true;
   if (buf.length >= 2 && buf[0] === 0x42 && buf[1] === 0x4d) return true;
@@ -60,11 +93,16 @@ function rejectHint(ext: string): string {
   if (["doc", "xls", "ppt", "wps", "et", "dps"].includes(ext)) {
     return "旧版 Office 格式读不了，请另存为 docx/xlsx/pptx 或 PDF";
   }
-  return BINARY_EXTS.has(ext) ? "这种二进制格式读不了" : `只支持 ${FORMAT_HINT}`;
+  return BINARY_EXTS.has(ext)
+    ? "这种二进制格式读不了"
+    : `只支持 ${FORMAT_HINT}`;
 }
 
 /** 把上传的文件转成可交给 pi 的附件。 */
-export async function ingestUploads(paths: string[], opts: IngestOptions): Promise<Ingested> {
+export async function ingestUploads(
+  paths: string[],
+  opts: IngestOptions,
+): Promise<Ingested> {
   const { dir, log } = opts;
   mkdirSync(dir, { recursive: true });
   const maxTextChars = opts.maxTextChars ?? DEFAULT_MAX_TEXT_CHARS;
@@ -76,6 +114,7 @@ export async function ingestUploads(paths: string[], opts: IngestOptions): Promi
   let budget = maxTotalChars;
 
   for (const src of paths) {
+    opts.signal?.throwIfAborted();
     const name = path.basename(src);
     const ext = extOf(name);
     if (!existsSync(src)) {
@@ -91,8 +130,30 @@ export async function ingestUploads(paths: string[], opts: IngestOptions): Promi
     }
 
     let buf: Buffer;
+    const preReadLimit = DOC_EXTS.has(ext) ? MAX_DOC_BYTES : MAX_TEXT_BYTES;
+    if (size > preReadLimit) {
+      rejected.push(`${name}（文件超过读取上限）`);
+      continue;
+    }
     try {
-      buf = readFileSync(src);
+      const fd = openSync(src, "r");
+      try {
+        const info = fstatSync(fd);
+        if (!info.isFile() || info.size > preReadLimit)
+          throw new Error("附件类型或大小变化");
+        const bytes = Buffer.alloc(Math.min(info.size + 1, preReadLimit + 1));
+        let total = 0;
+        while (total < bytes.length) {
+          const count = readSync(fd, bytes, total, bytes.length - total, null);
+          if (!count) break;
+          total += count;
+        }
+        if (total !== info.size || fstatSync(fd).size !== info.size)
+          throw new Error("附件读取期间发生变化");
+        buf = bytes.subarray(0, total);
+      } finally {
+        closeSync(fd);
+      }
     } catch {
       rejected.push(`${name}（无法读取）`);
       continue;
@@ -110,10 +171,12 @@ export async function ingestUploads(paths: string[], opts: IngestOptions): Promi
       continue;
     }
 
-    const kind = ext || sniffDocExt(buf) || "";
+    const kind = ext || (opts.convert ? "" : sniffDocExt(buf)) || "";
     const limit = DOC_EXTS.has(kind) ? MAX_DOC_BYTES : MAX_TEXT_BYTES;
     if (size > limit) {
-      rejected.push(`${name}（过大 ${Math.round(size / 1024)}KB，上限 ${Math.round(limit / 1024)}KB）`);
+      rejected.push(
+        `${name}（过大 ${Math.round(size / 1024)}KB，上限 ${Math.round(limit / 1024)}KB）`,
+      );
       continue;
     }
     if (budget <= 0) {
@@ -126,10 +189,16 @@ export async function ingestUploads(paths: string[], opts: IngestOptions): Promi
       const text = decodeText(buf);
       const clipped = text.length > Math.min(maxTextChars, budget);
       if (clipped) {
-        const p = path.join(dir, `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safeStem(name)}.md`);
+        const p = path.join(
+          dir,
+          `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safeStem(name)}.md`,
+        );
         writeFileSync(p, text.slice(0, Math.min(maxTextChars, budget)), "utf8");
+        opts.onConverted?.(p, src);
         attach.push(p);
-        notes.push(`${name}（文本，过长已截断，只读了前 ${Math.min(maxTextChars, budget)} 字）`);
+        notes.push(
+          `${name}（文本，过长已截断，只读了前 ${Math.min(maxTextChars, budget)} 字）`,
+        );
       } else {
         attach.push(src);
         notes.push(`${name}（文本）`);
@@ -139,22 +208,35 @@ export async function ingestUploads(paths: string[], opts: IngestOptions): Promi
     }
 
     // 文档：先取文
-    const conv = await convertDocument(buf, kind, {
-      maxChars: Math.min(maxTextChars, budget),
-      workDir: dir,
-      pdftotext: opts.pdftotext,
-    });
+    const conv = opts.convert
+      ? await opts.convert(
+          buf,
+          kind,
+          Math.min(maxTextChars, budget),
+          opts.signal,
+        )
+      : await convertDocument(buf, kind, {
+          maxChars: Math.min(maxTextChars, budget),
+          workDir: dir,
+          pdftotext: opts.pdftotext,
+        });
     if (!conv.ok) {
       rejected.push(`${name}（${conv.reason}）`);
       log?.(`[upload] ${name} 未能取文：${conv.reason}`);
       continue;
     }
     budget -= conv.text.length;
-    const p = path.join(dir, `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safeStem(name)}.md`);
+    const p = path.join(
+      dir,
+      `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safeStem(name)}.md`,
+    );
     writeFileSync(p, conv.text, "utf8");
+    opts.onConverted?.(p, src);
     attach.push(p);
     notes.push(`${name}（已转换成文本${conv.note ? `：${conv.note}` : ""}）`);
-    log?.(`[upload] ${name} 已取文（${Math.round(size / 1024)}KB → ${conv.text.length} 字）${conv.note ? `｜${conv.note}` : ""}`);
+    log?.(
+      `[upload] ${name} 已取文（${Math.round(size / 1024)}KB → ${conv.text.length} 字）${conv.note ? `｜${conv.note}` : ""}`,
+    );
   }
 
   return { attach, notes, rejected };

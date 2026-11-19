@@ -1,0 +1,4226 @@
+{
+  "startedAt": "2026-11-15T15:14:12.128Z",
+  "planHash": "52e5ce2a890697eeff5cf6315e2c4b821fb8df9a916aa902852c4b6d696cf614",
+  "paidRequests": 0,
+  "model": {
+    "version": 1,
+    "model": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "dimensions": 512,
+    "preparedAt": "2026-11-11T07:36:19.501Z",
+    "source": "https://huggingface.co",
+    "files": [
+      {
+        "file": "config.json",
+        "size": 716,
+        "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "size": 367,
+        "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+      },
+      {
+        "file": "tokenizer.json",
+        "size": 439125,
+        "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+      },
+      {
+        "file": "special_tokens_map.json",
+        "size": 125,
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+      },
+      {
+        "file": "onnx/model_quantized.onnx",
+        "size": 24010842,
+        "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc"
+      }
+    ]
+  },
+  "methodNote": "Pilot anchorBoost field was reserved, not active: pilot ranking uses the historical MemoryService. Pilot evaluation is development after inspection; it is not final holdout.",
+  "calibration": [
+    {
+      "policy": {
+        "representation": "instruction",
+        "minimum": 0.42,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6667861418015083,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.46485787575981435,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.42704571731710783,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7375016922592895,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6260942682904725,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7782607537020709,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.4443271683260192,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4222864485275545,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.5920851797442475,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6639582988099922,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6652945337882074,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6975571505986722,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.4277155894630367,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.4274596508247829,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.5854144215593524,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.682476303178613,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.5849310496721166,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.45469330117026424,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6176847749961752,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4577085913703507,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.49281204237417386,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "instruction",
+        "minimum": 0.45,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6667861418015083,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.46485787575981435,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7375016922592895,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6260942682904725,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7782607537020709,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.5920851797442475,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6639582988099922,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6652945337882074,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6975571505986722,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.5854144215593524,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.682476303178613,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.5849310496721166,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.45469330117026424,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6176847749961752,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4577085913703507,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.49281204237417386,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "instruction",
+        "minimum": 0.48,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6667861418015083,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7375016922592895,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6260942682904725,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7782607537020709,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.5920851797442475,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6639582988099922,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6652945337882074,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6975571505986722,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.5854144215593524,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.682476303178613,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.5849310496721166,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6176847749961752,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.49281204237417386,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "instruction",
+        "minimum": 0.5,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6667861418015083,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7375016922592895,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6260942682904725,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7782607537020709,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.5920851797442475,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6639582988099922,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6652945337882074,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6975571505986722,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.5854144215593524,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.682476303178613,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.5849310496721166,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6176847749961752,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "raw",
+        "minimum": 0.42,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7330594203850251,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.5148173809349702,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.45653698783989444,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.8049259808727165,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.42855090359038733,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6444988598966715,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.8174960032781767,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.47810272961531614,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.46291641454096577,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6379817826463658,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4301130030149001,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.7273576844289329,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.4248695033852608,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4257101552200787,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7191694525933064,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.42896890203332694,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7283107306538975,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.43212344680648285,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6313385329706743,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.732003059391852,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6327092189021686,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4717954690294739,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6611020133626196,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4663838128263287,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.44437763664663404,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "raw",
+        "minimum": 0.45,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7330594203850251,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.5148173809349702,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.45653698783989444,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.8049259808727165,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6444988598966715,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.8174960032781767,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.47810272961531614,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.46291641454096577,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6379817826463658,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.7273576844289329,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7191694525933064,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7283107306538975,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6313385329706743,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.732003059391852,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6327092189021686,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4717954690294739,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6611020133626196,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4663838128263287,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "raw",
+        "minimum": 0.48,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7330594203850251,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.5148173809349702,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.8049259808727165,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6444988598966715,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.8174960032781767,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6379817826463658,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.7273576844289329,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7191694525933064,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7283107306538975,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6313385329706743,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.732003059391852,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6327092189021686,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6611020133626196,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "raw",
+        "minimum": 0.5,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7330594203850251,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.5148173809349702,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.8049259808727165,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.6444988598966715,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.8174960032781767,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6379817826463658,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.7273576844289329,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7191694525933064,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7283107306538975,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6313385329706743,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.732003059391852,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6327092189021686,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6611020133626196,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "average",
+        "minimum": 0.42,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6999227810932667,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4898376283473923,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.4417913525785011,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7712138365660031,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.635296564093572,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7978783784901238,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.46121494897066767,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4426014315342601,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6150334811953067,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6956579916194625,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6922319931907569,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7129339406262849,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.42979154881563286,
+              "retrieval": "semantic"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.42228904625328995,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6083764772650133,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.7072396812852324,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6088201342871427,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4632443850998691,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6393933941793974,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4620462020983397,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.4685948395104039,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "average",
+        "minimum": 0.45,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.08333333333333333,
+        "wilson95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6999227810932667,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4898376283473923,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7712138365660031,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.635296564093572,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7978783784901238,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.46121494897066767,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6150334811953067,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6956579916194625,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6922319931907569,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7129339406262849,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6083764772650133,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.7072396812852324,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6088201342871427,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4632443850998691,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6393933941793974,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4620462020983397,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.4685948395104039,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "average",
+        "minimum": 0.48,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6999227810932667,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.4898376283473923,
+              "retrieval": "semantic"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7712138365660031,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.635296564093572,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7978783784901238,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6150334811953067,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6956579916194625,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6922319931907569,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7129339406262849,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6083764772650133,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.7072396812852324,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6088201342871427,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6393933941793974,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "policy": {
+        "representation": "average",
+        "minimum": 0.5,
+        "anchorBoost": 0.035
+      },
+      "top1": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "top3": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1,
+        "wilson95": [
+          0.7574992425007574,
+          1
+        ]
+      },
+      "falsePositive": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.2425007574992425
+        ]
+      },
+      "scopeLeaks": 0,
+      "rows": [
+        {
+          "query": "备份安排在几点执行",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.6999227810932667,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每天的自动备份是什么时候",
+          "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+              "body": "每天凌晨03:15执行自动备份",
+              "semanticScore": 0.7712138365660031,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "依赖管理工具是什么",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.635296564093572,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "安装依赖应该用 pnpm 还是 npm",
+          "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "semanticScore": 0.7978783784901238,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "功能分支的命名约定是什么",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6150334811953067,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "开发新功能时分支应使用哪个前缀",
+          "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+              "body": "功能开发分支统一以 feature/ 开头",
+              "semanticScore": 0.6956579916194625,
+              "retrieval": "hybrid"
+            },
+            {
+              "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+              "body": "项目使用 pnpm 管理 JavaScript 依赖",
+              "retrieval": "keyword"
+            }
+          ]
+        },
+        {
+          "query": "交付文档采用什么文件格式",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.6922319931907569,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "发给客户的文件是 PDF 吗",
+          "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+              "body": "客户交付文档导出为 PDF",
+              "semanticScore": 0.7129339406262849,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "每周开会应该去哪里",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.6083764772650133,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "周会在哪个会议室举行",
+          "expected": "4489f961-42cc-444d-8148-a1413324864f",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "4489f961-42cc-444d-8148-a1413324864f",
+              "body": "每周例会在松树会议室举行",
+              "semanticScore": 0.7072396812852324,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "供应商问题要联系谁",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6088201342871427,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "谁负责与供应商沟通",
+          "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+          "rank": 1,
+          "scopeLeak": false,
+          "results": [
+            {
+              "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+              "body": "吴敏负责供应商对接",
+              "semanticScore": 0.6393933941793974,
+              "retrieval": "hybrid"
+            }
+          ]
+        },
+        {
+          "query": "为什么月亮总是同一面朝向地球",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "南美洲安第斯山脉如何形成",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "电子在磁场中如何运动",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "松鼠冬季怎样储存食物",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "钢琴踏板分别有什么作用",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "冰川地貌有哪些种类",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "古希腊雕塑有哪些特征",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "为什么海水通常是咸的",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恒星的寿命与质量有什么关系",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "紫罗兰的主要授粉方式",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "恐龙在何时灭绝",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        },
+        {
+          "query": "红细胞如何运输氧气",
+          "expected": null,
+          "rank": null,
+          "scopeLeak": false,
+          "results": []
+        }
+      ]
+    }
+  ],
+  "evaluation": {},
+  "baselineCalibration": {
+    "policy": {
+      "representation": "instruction",
+      "minimum": 0.42
+    },
+    "top1": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1,
+      "wilson95": [
+        0.7574992425007574,
+        1
+      ]
+    },
+    "top3": {
+      "passed": 12,
+      "total": 12,
+      "rate": 1,
+      "wilson95": [
+        0.7574992425007574,
+        1
+      ]
+    },
+    "falsePositive": {
+      "passed": 1,
+      "total": 12,
+      "rate": 0.08333333333333333,
+      "wilson95": [
+        0.014864709450773478,
+        0.35388592179859524
+      ]
+    },
+    "scopeLeaks": 0,
+    "rows": [
+      {
+        "query": "备份安排在几点执行",
+        "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+            "body": "每天凌晨03:15执行自动备份",
+            "semanticScore": 0.6667861418015083,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.46485787575981435,
+            "retrieval": "semantic"
+          },
+          {
+            "id": "4489f961-42cc-444d-8148-a1413324864f",
+            "body": "每周例会在松树会议室举行",
+            "semanticScore": 0.42704571731710783,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "每天的自动备份是什么时候",
+        "expected": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "8de44b54-e7da-4cb9-8045-da9a0ee9d16e",
+            "body": "每天凌晨03:15执行自动备份",
+            "semanticScore": 0.7375016922592895,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "依赖管理工具是什么",
+        "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+            "body": "项目使用 pnpm 管理 JavaScript 依赖",
+            "semanticScore": 0.6260942682904725,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "安装依赖应该用 pnpm 还是 npm",
+        "expected": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+            "body": "项目使用 pnpm 管理 JavaScript 依赖",
+            "semanticScore": 0.7782607537020709,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+            "body": "功能开发分支统一以 feature/ 开头",
+            "semanticScore": 0.4443271683260192,
+            "retrieval": "semantic"
+          },
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.4222864485275545,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "功能分支的命名约定是什么",
+        "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+            "body": "功能开发分支统一以 feature/ 开头",
+            "semanticScore": 0.5920851797442475,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "开发新功能时分支应使用哪个前缀",
+        "expected": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+            "body": "功能开发分支统一以 feature/ 开头",
+            "semanticScore": 0.6639582988099922,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+            "body": "项目使用 pnpm 管理 JavaScript 依赖",
+            "retrieval": "keyword"
+          }
+        ]
+      },
+      {
+        "query": "交付文档采用什么文件格式",
+        "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.6652945337882074,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "发给客户的文件是 PDF 吗",
+        "expected": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.6975571505986722,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "9e6f0cfd-d13c-4059-9626-c3c6f66a2c81",
+            "body": "项目使用 pnpm 管理 JavaScript 依赖",
+            "semanticScore": 0.4277155894630367,
+            "retrieval": "semantic"
+          },
+          {
+            "id": "5900d1f6-003b-4f0f-9bfd-577a36e06c98",
+            "body": "功能开发分支统一以 feature/ 开头",
+            "semanticScore": 0.4274596508247829,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "每周开会应该去哪里",
+        "expected": "4489f961-42cc-444d-8148-a1413324864f",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "4489f961-42cc-444d-8148-a1413324864f",
+            "body": "每周例会在松树会议室举行",
+            "semanticScore": 0.5854144215593524,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "周会在哪个会议室举行",
+        "expected": "4489f961-42cc-444d-8148-a1413324864f",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "4489f961-42cc-444d-8148-a1413324864f",
+            "body": "每周例会在松树会议室举行",
+            "semanticScore": 0.682476303178613,
+            "retrieval": "hybrid"
+          }
+        ]
+      },
+      {
+        "query": "供应商问题要联系谁",
+        "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+            "body": "吴敏负责供应商对接",
+            "semanticScore": 0.5849310496721166,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.45469330117026424,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "谁负责与供应商沟通",
+        "expected": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+        "rank": 1,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "b04358a3-e930-4d6c-af0f-83664b11bd69",
+            "body": "吴敏负责供应商对接",
+            "semanticScore": 0.6176847749961752,
+            "retrieval": "hybrid"
+          },
+          {
+            "id": "7892081c-78fb-4ded-8612-b7b9ade6559d",
+            "body": "客户交付文档导出为 PDF",
+            "semanticScore": 0.4577085913703507,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "为什么月亮总是同一面朝向地球",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "南美洲安第斯山脉如何形成",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "电子在磁场中如何运动",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "松鼠冬季怎样储存食物",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": [
+          {
+            "id": "4489f961-42cc-444d-8148-a1413324864f",
+            "body": "每周例会在松树会议室举行",
+            "semanticScore": 0.49281204237417386,
+            "retrieval": "semantic"
+          }
+        ]
+      },
+      {
+        "query": "钢琴踏板分别有什么作用",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "冰川地貌有哪些种类",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "古希腊雕塑有哪些特征",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "为什么海水通常是咸的",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "恒星的寿命与质量有什么关系",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "紫罗兰的主要授粉方式",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "恐龙在何时灭绝",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      },
+      {
+        "query": "红细胞如何运输氧气",
+        "expected": null,
+        "rank": null,
+        "scopeLeak": false,
+        "results": []
+      }
+    ]
+  },
+  "selected": {
+    "representation": "instruction",
+    "minimum": 0.5,
+    "anchorBoost": 0.035
+  }
+}

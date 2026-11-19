@@ -3,6 +3,7 @@ import path from "node:path";
 import type { RequestTimings } from "./runtime-trace.ts";
 import type { RunMetrics } from "./execution-monitor.ts";
 import type { ContextStats } from "./context.ts";
+import type { AppDatabase } from "./database.ts";
 
 /**
  * 对话记录：GUI 显示用的消息流水，追加写 JSONL。
@@ -30,6 +31,7 @@ export interface ChatMeta {
 
 export interface ChatMessage {
   id: string;
+  conversationId?: string;
   role: "user" | "assistant" | "system";
   text: string;
   /** ISO 时间戳 */
@@ -44,13 +46,26 @@ const COMPACT_THRESHOLD = 5000;
 
 export class ChatStore {
   private readonly file: string;
+  private readonly database?: AppDatabase;
 
-  constructor(file: string) {
+  constructor(file: string, database?: AppDatabase) {
     this.file = file;
+    this.database = database;
     mkdirSync(path.dirname(file), { recursive: true });
+    if (database && !database.sql.prepare("SELECT 1 FROM imports WHERE source=?").get(file)) {
+      database.transaction(() => {
+        for (const message of this.readLegacy()) database.addMessage(message, "default");
+        database.sql.prepare("INSERT INTO imports VALUES(?,?,?)").run(file, new Date().toISOString(), this.readLegacy().length);
+      });
+    }
   }
 
   all(): ChatMessage[] {
+    if (this.database) return this.database.messages(this.database.setting<string>("activeConversation")!, 10000);
+    return this.readLegacy();
+  }
+
+  private readLegacy(): ChatMessage[] {
     if (!existsSync(this.file)) return [];
     const out: ChatMessage[] = [];
     for (const line of readFileSync(this.file, "utf8").split("\n")) {
@@ -77,18 +92,25 @@ export class ChatStore {
       t: msg.t ?? new Date().toISOString(),
       ...msg,
     } as ChatMessage;
-    appendFileSync(this.file, JSON.stringify(full) + "\n");
+    if (this.database) this.database.addMessage(full, (msg as any).conversationId);
+    else appendFileSync(this.file, JSON.stringify(full) + "\n");
     return full;
   }
 
   appendOnce(msg: Omit<ChatMessage, "id" | "t"> & { id: string; t?: string }): { message: ChatMessage; inserted: boolean } {
-    const existing = this.all().find((item) => item.id === msg.id);
+    const row = this.database?.sql.prepare("SELECT payload FROM messages WHERE id=?").get(msg.id);
+    const existing = row ? JSON.parse(String(row.payload)) : this.database ? undefined : this.all().find((item) => item.id === msg.id);
     if (existing) return { message: existing, inserted: false };
     return { message: this.append(msg), inserted: true };
   }
 
   /** 新对话：把当前记录归档到同目录的 archive/，页面重新从空开始（不真删，留个底）。 */
   clear(): void {
+    if (this.database) {
+      const conversation = this.database.createConversation();
+      this.database.setSetting("activeConversation", conversation.id);
+      return;
+    }
     if (!existsSync(this.file)) return;
     const dir = path.join(path.dirname(this.file), "archive");
     mkdirSync(dir, { recursive: true });
@@ -102,6 +124,7 @@ export class ChatStore {
 
   /** 文件过大时裁掉旧记录（启动时调用）。 */
   compact(): boolean {
+    if (this.database) return false;
     if (!existsSync(this.file)) return false;
     const lines = readFileSync(this.file, "utf8").split("\n").filter((l) => l.trim());
     if (lines.length <= COMPACT_THRESHOLD) return false;

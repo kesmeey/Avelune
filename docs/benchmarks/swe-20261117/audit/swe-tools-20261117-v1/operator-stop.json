@@ -1,0 +1,25 @@
+{
+  "stoppedAt": "2026-11-17T06:49:54.775Z",
+  "reason": "Development quota12 insufficient; fix SSE completion accounting before formal; preserve all requests toward600.",
+  "formalInferenceStarted": false,
+  "reservations": 48,
+  "settlements": 48,
+  "apps": [
+    {
+      "appRoot": "D:\\gal\\personal-agent-swe-20261117\\bench\\swe\\runs\\swe-tools-20261117-v1\\development\\marshmallow-code__marshmallow-1359\\pruned\\app",
+      "shutdownRequested": false
+    },
+    {
+      "appRoot": "D:\\gal\\personal-agent-swe-20261117\\bench\\swe\\runs\\swe-tools-20261117-v1\\development\\marshmallow-code__marshmallow-1359\\full\\app",
+      "shutdownRequested": false
+    },
+    {
+      "appRoot": "D:\\gal\\personal-agent-swe-20261117\\bench\\swe\\runs\\swe-tools-20261117-v1\\development\\pvlib__pvlib-python-1154\\pruned\\app",
+      "shutdownRequested": false
+    },
+    {
+      "appRoot": "D:\\gal\\personal-agent-swe-20261117\\bench\\swe\\runs\\swe-tools-20261117-v1\\development\\pvlib__pvlib-python-1154\\full\\app",
+      "shutdownRequested": false
+    }
+  ]
+}

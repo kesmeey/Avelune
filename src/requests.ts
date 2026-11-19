@@ -1,10 +1,23 @@
 import { randomUUID } from "node:crypto";
-import { closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  closeSync,
+  fsyncSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { normalizeSource, type ReplySource } from "./protocol.ts";
+import type { RecordStorage } from "./database.ts";
 
 export interface ConversationInput {
   text: string;
+  conversationId?: string;
+  mode?: "assist" | "research" | "coding";
+  projectPath?: string;
   uploadPaths?: string[];
   source?: ReplySource;
   idempotencyKey?: string;
@@ -18,6 +31,9 @@ export interface ConversationResult {
 
 export interface ConversationRequest {
   id: string;
+  conversationId?: string;
+  mode?: "assist" | "research" | "coding";
+  projectPath?: string;
   text: string;
   uploadPaths: string[];
   source: ReplySource;
@@ -34,6 +50,8 @@ export interface ConversationRequest {
 
 export interface ConversationQueueOptions {
   file: string;
+  storage?: RecordStorage;
+  defaults?: Pick<ConversationInput, "conversationId" | "mode" | "projectPath">;
   execute: (request: ConversationRequest) => Promise<ConversationResult>;
   onAccepted?: (request: ConversationRequest) => void;
   onSettled?: (request: ConversationRequest) => Promise<void> | void;
@@ -41,6 +59,8 @@ export interface ConversationQueueOptions {
   now?: () => number;
   /** 等待执行的上限，不包括唯一的 running 请求。默认 100。 */
   maxQueue?: number;
+  maxConcurrent?: number;
+  canExecute?: (request: ConversationRequest) => boolean;
 }
 
 const RESTART_ERROR = "PA重启导致本轮中断；已派发后台任务将独立恢复";
@@ -50,81 +70,196 @@ const SETTLEMENT_CONCURRENCY = 4;
 const RETRY_MS = 1000;
 const TERMINAL = new Set(["completed", "failed", "cancelled"]);
 
-type NormalizedInput = Required<Pick<ConversationInput, "text" | "uploadPaths" | "source">> & Pick<ConversationInput, "idempotencyKey">;
-type Waiter = { resolve: (request: ConversationRequest) => void; reject: (error: Error) => void };
+type NormalizedInput = Required<
+  Pick<ConversationInput, "text" | "uploadPaths" | "source">
+> &
+  Pick<
+    ConversationInput,
+    "idempotencyKey" | "conversationId" | "mode" | "projectPath"
+  >;
+type Waiter = {
+  resolve: (request: ConversationRequest) => void;
+  reject: (error: Error) => void;
+};
 
 function object(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function timestamp(value: unknown): value is string {
-  return typeof value === "string" && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
+  return (
+    typeof value === "string" &&
+    Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString() === value
+  );
 }
 
 function errorText(error: unknown): string {
   try {
-    const text = error instanceof Error ? error.message : typeof error === "string" ? error : JSON.stringify(error);
+    const text =
+      error instanceof Error
+        ? error.message
+        : typeof error === "string"
+          ? error
+          : JSON.stringify(error);
     return text?.trim() ? text : "未知错误（执行器未提供错误信息）";
-  } catch { return "未知错误（错误信息不可序列化）"; }
+  } catch {
+    return "未知错误（错误信息不可序列化）";
+  }
 }
 
 function normalizeInput(input: ConversationInput): NormalizedInput {
-  if (!object(input) || typeof input.text !== "string") throw new Error("请求 text 必须是字符串");
-  if (input.text.length > 200_000 || input.text.includes("\0")) throw new Error("请求 text 超长（最多 200000 字符）或包含空字节");
+  if (!object(input) || typeof input.text !== "string")
+    throw new Error("请求 text 必须是字符串");
+  if (
+    input.mode !== undefined &&
+    !["assist", "research", "coding"].includes(input.mode)
+  )
+    throw new Error("请求运行模式无效");
+  if (
+    input.conversationId !== undefined &&
+    (typeof input.conversationId !== "string" ||
+      !/^[\w-]{1,100}$/.test(input.conversationId))
+  )
+    throw new Error("请求会话标识无效");
+  if (input.text.length > 200_000 || input.text.includes("\0"))
+    throw new Error("请求 text 超长（最多 200000 字符）或包含空字节");
   const uploads = input.uploadPaths === undefined ? [] : input.uploadPaths;
-  if (!Array.isArray(uploads) || uploads.length > 64 || [...uploads].some((p) => typeof p !== "string" || !p.trim() || p.length > 4096 || p.includes("\0"))) {
+  if (
+    !Array.isArray(uploads) ||
+    uploads.length > 64 ||
+    [...uploads].some(
+      (p) =>
+        typeof p !== "string" ||
+        !p.trim() ||
+        p.length > 4096 ||
+        p.includes("\0"),
+    )
+  ) {
     throw new Error("uploadPaths 必须是最多 64 个非空路径，每个最多 4096 字符");
   }
-  if (!input.text.trim() && uploads.length === 0) throw new Error("请求文本和附件不能同时为空");
-  if (input.source !== undefined && (!object(input.source) || typeof input.source.channel !== "string")) throw new Error("请求 source 无效");
-  if (input.idempotencyKey !== undefined && (typeof input.idempotencyKey !== "string" || !input.idempotencyKey.trim() || input.idempotencyKey.length > 512 || input.idempotencyKey.includes("\0"))) {
+  if (!input.text.trim() && uploads.length === 0)
+    throw new Error("请求文本和附件不能同时为空");
+  if (
+    input.source !== undefined &&
+    (!object(input.source) || typeof input.source.channel !== "string")
+  )
+    throw new Error("请求 source 无效");
+  if (
+    input.idempotencyKey !== undefined &&
+    (typeof input.idempotencyKey !== "string" ||
+      !input.idempotencyKey.trim() ||
+      input.idempotencyKey.length > 512 ||
+      input.idempotencyKey.includes("\0"))
+  ) {
     throw new Error("idempotencyKey 必须是 1–512 字符的非空字符串");
   }
   return {
     text: input.text,
+    ...(input.conversationId
+      ? { conversationId: String(input.conversationId) }
+      : {}),
+    ...(input.mode ? { mode: input.mode } : {}),
+    ...(input.projectPath ? { projectPath: String(input.projectPath) } : {}),
     uploadPaths: [...uploads],
     source: normalizeSource(input.source),
-    ...(input.idempotencyKey === undefined ? {} : { idempotencyKey: input.idempotencyKey }),
+    ...(input.idempotencyKey === undefined
+      ? {}
+      : { idempotencyKey: input.idempotencyKey }),
   };
 }
 
 function samePayload(a: NormalizedInput, b: NormalizedInput): boolean {
-  return a.text === b.text && JSON.stringify(a.uploadPaths) === JSON.stringify(b.uploadPaths) && JSON.stringify(a.source) === JSON.stringify(b.source);
+  return (
+    a.text === b.text &&
+    a.conversationId === b.conversationId &&
+    a.mode === b.mode &&
+    a.projectPath === b.projectPath &&
+    JSON.stringify(a.uploadPaths) === JSON.stringify(b.uploadPaths) &&
+    JSON.stringify(a.source) === JSON.stringify(b.source)
+  );
 }
 
 function normalizeResult(value: ConversationResult): ConversationResult {
-  if (!object(value) || typeof value.reply !== "string") throw new Error("execute 返回值无效：reply 必须是字符串");
-  if (value.error !== undefined && (typeof value.error !== "string" || !value.error.trim())) throw new Error("execute 返回值无效：error 必须是非空字符串");
+  if (!object(value) || typeof value.reply !== "string")
+    throw new Error("execute 返回值无效：reply 必须是字符串");
+  if (
+    value.error !== undefined &&
+    (typeof value.error !== "string" || !value.error.trim())
+  )
+    throw new Error("execute 返回值无效：error 必须是非空字符串");
   let meta: Record<string, unknown> | undefined;
   if (value.meta !== undefined) {
-    if (!object(value.meta)) throw new Error("execute 返回值无效：meta 必须是 JSON 对象");
+    if (!object(value.meta))
+      throw new Error("execute 返回值无效：meta 必须是 JSON 对象");
     // JSON 快照隔离执行器后续修改；循环引用 / BigInt 会明确失败，不会卡住队列。
     const snapshot: unknown = JSON.parse(JSON.stringify(value.meta));
-    if (!object(snapshot)) throw new Error("execute 返回值无效：meta 必须能序列化为 JSON 对象");
+    if (!object(snapshot))
+      throw new Error("execute 返回值无效：meta 必须能序列化为 JSON 对象");
     meta = snapshot;
   }
-  return { reply: value.reply, ...(meta === undefined ? {} : { meta }), ...(value.error === undefined ? {} : { error: value.error }) };
+  return {
+    reply: value.reply,
+    ...(meta === undefined ? {} : { meta }),
+    ...(value.error === undefined ? {} : { error: value.error }),
+  };
 }
 
 function readRecord(value: unknown): ConversationRequest {
-  if (!object(value) || typeof value.id !== "string" || !value.id.trim() || value.id.length > 512 || value.id.includes("\0")) throw new Error("请求 id 无效");
-  if (!Array.isArray(value.uploadPaths) || !object(value.source)) throw new Error("请求缺少 uploadPaths/source");
+  if (
+    !object(value) ||
+    typeof value.id !== "string" ||
+    !value.id.trim() ||
+    value.id.length > 512 ||
+    value.id.includes("\0")
+  )
+    throw new Error("请求 id 无效");
+  if (!Array.isArray(value.uploadPaths) || !object(value.source))
+    throw new Error("请求缺少 uploadPaths/source");
   const input = normalizeInput(value as unknown as ConversationInput);
-  if (value.status !== "queued" && value.status !== "running" && !TERMINAL.has(value.status as string)) throw new Error("请求 status 无效");
+  if (
+    value.status !== "queued" &&
+    value.status !== "running" &&
+    !TERMINAL.has(value.status as string)
+  )
+    throw new Error("请求 status 无效");
   if (!timestamp(value.createdAt)) throw new Error("请求 createdAt 无效");
   for (const key of ["startedAt", "finishedAt", "settledAt"]) {
-    if (value[key] !== undefined && !timestamp(value[key])) throw new Error(`请求 ${key} 无效`);
+    if (value[key] !== undefined && !timestamp(value[key]))
+      throw new Error(`请求 ${key} 无效`);
   }
-  if (value.reply !== undefined && typeof value.reply !== "string") throw new Error("请求 reply 无效");
-  if (value.meta !== undefined && !object(value.meta)) throw new Error("请求 meta 无效");
-  if (value.error !== undefined && (typeof value.error !== "string" || !value.error.trim())) throw new Error("请求 error 无效");
+  if (value.reply !== undefined && typeof value.reply !== "string")
+    throw new Error("请求 reply 无效");
+  if (value.meta !== undefined && !object(value.meta))
+    throw new Error("请求 meta 无效");
+  if (
+    value.error !== undefined &&
+    (typeof value.error !== "string" || !value.error.trim())
+  )
+    throw new Error("请求 error 无效");
   const terminal = TERMINAL.has(value.status as string);
   if (terminal && !value.finishedAt) throw new Error("终态请求缺少 finishedAt");
-  if (!terminal && ["finishedAt", "reply", "meta", "error", "settledAt"].some((key) => value[key] !== undefined)) throw new Error("未完成请求包含终态字段");
-  if (value.status === "running" && !value.startedAt) throw new Error("running 请求缺少 startedAt");
-  if (value.status === "queued" && value.startedAt !== undefined) throw new Error("queued 请求不应有 startedAt");
-  if (value.status === "completed" && (typeof value.reply !== "string" || value.error !== undefined)) throw new Error("completed 请求结果无效");
-  if ((value.status === "failed" || value.status === "cancelled") && !value.error) throw new Error("失败/取消请求缺少原因");
+  if (
+    !terminal &&
+    ["finishedAt", "reply", "meta", "error", "settledAt"].some(
+      (key) => value[key] !== undefined,
+    )
+  )
+    throw new Error("未完成请求包含终态字段");
+  if (value.status === "running" && !value.startedAt)
+    throw new Error("running 请求缺少 startedAt");
+  if (value.status === "queued" && value.startedAt !== undefined)
+    throw new Error("queued 请求不应有 startedAt");
+  if (
+    value.status === "completed" &&
+    (typeof value.reply !== "string" || value.error !== undefined)
+  )
+    throw new Error("completed 请求结果无效");
+  if (
+    (value.status === "failed" || value.status === "cancelled") &&
+    !value.error
+  )
+    throw new Error("失败/取消请求缺少原因");
   return { ...value, ...input } as unknown as ConversationRequest;
 }
 
@@ -133,7 +268,10 @@ function writeAtomic(file: string, value: unknown): void {
   const content = JSON.stringify(value) + "\n";
   const directory = path.dirname(file);
   mkdirSync(directory, { recursive: true });
-  const temporary = path.join(directory, `.${path.basename(file)}.${randomUUID()}.tmp`);
+  const temporary = path.join(
+    directory,
+    `.${path.basename(file)}.${randomUUID()}.tmp`,
+  );
   let fd: number | undefined;
   let ownsTemporary = false;
   try {
@@ -146,18 +284,44 @@ function writeAtomic(file: string, value: unknown): void {
     renameSync(temporary, file);
     ownsTemporary = false;
   } finally {
-    if (fd !== undefined) { try { closeSync(fd); } catch { /* 保留原始错误 */ } }
-    if (ownsTemporary) { try { unlinkSync(temporary); } catch { /* 保留原始错误 */ } }
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        /* 保留原始错误 */
+      }
+    }
+    if (ownsTemporary) {
+      try {
+        unlinkSync(temporary);
+      } catch {
+        /* 保留原始错误 */
+      }
+    }
   }
   if (process.platform !== "win32") {
     let directoryFd: number | undefined;
-    try { directoryFd = openSync(directory, "r"); fsyncSync(directoryFd); } catch { /* 部分文件系统不支持目录 fsync */ }
-    finally { if (directoryFd !== undefined) { try { closeSync(directoryFd); } catch { /* rename 已提交 */ } } }
+    try {
+      directoryFd = openSync(directory, "r");
+      fsyncSync(directoryFd);
+    } catch {
+      /* 部分文件系统不支持目录 fsync */
+    } finally {
+      if (directoryFd !== undefined) {
+        try {
+          closeSync(directoryFd);
+        } catch {
+          /* rename 已提交 */
+        }
+      }
+    }
   }
 }
 
 /** 一个进程内一个实例独占文件/会话；所有来源共用唯一执行锁。 */
 export class ConversationQueue {
+  private readonly defaults: ConversationQueueOptions["defaults"];
+  private readonly storage?: RecordStorage;
   private readonly file: string;
   private readonly execute: ConversationQueueOptions["execute"];
   private readonly onAccepted?: ConversationQueueOptions["onAccepted"];
@@ -170,20 +334,41 @@ export class ConversationQueue {
   private waiters = new Map<string, Set<Waiter>>();
   private active = false;
   private scheduled = false;
-  private executing = false;
+  private readonly executing = new Set<string>();
+  private readonly maxConcurrent: number;
+  private readonly canExecute?: (request: ConversationRequest) => boolean;
   private fault?: Error;
   private settling = new Set<string>();
   private retryAt = new Map<string, number>();
   private retryTimer?: ReturnType<typeof setTimeout>;
 
   constructor(options: ConversationQueueOptions) {
-    if (!options || typeof options.file !== "string" || !options.file.trim() || options.file.includes("\0")) throw new Error("请求队列 file 无效");
-    if (typeof options.execute !== "function") throw new Error("请求队列 execute 必须是函数");
+    this.canExecute = options.canExecute;
+    this.defaults = options.defaults;
+    this.maxConcurrent = options.maxConcurrent ?? 1;
+    if (
+      !Number.isSafeInteger(this.maxConcurrent) ||
+      this.maxConcurrent < 1 ||
+      this.maxConcurrent > 16
+    )
+      throw new Error("会话并发额度无效");
+    this.storage = options.storage;
+    if (
+      !options ||
+      typeof options.file !== "string" ||
+      !options.file.trim() ||
+      options.file.includes("\0")
+    )
+      throw new Error("请求队列 file 无效");
+    if (typeof options.execute !== "function")
+      throw new Error("请求队列 execute 必须是函数");
     for (const key of ["onAccepted", "onSettled", "log", "now"] as const) {
-      if (options[key] !== undefined && typeof options[key] !== "function") throw new Error(`请求队列 ${key} 必须是函数`);
+      if (options[key] !== undefined && typeof options[key] !== "function")
+        throw new Error(`请求队列 ${key} 必须是函数`);
     }
     this.maxQueue = options.maxQueue ?? 100;
-    if (!Number.isSafeInteger(this.maxQueue) || this.maxQueue < 1) throw new Error("maxQueue 必须是正整数");
+    if (!Number.isSafeInteger(this.maxQueue) || this.maxQueue < 1)
+      throw new Error("maxQueue 必须是正整数");
     this.file = path.resolve(options.file);
     this.execute = options.execute;
     this.onAccepted = options.onAccepted;
@@ -191,11 +376,19 @@ export class ConversationQueue {
     this.log = options.log;
     this.now = options.now ?? Date.now;
     this.load();
-    const interrupted = [...this.records.values()].filter((record) => record.status === "running");
+    const interrupted = [...this.records.values()].filter(
+      (record) => record.status === "running",
+    );
     if (interrupted.length) {
       const next = new Map(this.records);
       const finishedAt = this.isoNow();
-      for (const record of interrupted) next.set(record.id, { ...record, status: "failed", finishedAt, error: RESTART_ERROR });
+      for (const record of interrupted)
+        next.set(record.id, {
+          ...record,
+          status: "failed",
+          finishedAt,
+          error: RESTART_ERROR,
+        });
       // 必须先保存恢复结果；绝不能重新执行已开始的、有副作用的 PA 请求。
       this.save(next);
     }
@@ -213,30 +406,49 @@ export class ConversationQueue {
     if (this.retryTimer !== undefined) clearTimeout(this.retryTimer);
     this.retryTimer = undefined;
   }
+  wake(): void {
+    this.schedule();
+  }
 
   submit(input: ConversationInput): ConversationRequest {
     this.assertHealthy();
-    const normalized = normalizeInput(input);
+    const normalized = normalizeInput({ ...this.defaults, ...input });
     if (normalized.idempotencyKey !== undefined) {
       const id = this.keys.get(normalized.idempotencyKey);
       if (id !== undefined) {
         const existing = this.records.get(id)!;
-        if (!samePayload(existing, normalized)) throw new Error("idempotencyKey 冲突：同一个键不能用于不同请求内容");
+        if (!samePayload(existing, normalized))
+          throw new Error("idempotencyKey 冲突：同一个键不能用于不同请求内容");
         return structuredClone(existing);
       }
     }
-    if ([...this.records.values()].filter((record) => record.status === "queued").length >= this.maxQueue) {
-      throw new Error(`请求队列已满（最多 ${this.maxQueue} 个排队请求），请稍后重试`);
+    if (
+      [...this.records.values()].filter((record) => record.status === "queued")
+        .length >= this.maxQueue
+    ) {
+      throw new Error(
+        `请求队列已满（最多 ${this.maxQueue} 个排队请求），请稍后重试`,
+      );
     }
-    const record: ConversationRequest = { id: randomUUID(), ...normalized, status: "queued", createdAt: this.isoNow() };
+    const record: ConversationRequest = {
+      id: randomUUID(),
+      ...normalized,
+      status: "queued",
+      createdAt: this.isoNow(),
+    };
     const next = new Map(this.records);
     next.set(record.id, record);
     this.save(next);
     // onAccepted 是通知而非事务：回调失败不能让调用方以为已持久化的请求未接收。
     try {
       const accepted = this.onAccepted?.(structuredClone(record));
-      if (accepted !== undefined) Promise.resolve(accepted).catch((error) => this.report(`onAccepted ${record.id}: ${errorText(error)}`));
-    } catch (error) { this.report(`onAccepted ${record.id}: ${errorText(error)}`); }
+      if (accepted !== undefined)
+        Promise.resolve(accepted).catch((error) =>
+          this.report(`onAccepted ${record.id}: ${errorText(error)}`),
+        );
+    } catch (error) {
+      this.report(`onAccepted ${record.id}: ${errorText(error)}`);
+    }
     this.schedule();
     return structuredClone(record);
   }
@@ -248,8 +460,14 @@ export class ConversationQueue {
 
   /** 最新提交的记录优先。 */
   list(limit = 50): ConversationRequest[] {
-    if (!Number.isSafeInteger(limit) || limit < 0) throw new Error("请求 limit 必须是非负整数");
-    return limit === 0 ? [] : [...this.records.values()].slice(-limit).reverse().map((record) => structuredClone(record));
+    if (!Number.isSafeInteger(limit) || limit < 0)
+      throw new Error("请求 limit 必须是非负整数");
+    return limit === 0
+      ? []
+      : [...this.records.values()]
+          .slice(-limit)
+          .reverse()
+          .map((record) => structuredClone(record));
   }
 
   async wait(id: string): Promise<ConversationRequest> {
@@ -264,57 +482,109 @@ export class ConversationQueue {
     });
   }
 
-  cancelQueued(reason = "请求已取消（尚未执行）"): number {
+  cancelQueued(
+    reason = "请求已取消（尚未执行）",
+    conversationId?: string,
+  ): number {
     this.assertHealthy();
-    if (typeof reason !== "string" || !reason.trim() || reason.length > 10_000) throw new Error("取消原因必须是非空字符串，最多 10000 字符");
-    const queued = [...this.records.values()].filter((record) => record.status === "queued");
+    if (typeof reason !== "string" || !reason.trim() || reason.length > 10_000)
+      throw new Error("取消原因必须是非空字符串，最多 10000 字符");
+    const queued = [...this.records.values()].filter(
+      (record) =>
+        record.status === "queued" &&
+        (!conversationId || record.conversationId === conversationId),
+    );
     if (!queued.length) return 0;
     const next = new Map(this.records);
     const finishedAt = this.isoNow();
-    for (const record of queued) next.set(record.id, { ...record, status: "cancelled", error: reason, finishedAt });
+    for (const record of queued)
+      next.set(record.id, {
+        ...record,
+        status: "cancelled",
+        error: reason,
+        finishedAt,
+      });
     this.save(next);
     for (const record of queued) this.resolveWaiters(next.get(record.id)!);
     this.schedule();
     return queued.length;
   }
 
+  cancel(id: string, reason = "用户已取消尚未执行的输入"): boolean {
+    this.assertHealthy();
+    const record = this.records.get(id);
+    if (record?.status !== "queued") return false;
+    const next = new Map(this.records),
+      finishedAt = this.isoNow();
+    next.set(id, { ...record, status: "cancelled", error: reason, finishedAt });
+    this.save(next);
+    this.resolveWaiters(next.get(id)!);
+    this.schedule();
+    return true;
+  }
+
   private load(): void {
+    // Queue receipts remain separate from attempts until execution actually starts.
     let content: string;
-    try { content = readFileSync(this.file, "utf8"); }
-    catch (error) {
+    try {
+      content = this.storage
+        ? JSON.stringify(this.storage.read())
+        : readFileSync(this.file, "utf8");
+    } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
-      throw new Error(`无法读取请求队列 ${this.file}；原文件未覆盖`, { cause: error });
+      throw new Error(`无法读取请求队列 ${this.file}；原文件未覆盖`, {
+        cause: error,
+      });
     }
     try {
       const data: unknown = JSON.parse(content);
-      if (!object(data) || data.version !== 1 || !Array.isArray(data.requests)) throw new Error("不支持的请求存储格式");
+      if (!object(data) || data.version !== 1 || !Array.isArray(data.requests))
+        throw new Error("不支持的请求存储格式");
       for (const value of data.requests) {
-        const record = readRecord(value);
-        if (this.records.has(record.id)) throw new Error(`重复请求 id: ${record.id}`);
+        const record = readRecord({ ...this.defaults, ...(value as object) });
+        if (this.records.has(record.id))
+          throw new Error(`重复请求 id: ${record.id}`);
         if (record.idempotencyKey !== undefined) {
-          if (this.keys.has(record.idempotencyKey)) throw new Error("重复 idempotencyKey");
+          if (this.keys.has(record.idempotencyKey))
+            throw new Error("重复 idempotencyKey");
           this.keys.set(record.idempotencyKey, record.id);
         }
         this.records.set(record.id, record);
       }
+      this.storage?.commitImport?.();
     } catch (error) {
-      throw new Error(`请求队列损坏或格式不兼容：${this.file}；拒绝覆盖原文件`, { cause: error });
+      throw new Error(
+        `请求队列损坏或格式不兼容：${this.file}；拒绝覆盖原文件`,
+        { cause: error },
+      );
     }
   }
 
-  private isoNow(): string { return new Date(this.now()).toISOString(); }
+  private isoNow(): string {
+    return new Date(this.now()).toISOString();
+  }
 
-  private assertHealthy(): void { if (this.fault) throw this.fault; }
+  private assertHealthy(): void {
+    if (this.fault) throw this.fault;
+  }
 
   private report(message: string): void {
-    try { this.log?.(`[requests] ${message}`); } catch { /* 日志不能影响队列 */ }
+    try {
+      this.log?.(`[requests] ${message}`);
+    } catch {
+      /* 日志不能影响队列 */
+    }
   }
 
   private failClosed(error: unknown): Error {
     if (!this.fault) {
-      this.fault = new Error(`请求队列已停止调度，请检查存储后重启：${errorText(error)}`, { cause: error });
+      this.fault = new Error(
+        `请求队列已停止调度，请检查存储后重启：${errorText(error)}`,
+        { cause: error },
+      );
       this.stop();
-      for (const waiters of this.waiters.values()) for (const waiter of waiters) waiter.reject(this.fault);
+      for (const waiters of this.waiters.values())
+        for (const waiter of waiters) waiter.reject(this.fault);
       this.waiters.clear();
       this.report(this.fault.message);
     }
@@ -325,22 +595,42 @@ export class ConversationQueue {
     this.assertHealthy();
     try {
       // 至少保留最近 1000 个终态和 7 天历史。未回执项、幂等键永久保留，避免丢回执/重复副作用。
-      const terminal = [...next.values()].filter((record) => TERMINAL.has(record.status));
-      const recent = new Set(terminal.slice(-KEEP_TERMINAL).map((record) => record.id));
+      const terminal = [...next.values()].filter((record) =>
+        TERMINAL.has(record.status),
+      );
+      const recent = new Set(
+        terminal.slice(-KEEP_TERMINAL).map((record) => record.id),
+      );
       const cutoff = this.now() - RETAIN_MS;
       for (const record of terminal) {
-        if (!recent.has(record.id) && record.settledAt && record.idempotencyKey === undefined && Date.parse(record.finishedAt!) < cutoff && Date.parse(record.settledAt) < cutoff) next.delete(record.id);
+        if (
+          !recent.has(record.id) &&
+          record.settledAt &&
+          record.idempotencyKey === undefined &&
+          Date.parse(record.finishedAt!) < cutoff &&
+          Date.parse(record.settledAt) < cutoff
+        )
+          next.delete(record.id);
       }
-      writeAtomic(this.file, { version: 1, requests: [...next.values()] });
-    } catch (error) { throw this.failClosed(error); }
+      const data = { version: 1, requests: [...next.values()] };
+      if (this.storage) this.storage.write(data);
+      else writeAtomic(this.file, data);
+    } catch (error) {
+      throw this.failClosed(error);
+    }
     this.records = next;
-    this.keys = new Map([...next.values()].filter((record) => record.idempotencyKey !== undefined).map((record) => [record.idempotencyKey!, record.id]));
+    this.keys = new Map(
+      [...next.values()]
+        .filter((record) => record.idempotencyKey !== undefined)
+        .map((record) => [record.idempotencyKey!, record.id]),
+    );
   }
 
   private resolveWaiters(record: ConversationRequest): void {
     const waiters = this.waiters.get(record.id);
     this.waiters.delete(record.id);
-    if (waiters) for (const waiter of waiters) waiter.resolve(structuredClone(record));
+    if (waiters)
+      for (const waiter of waiters) waiter.resolve(structuredClone(record));
   }
 
   private schedule(): void {
@@ -356,33 +646,68 @@ export class ConversationQueue {
   }
 
   private pumpExecution(): void {
-    if (this.executing) return;
-    const record = [...this.records.values()].find((candidate) => candidate.status === "queued");
+    if (this.executing.size >= this.maxConcurrent) return;
+    const seen = new Set<string>();
+    const record = [...this.records.values()].find((candidate) => {
+      const conversation = candidate.conversationId ?? "default";
+      if (
+        candidate.status !== "queued" ||
+        this.executing.has(conversation) ||
+        seen.has(conversation)
+      )
+        return false;
+      seen.add(conversation);
+      return this.canExecute?.(candidate) ?? true;
+    });
     if (!record) return;
     try {
-      const running: ConversationRequest = { ...record, status: "running", startedAt: this.isoNow() };
+      const running: ConversationRequest = {
+        ...record,
+        status: "running",
+        startedAt: this.isoNow(),
+      };
       const next = new Map(this.records);
       next.set(record.id, running);
       this.save(next);
-      this.executing = true;
+      this.executing.add(record.conversationId ?? "default");
       void this.run(running);
-    } catch (error) { this.failClosed(error); }
+      this.pumpExecution();
+    } catch (error) {
+      this.failClosed(error);
+    }
   }
 
   private async run(record: ConversationRequest): Promise<void> {
     try {
       let result: ConversationResult;
-      try { result = normalizeResult(await this.execute(structuredClone(record))); }
-      catch (error) { result = { reply: "", error: `PA请求执行失败：${errorText(error)}` }; }
+      try {
+        result = normalizeResult(await this.execute(structuredClone(record)));
+      } catch (error) {
+        result = { reply: "", error: `PA请求执行失败：${errorText(error)}` };
+      }
       // 其他写入失败时本实例已 fail closed；保留盘上的 running，交给重启恢复，绝不重跑。
       this.assertHealthy();
-      const terminal: ConversationRequest = { ...record, ...result, status: result.error === undefined ? "completed" : "failed", finishedAt: this.isoNow() };
+      const terminal: ConversationRequest = {
+        ...record,
+        ...result,
+        status:
+          result.error === undefined
+            ? "completed"
+            : result.meta?.cancelled === true
+              ? "cancelled"
+              : "failed",
+        finishedAt: this.isoNow(),
+      };
       const next = new Map(this.records);
       next.set(record.id, terminal);
       this.save(next);
       this.resolveWaiters(terminal);
-    } catch (error) { this.failClosed(error); }
-    finally { this.executing = false; this.schedule(); }
+    } catch (error) {
+      this.failClosed(error);
+    } finally {
+      this.executing.delete(record.conversationId ?? "default");
+      this.schedule();
+    }
   }
 
   private pumpSettlements(): void {
@@ -391,15 +716,37 @@ export class ConversationQueue {
     this.retryTimer = undefined;
     let nextRetry = Infinity;
     for (const record of this.records.values()) {
-      if (!this.active || this.fault || this.settling.size >= SETTLEMENT_CONCURRENCY) break;
-      if (!TERMINAL.has(record.status) || record.settledAt || this.settling.has(record.id)) continue;
+      if (
+        !this.active ||
+        this.fault ||
+        this.settling.size >= SETTLEMENT_CONCURRENCY
+      )
+        break;
+      if (
+        !TERMINAL.has(record.status) ||
+        record.settledAt ||
+        this.settling.has(record.id)
+      )
+        continue;
       const due = this.retryAt.get(record.id) ?? 0;
-      if (due > Date.now()) { nextRetry = Math.min(nextRetry, due); continue; }
+      if (due > Date.now()) {
+        nextRetry = Math.min(nextRetry, due);
+        continue;
+      }
       this.settling.add(record.id);
       void this.settle(record);
     }
-    if (Number.isFinite(nextRetry) && this.settling.size < SETTLEMENT_CONCURRENCY) {
-      this.retryTimer = setTimeout(() => { this.retryTimer = undefined; this.schedule(); }, Math.max(1, nextRetry - Date.now()));
+    if (
+      Number.isFinite(nextRetry) &&
+      this.settling.size < SETTLEMENT_CONCURRENCY
+    ) {
+      this.retryTimer = setTimeout(
+        () => {
+          this.retryTimer = undefined;
+          this.schedule();
+        },
+        Math.max(1, nextRetry - Date.now()),
+      );
       this.retryTimer.unref();
     }
   }
@@ -417,8 +764,13 @@ export class ConversationQueue {
     } catch (error) {
       if (!this.fault) {
         this.retryAt.set(record.id, Date.now() + RETRY_MS);
-        this.report(`onSettled ${record.id} 失败，稍后重试：${errorText(error)}`);
+        this.report(
+          `onSettled ${record.id} 失败，稍后重试：${errorText(error)}`,
+        );
       }
-    } finally { this.settling.delete(record.id); this.schedule(); }
+    } finally {
+      this.settling.delete(record.id);
+      this.schedule();
+    }
   }
 }

@@ -1,0 +1,57 @@
+{
+  "preparedAt": "2026-11-15T15:17:45.201Z",
+  "source": "E:/personal-agent",
+  "changes": [
+    {
+      "path": "src/memory-tool-schema.ts",
+      "beforeSha256": null,
+      "afterSha256": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528"
+    },
+    {
+      "path": "src/tool-contracts.ts",
+      "beforeSha256": "85c507afbd44acad0a1b2fb2374b2b5818a53ea4a5380dcfd3e3d73d45eebda8",
+      "afterSha256": "6c1a88a82d4863e36c08902520b3bd0db6226aadee91fb6aee0df8d6e0cfca20"
+    },
+    {
+      "path": "workspace/.pi/extensions/runtime-tools.ts",
+      "beforeSha256": "e1bfc2400e87e413d745ce8f70ad9495d78e235c803a72458e5a24fba0d83a0d",
+      "afterSha256": "370140cf5ff2dd6c6cf2f45038c71dc171a20da21d88f213a4936f0d222e49b5"
+    },
+    {
+      "path": "src/tool-selection.ts",
+      "beforeSha256": null,
+      "afterSha256": "e0d5da21f1c527fda6df0981fc59cce01143b436feabf12a01c93ae22c9daeb0"
+    },
+    {
+      "path": "src/model-gateway.ts",
+      "beforeSha256": "6c7bf40c69238eb48d4acd07fb3727f31cf320bab46e1ff18f42a2e0a10c4721",
+      "afterSha256": "c83544b213208a944ab6535664cc9f3a9f5d4a7dcd3eb35c28e4b68893db08ee"
+    },
+    {
+      "path": "src/memory-index.ts",
+      "beforeSha256": "1d2ee2bac2b1faaa454d3b5b889d0ab40aa6601ec95fd365fd2c3a4393d303ff",
+      "afterSha256": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f"
+    },
+    {
+      "path": "src/memory-service.ts",
+      "beforeSha256": "9ef0e6bcf062d3aa6a6e5e0692ef79d88fc1ffde7ec97761ed285a210528e4cc",
+      "afterSha256": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28"
+    },
+    {
+      "path": "src/memory-ranking.ts",
+      "beforeSha256": null,
+      "afterSha256": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d"
+    },
+    {
+      "path": "src/tool-service.ts",
+      "beforeSha256": "7be4134a7edf1fbd8ed8bdce80d06b3432f06e7acb32bdec90af93228d94b6f8",
+      "afterSha256": "9e5f975bc3f54d08925ca02b68c695572a29dbdb3350f8628779b2c8cc600a82"
+    },
+    {
+      "path": "src/control-api.ts",
+      "beforeSha256": "7550a59b296715abc93b3284efd57b26b10bc6f82aa40939fcfa393bddafbe1e",
+      "afterSha256": "908315bf57fcee282212274fba098ba122c2e2c093e72823a45095cb60e4307f"
+    }
+  ],
+  "finalizedAt": "2026-11-15T15:20:39.756Z"
+}

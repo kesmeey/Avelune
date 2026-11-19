@@ -1,0 +1,191 @@
+{
+  "model": "Xenova/bge-small-zh-v1.5",
+  "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "checkedAt": "2026-11-11T07:55:32.581Z",
+  "queries": [
+    {
+      "key": "food",
+      "query": "饮食方面有什么需要避开的坚果",
+      "expected": "e45026d7-218c-471e-98a0-a1400edfa058",
+      "expectedScore": 0.5951445104534119,
+      "top": "e45026d7-218c-471e-98a0-a1400edfa058",
+      "topText": "用户对花生过敏，饮食中必须避免花生和花生制品",
+      "topScore": 0.5609927372438164,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 6.9862999999999715,
+      "scopeLeak": false
+    },
+    {
+      "key": "style",
+      "query": "回复时先说结果还是先解释过程",
+      "expected": "37f72605-1e11-4eed-b642-670c796d9402",
+      "expectedScore": 0.6440053564056933,
+      "top": "37f72605-1e11-4eed-b642-670c796d9402",
+      "topText": "用户希望回答先给结论，再提供简短的理由",
+      "topScore": 0.5721797794516461,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.978799999999978,
+      "scopeLeak": false
+    },
+    {
+      "key": "tz",
+      "query": "安排时间应该按哪个地区的钟表",
+      "expected": "f3c538f9-2ddc-4eea-8911-25bb799d00d2",
+      "expectedScore": 0.569117122042025,
+      "top": "f3c538f9-2ddc-4eea-8911-25bb799d00d2",
+      "topText": "用户的工作时区是亚洲上海，使用北京时间",
+      "topScore": 0.4939167098316935,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.707599999999957,
+      "scopeLeak": false
+    },
+    {
+      "key": "runtime",
+      "query": "运行命令如何避免影响宿主环境",
+      "expected": "5d9e4038-8dba-4bb9-b382-0c82148ccc12",
+      "expectedScore": 0.4918879288588837,
+      "top": "5d9e4038-8dba-4bb9-b382-0c82148ccc12",
+      "topText": "项目通过 Docker 容器限制执行器的文件和网络访问",
+      "topScore": 0.4749989045673469,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4,
+      "scopeLeak": false
+    },
+    {
+      "key": "db",
+      "query": "聊天和任务的数据存在哪种数据库",
+      "expected": "e2701545-c6eb-47da-85fd-db0c01fed9da",
+      "expectedScore": 0.6184656464583369,
+      "top": "e2701545-c6eb-47da-85fd-db0c01fed9da",
+      "topText": "项目业务状态保存在本地 SQLite 数据库",
+      "topScore": 0.5649118661845738,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.09800000000007,
+      "scopeLeak": false
+    },
+    {
+      "key": "tools",
+      "query": "命令日志太长被截断之后如何查看剩余内容",
+      "expected": "85a01f92-d4c6-43f3-be6e-0c2f792695e3",
+      "expectedScore": 0.5473018337381658,
+      "top": "85a01f92-d4c6-43f3-be6e-0c2f792695e3",
+      "topText": "工具长输出存成产物，使用 artifactId 分段继续读取",
+      "topScore": 0.5402196276901464,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 5.030700000000024,
+      "scopeLeak": false
+    },
+    {
+      "key": "memory",
+      "query": "用户刚改过要求，异步整理能否写回旧内容",
+      "expected": "fc044da5-98cf-49c8-a5a7-627bb8329095",
+      "expectedScore": 0.6029056448411394,
+      "top": "fc044da5-98cf-49c8-a5a7-627bb8329095",
+      "topText": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+      "topScore": 0.5562279099834672,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.15059999999994,
+      "scopeLeak": false
+    },
+    {
+      "key": "cancel",
+      "query": "中止当前聊天时后台工作会一起终止吗",
+      "expected": "3c3f9e19-e429-49b3-9468-0d68aeebd7ad",
+      "expectedScore": 0.5740281336299513,
+      "top": "3c3f9e19-e429-49b3-9468-0d68aeebd7ad",
+      "topText": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+      "topScore": 0.5707485363253318,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 5.081700000000069,
+      "scopeLeak": false
+    },
+    {
+      "key": "owner",
+      "query": "PA42 的测试负责人是谁",
+      "expected": "12eedc42-cdb2-4c26-bf9a-c3310155ebc6",
+      "expectedScore": 0.7286398988258301,
+      "top": "12eedc42-cdb2-4c26-bf9a-c3310155ebc6",
+      "topText": "李雷负责 PA42 项目的验收测试",
+      "topScore": 0.6603947460323666,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.3115999999999985,
+      "scopeLeak": false
+    },
+    {
+      "key": "entry",
+      "query": "src/main.ts 是做什么的",
+      "expected": "a94441cf-55b4-409b-bd68-3740c846308f",
+      "expectedScore": 0.8146103224652967,
+      "top": "a94441cf-55b4-409b-bd68-3740c846308f",
+      "topText": "HTTP 入口文件位于 src/main.ts",
+      "topScore": 0.735595738960124,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 4.428800000000024,
+      "scopeLeak": false
+    },
+    {
+      "key": "port",
+      "query": "8787 对应哪个服务",
+      "expected": "81604f3c-47f3-4fa3-8930-f8cee8416937",
+      "expectedScore": 0.5741305683351104,
+      "top": "81604f3c-47f3-4fa3-8930-f8cee8416937",
+      "topText": "工作台监听本机端口 8787",
+      "topScore": 0.5352866560825025,
+      "hitAt1": true,
+      "hitAt3": true,
+      "latencyMs": 6.238000000000056,
+      "scopeLeak": false
+    },
+    {
+      "key": "stack",
+      "query": "前端采用什么技术栈",
+      "expected": "c9851321-e673-4b01-9730-f354353b4895",
+      "expectedScore": 0.48040801927923116,
+      "top": "5d9e4038-8dba-4bb9-b382-0c82148ccc12",
+      "topText": "项目通过 Docker 容器限制执行器的文件和网络访问",
+      "topScore": 0.47658751367757607,
+      "hitAt1": false,
+      "hitAt3": true,
+      "latencyMs": 4.366500000000087,
+      "scopeLeak": false
+    }
+  ],
+  "negatives": [
+    {
+      "query": "非洲大草原上的长颈鹿有多高",
+      "matches": 0
+    },
+    {
+      "query": "请介绍太阳系中木星的卫星",
+      "matches": 0
+    },
+    {
+      "query": "海底珊瑚礁生态环境",
+      "matches": 0
+    },
+    {
+      "query": "量子色动力学的基本粒子",
+      "matches": 0
+    }
+  ],
+  "indexMs": 354.9917,
+  "top1": 0.9166666666666666,
+  "recallAt3": 1,
+  "scopeLeaks": 0,
+  "negativeFalsePositives": 0,
+  "latency": {
+    "p50": 4.707599999999957,
+    "p95": 6.9862999999999715
+  },
+  "passed": true
+}

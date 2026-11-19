@@ -1,0 +1,81 @@
+{
+  "capturedAt": "2026-11-17T17:48:03.510Z",
+  "source": "E:/personal-agent",
+  "changes": [
+    {
+      "path": "package.json",
+      "beforeSha256": "7a7e02c61333ff72310e477a00d0891d71432116cf3d858c968e61204cc8fb47",
+      "afterSha256": "b8da2c8aecc2d8bb0e93067af0e7e8f4b6e4fc1f44205d85a7979592cb477d5f"
+    },
+    {
+      "path": "src/memory-extraction-context.ts",
+      "beforeSha256": null,
+      "afterSha256": "654fd185cb21fc00effa1da23ae560e5f59f37ab60aa2435ed469266b346d4ac"
+    },
+    {
+      "path": "src/memory-index.ts",
+      "beforeSha256": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f",
+      "afterSha256": "300720cddc1095379883cb5f15af81977d8ae4ca6afddcd95dd9f118d54b4d51"
+    },
+    {
+      "path": "src/memory-maintenance.ts",
+      "beforeSha256": "213be5e53b5c174d9717f294ffc31e6d59c6d6a6cdb25f9d83c46e0a024bc73a",
+      "afterSha256": "5b8445562d0697d5b8695640cf57eb1a9c348ab5eaa28db3e6b631a5be94fe72"
+    },
+    {
+      "path": "src/memory-service.ts",
+      "beforeSha256": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28",
+      "afterSha256": "48985477a785d7de858a287cf8cd5d18fca640d170665aa2459a54984f67d8c4"
+    },
+    {
+      "path": "src/memory-timeline.ts",
+      "beforeSha256": "3a4ac00f52f6ec7c44ccc8652603950d72128f788883583ee337593421e532ca",
+      "afterSha256": "f694965cb27f3b754050364fc5154848467df4366d893c7cb5eaa41e516f5aed"
+    },
+    {
+      "path": "scripts/memory-benchmark.mjs",
+      "beforeSha256": null,
+      "afterSha256": "f9bf4bc612cc21183c23a291bad2730f26441b2ff17be84bc0a792e3fa531728"
+    },
+    {
+      "path": "scripts/memory-eval-dataset.mjs",
+      "beforeSha256": null,
+      "afterSha256": "9e80e0ec5077fd8a0a93625bdebbdf528ca5c236261e5ba5486440491a880c81"
+    },
+    {
+      "path": "scripts/memory-eval-performance.mjs",
+      "beforeSha256": null,
+      "afterSha256": "c6ad22d9a66b38c414521a82f8719e399f53b45d858e1d8c0afc70cf5de45dcc"
+    },
+    {
+      "path": "scripts/memory-eval-run.mjs",
+      "beforeSha256": null,
+      "afterSha256": "8ebf349fe56e6317fcc85dc902c7c52fbefdc5ae1bf82e5d7cd52b6720ae4142"
+    },
+    {
+      "path": "scripts/memory-extraction-benchmark.mjs",
+      "beforeSha256": null,
+      "afterSha256": "318afbbf6d73686a1658037654ba2785009e2f94c13c207767de2a2358a75d59"
+    },
+    {
+      "path": "scripts/memory-extraction-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "923e4e709e19dd9b24243b66d3f5c519bf5c711fc833c9fb75337a032e88c6ce"
+    },
+    {
+      "path": "scripts/memory-index-owner-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "e1b717211d45a3eb06e95ec4b9aecb7a8331b598ceb8b1d013c2acccdc272d3e"
+    },
+    {
+      "path": "scripts/memory-optimization-report.mjs",
+      "beforeSha256": null,
+      "afterSha256": "c5bc4743ef2a048f4284a440b6fb2fbe14cfa992b1865da0f730fca72ed7a59a"
+    },
+    {
+      "path": "scripts/memory-retrieval-selftest.mjs",
+      "beforeSha256": null,
+      "afterSha256": "4d23e4bf53e1dc8816ea1744c7ad0ae228876d428f2c370087b0de83b3620cd6"
+    }
+  ]
+}

@@ -1,0 +1,3248 @@
+{
+  "kind": "offline-engineering-experiments",
+  "startedAt": "2026-11-15T14:48:25.016Z",
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "win32",
+    "paidRequests": 0
+  },
+  "methodology": {
+    "perCaseTrials": 30,
+    "definitions": "Project production services; injected actions are synthetic. No LLM choice accuracy is inferred from replay.",
+    "latency": "Milliseconds from API submission to settled promise, includes locks and queueing.",
+    "percentile": "nearest rank"
+  },
+  "sections": {
+    "inventory": {
+      "contracts": 27,
+      "declaredByNature": {
+        "query": 11,
+        "write": 8,
+        "external": 8
+      },
+      "runtimeDefinitions": 26,
+      "definitionBytes": 13591,
+      "names": [
+        "read",
+        "write",
+        "edit",
+        "ask_user",
+        "memory_explain",
+        "recall",
+        "remember",
+        "memory_correct",
+        "memory_propose",
+        "forget",
+        "task_manage",
+        "model_manage",
+        "web_search",
+        "web_read",
+        "bash",
+        "artifact_read",
+        "agent_dispatch",
+        "agent_status",
+        "agent_read",
+        "agent_wait",
+        "agent_integrate",
+        "agent_reply",
+        "agent_keys",
+        "agent_cancel",
+        "agent_close",
+        "current_time"
+      ]
+    },
+    "valid_calls": {
+      "success": {
+        "passed": 60,
+        "total": 60,
+        "rate": 1,
+        "wilson95": [
+          0.9398260695220669,
+          0.9999999999999999
+        ]
+      },
+      "counts": {
+        "web_search": 30,
+        "remember": 30
+      },
+      "latencyByTool": {
+        "web_search": {
+          "n": 30,
+          "min": 3.362099999999998,
+          "p50": 3.827399999999983,
+          "p95": 5.561799999999977,
+          "max": 8.603799999999978,
+          "mean": 4.142986666666666
+        },
+        "remember": {
+          "n": 30,
+          "min": 4.081900000000019,
+          "p50": 4.748400000000004,
+          "p95": 5.932299999999998,
+          "max": 7.139400000000023,
+          "mean": 4.90021666666667
+        }
+      },
+      "samples": [
+        {
+          "name": "web_search",
+          "elapsedMs": 5.561799999999977,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.548099999999977,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.356900000000024,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.115499999999997,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.827399999999983,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.5087999999999795,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.7099999999999795,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.77800000000002,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.8856999999999857,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.713600000000042,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.45089999999999,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.852300000000014,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.105500000000006,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.292500000000018,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.5260000000000105,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.873800000000017,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.296699999999987,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.012800000000027,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.6813000000000216,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.0353999999999814,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.745900000000006,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.056200000000047,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.57140000000004,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.896399999999971,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.697499999999991,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.433899999999994,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 5.137499999999989,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 7.139400000000023,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.6118000000000166,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.932299999999998,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.696300000000008,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.268500000000017,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.5208999999999833,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.23739999999998,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.02879999999999,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.081900000000019,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.362099999999998,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 5.719400000000007,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.439200000000028,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.322099999999978,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 8.603799999999978,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.962400000000002,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.484199999999987,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.695100000000025,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 5.267400000000009,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.316800000000001,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.860299999999995,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.748400000000004,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.216000000000008,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.746600000000001,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.6222000000000207,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.512900000000002,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.508699999999976,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.50569999999999,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.8496999999999844,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.5569999999999595,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 3.648899999999969,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.308199999999999,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "web_search",
+          "elapsedMs": 4.014800000000037,
+          "executions": 1,
+          "ok": true
+        },
+        {
+          "name": "remember",
+          "elapsedMs": 4.835100000000011,
+          "executions": 1,
+          "ok": true
+        }
+      ]
+    },
+    "input_validation": {
+      "rejection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "sideEffects": 0,
+      "persistedOperations": 0,
+      "observation": "Rejected parameters are not represented in tool_operations; counting that table alone omits these attempts.",
+      "samples": [
+        {
+          "name": "web_search",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "remember",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "write",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "edit",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_search",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "remember",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "write",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "edit",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_search",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "remember",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "write",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "edit",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_search",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "remember",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "write",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "edit",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_search",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "web_read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "remember",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "read",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "write",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        },
+        {
+          "name": "edit",
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_ARGUMENT",
+            "category": "validation",
+            "outcome": "not_started"
+          }
+        }
+      ]
+    },
+    "result_validation": {
+      "rejection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "samples": [
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "INVALID_TOOL_RESULT",
+            "category": "protocol",
+            "outcome": "failed"
+          }
+        }
+      ]
+    },
+    "permission_rejection": {
+      "rejection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "sideEffects": 0,
+      "decisions": [
+        {
+          "allowed": 0,
+          "n": 30
+        }
+      ],
+      "samples": [
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        },
+        {
+          "rejected": true,
+          "error": {
+            "name": "Error",
+            "code": "UNCLASSIFIED",
+            "category": null,
+            "outcome": null
+          }
+        }
+      ]
+    },
+    "idempotency": {
+      "trials": 30,
+      "duplicateRequests": 90,
+      "actualExecutions": 30,
+      "preventedExecutions": 60,
+      "dedupeCorrect": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "parameterConflictRejection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "samples": [
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        },
+        {
+          "consistent": true,
+          "conflictRejected": true
+        }
+      ]
+    },
+    "unknown_write_and_restart": {
+      "trials": 30,
+      "actualExecutions": 30,
+      "recoveryRecords": 30,
+      "sameIdProtection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "newIdProtection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "restartScope": "ToolService re-instantiation against the same SQLite store; not a whole-OS crash test.",
+      "samples": [
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        },
+        {
+          "unknown": true,
+          "sameIdBlocked": true,
+          "newIdBlocked": true
+        }
+      ]
+    },
+    "query_concurrency": {
+      "sequential": {
+        "trials": 40,
+        "totalMs": 640.9279000000001,
+        "peakExecuting": 1,
+        "totalLatency": {
+          "n": 40,
+          "min": 14.809999999999945,
+          "p50": 15.503200000000106,
+          "p95": 16.628899999999703,
+          "max": 30.215299999999843,
+          "mean": 16.01544499999992
+        },
+        "queueLatency": {
+          "n": 40,
+          "min": 2.256199999999808,
+          "p50": 2.5722999999998137,
+          "p95": 3.0552999999999884,
+          "max": 5.604100000000017,
+          "mean": 2.684724999999992
+        },
+        "actionLatency": {
+          "n": 40,
+          "min": 10.485599999999977,
+          "p50": 11.313799999999901,
+          "p95": 12.17619999999988,
+          "max": 22.877100000000155,
+          "mean": 11.704842500000007
+        },
+        "samples": [
+          {
+            "totalMs": 18.7817,
+            "queueMs": 3.0552999999999884,
+            "actionMs": 14.049599999999828
+          },
+          {
+            "totalMs": 14.866199999999935,
+            "queueMs": 2.514900000000125,
+            "actionMs": 10.867799999999988
+          },
+          {
+            "totalMs": 15.281399999999849,
+            "queueMs": 2.591599999999744,
+            "actionMs": 11.249099999999999
+          },
+          {
+            "totalMs": 16.12649999999985,
+            "queueMs": 2.758100000000013,
+            "actionMs": 11.934200000000146
+          },
+          {
+            "totalMs": 15.560099999999693,
+            "queueMs": 2.7485999999998967,
+            "actionMs": 10.989000000000033
+          },
+          {
+            "totalMs": 14.83660000000009,
+            "queueMs": 2.5327000000002045,
+            "actionMs": 10.756600000000162
+          },
+          {
+            "totalMs": 16.203299999999672,
+            "queueMs": 2.395599999999831,
+            "actionMs": 12.17619999999988
+          },
+          {
+            "totalMs": 15.87649999999985,
+            "queueMs": 2.3532000000000153,
+            "actionMs": 11.934299999999894
+          },
+          {
+            "totalMs": 15.265300000000025,
+            "queueMs": 2.5997999999999593,
+            "actionMs": 11.11700000000019
+          },
+          {
+            "totalMs": 15.437199999999848,
+            "queueMs": 2.5477999999998246,
+            "actionMs": 11.391700000000128
+          },
+          {
+            "totalMs": 15.393800000000283,
+            "queueMs": 2.7002000000002226,
+            "actionMs": 10.98050000000012
+          },
+          {
+            "totalMs": 15.275000000000091,
+            "queueMs": 2.800299999999879,
+            "actionMs": 10.913300000000163
+          },
+          {
+            "totalMs": 15.769800000000032,
+            "queueMs": 2.561500000000251,
+            "actionMs": 11.5949999999998
+          },
+          {
+            "totalMs": 15.503200000000106,
+            "queueMs": 2.5523000000002867,
+            "actionMs": 11.366899999999987
+          },
+          {
+            "totalMs": 15.67069999999967,
+            "queueMs": 2.256199999999808,
+            "actionMs": 11.743800000000192
+          },
+          {
+            "totalMs": 16.15729999999985,
+            "queueMs": 2.680399999999736,
+            "actionMs": 11.797300000000178
+          },
+          {
+            "totalMs": 14.809999999999945,
+            "queueMs": 2.819500000000062,
+            "actionMs": 10.485599999999977
+          },
+          {
+            "totalMs": 15.57109999999966,
+            "queueMs": 2.5722999999998137,
+            "actionMs": 11.5003999999999
+          },
+          {
+            "totalMs": 16.071599999999762,
+            "queueMs": 2.62519999999995,
+            "actionMs": 11.905999999999949
+          },
+          {
+            "totalMs": 15.912899999999809,
+            "queueMs": 2.8231000000000677,
+            "actionMs": 11.686799999999948
+          },
+          {
+            "totalMs": 16.05049999999983,
+            "queueMs": 2.6884000000000015,
+            "actionMs": 11.516900000000078
+          },
+          {
+            "totalMs": 15.32089999999971,
+            "queueMs": 2.507799999999861,
+            "actionMs": 11.087199999999939
+          },
+          {
+            "totalMs": 16.16449999999986,
+            "queueMs": 3.2602999999999156,
+            "actionMs": 11.313799999999901
+          },
+          {
+            "totalMs": 14.988299999999981,
+            "queueMs": 2.398400000000038,
+            "actionMs": 11.114399999999932
+          },
+          {
+            "totalMs": 15.426699999999983,
+            "queueMs": 2.4637000000002445,
+            "actionMs": 11.28229999999985
+          },
+          {
+            "totalMs": 16.628899999999703,
+            "queueMs": 2.651299999999992,
+            "actionMs": 11.484599999999773
+          },
+          {
+            "totalMs": 30.215299999999843,
+            "queueMs": 5.604100000000017,
+            "actionMs": 22.877100000000155
+          },
+          {
+            "totalMs": 15.212999999999738,
+            "queueMs": 2.6844999999998436,
+            "actionMs": 10.970400000000154
+          },
+          {
+            "totalMs": 15.20510000000013,
+            "queueMs": 2.5581999999999425,
+            "actionMs": 11.081000000000131
+          },
+          {
+            "totalMs": 15.338200000000143,
+            "queueMs": 2.4192000000002736,
+            "actionMs": 11.172499999999673
+          },
+          {
+            "totalMs": 15.256199999999808,
+            "queueMs": 2.392899999999827,
+            "actionMs": 11.30450000000019
+          },
+          {
+            "totalMs": 15.090500000000247,
+            "queueMs": 2.9025000000001455,
+            "actionMs": 10.695000000000164
+          },
+          {
+            "totalMs": 16.228900000000067,
+            "queueMs": 2.7791000000001986,
+            "actionMs": 11.912499999999909
+          },
+          {
+            "totalMs": 15.54509999999982,
+            "queueMs": 2.716699999999946,
+            "actionMs": 11.250900000000001
+          },
+          {
+            "totalMs": 15.634799999999814,
+            "queueMs": 2.5445999999997184,
+            "actionMs": 11.568500000000313
+          },
+          {
+            "totalMs": 15.4692,
+            "queueMs": 2.3881999999998698,
+            "actionMs": 11.440399999999954
+          },
+          {
+            "totalMs": 16.220100000000002,
+            "queueMs": 2.63799999999992,
+            "actionMs": 11.861899999999878
+          },
+          {
+            "totalMs": 15.514300000000276,
+            "queueMs": 2.439400000000205,
+            "actionMs": 11.441600000000108
+          },
+          {
+            "totalMs": 15.354199999999764,
+            "queueMs": 2.5050999999998567,
+            "actionMs": 11.19380000000001
+          },
+          {
+            "totalMs": 15.382900000000063,
+            "queueMs": 2.3580000000001746,
+            "actionMs": 11.18329999999969
+          }
+        ]
+      },
+      "parallel": {
+        "trials": 40,
+        "totalMs": 267.33910000000014,
+        "peakExecuting": 4,
+        "totalLatency": {
+          "n": 40,
+          "min": 119.95280000000002,
+          "p50": 144.6329999999998,
+          "p95": 172.29340000000002,
+          "max": 175.04239999999982,
+          "mean": 146.2801725
+        },
+        "queueLatency": {
+          "n": 40,
+          "min": 91.13519999999971,
+          "p50": 129.04199999999992,
+          "p95": 156.92339999999967,
+          "max": 159.3703999999998,
+          "mean": 129.52489250000002
+        },
+        "actionLatency": {
+          "n": 40,
+          "min": 13.690799999999854,
+          "p50": 14.416099999999915,
+          "p95": 24.971500000000106,
+          "max": 27.477800000000116,
+          "mean": 15.541027499999995
+        },
+        "samples": [
+          {
+            "totalMs": 123.53800000000001,
+            "queueMs": 98.5657000000001,
+            "actionMs": 23.309400000000096
+          },
+          {
+            "totalMs": 122.13400000000001,
+            "queueMs": 96.0043999999998,
+            "actionMs": 24.971500000000106
+          },
+          {
+            "totalMs": 121.1578999999997,
+            "queueMs": 93.7534999999998,
+            "actionMs": 26.13570000000027
+          },
+          {
+            "totalMs": 119.95280000000002,
+            "queueMs": 91.13519999999971,
+            "actionMs": 27.477800000000116
+          },
+          {
+            "totalMs": 128.8766999999998,
+            "queueMs": 113.5023000000001,
+            "actionMs": 14.009599999999864
+          },
+          {
+            "totalMs": 127.4676999999997,
+            "queueMs": 112.221,
+            "actionMs": 14.175499999999829
+          },
+          {
+            "totalMs": 126.23169999999982,
+            "queueMs": 111.08500000000004,
+            "actionMs": 14.017899999999827
+          },
+          {
+            "totalMs": 125.06869999999981,
+            "queueMs": 110.30809999999974,
+            "actionMs": 13.715200000000095
+          },
+          {
+            "totalMs": 134.7587999999996,
+            "queueMs": 119.58839999999964,
+            "actionMs": 13.844800000000305
+          },
+          {
+            "totalMs": 133.59109999999964,
+            "queueMs": 118.50099999999975,
+            "actionMs": 14.081700000000183
+          },
+          {
+            "totalMs": 132.39350000000013,
+            "queueMs": 117.45690000000013,
+            "actionMs": 13.95699999999988
+          },
+          {
+            "totalMs": 130.9743000000003,
+            "queueMs": 115.94500000000016,
+            "actionMs": 13.919599999999718
+          },
+          {
+            "totalMs": 139.41840000000002,
+            "queueMs": 123.28110000000015,
+            "actionMs": 14.566699999999855
+          },
+          {
+            "totalMs": 137.4706000000001,
+            "queueMs": 121.16900000000032,
+            "actionMs": 15.110099999999875
+          },
+          {
+            "totalMs": 136.3696,
+            "queueMs": 119.91820000000007,
+            "actionMs": 15.317199999999957
+          },
+          {
+            "totalMs": 135.12090000000035,
+            "queueMs": 118.76350000000002,
+            "actionMs": 15.335500000000138
+          },
+          {
+            "totalMs": 144.6329999999998,
+            "queueMs": 129.04199999999992,
+            "actionMs": 14.085000000000036
+          },
+          {
+            "totalMs": 142.99089999999978,
+            "queueMs": 127.47409999999991,
+            "actionMs": 14.362500000000182
+          },
+          {
+            "totalMs": 140.82140000000027,
+            "queueMs": 125.37930000000006,
+            "actionMs": 14.382000000000062
+          },
+          {
+            "totalMs": 139.3684000000003,
+            "queueMs": 123.86000000000013,
+            "actionMs": 14.416099999999915
+          },
+          {
+            "totalMs": 149.4373999999998,
+            "queueMs": 133.69209999999975,
+            "actionMs": 14.060500000000047
+          },
+          {
+            "totalMs": 148.25109999999995,
+            "queueMs": 132.54710000000023,
+            "actionMs": 14.565599999999904
+          },
+          {
+            "totalMs": 147.18399999999974,
+            "queueMs": 131.52070000000003,
+            "actionMs": 14.636299999999665
+          },
+          {
+            "totalMs": 145.9335000000001,
+            "queueMs": 130.3710000000001,
+            "actionMs": 14.567800000000261
+          },
+          {
+            "totalMs": 155.80029999999988,
+            "queueMs": 139.76700000000028,
+            "actionMs": 14.466399999999794
+          },
+          {
+            "totalMs": 154.5645000000004,
+            "queueMs": 138.5377000000003,
+            "actionMs": 14.872199999999793
+          },
+          {
+            "totalMs": 153.41679999999997,
+            "queueMs": 137.41789999999992,
+            "actionMs": 14.98909999999978
+          },
+          {
+            "totalMs": 152.16280000000006,
+            "queueMs": 136.17369999999983,
+            "actionMs": 14.99850000000015
+          },
+          {
+            "totalMs": 162.01400000000012,
+            "queueMs": 146.76610000000028,
+            "actionMs": 13.690799999999854
+          },
+          {
+            "totalMs": 161.02089999999998,
+            "queueMs": 145.80189999999993,
+            "actionMs": 14.060999999999694
+          },
+          {
+            "totalMs": 160.2231999999999,
+            "queueMs": 144.71720000000005,
+            "actionMs": 14.202400000000125
+          },
+          {
+            "totalMs": 158.6201000000001,
+            "queueMs": 143.07810000000018,
+            "actionMs": 14.514099999999871
+          },
+          {
+            "totalMs": 168.76629999999977,
+            "queueMs": 152.53229999999985,
+            "actionMs": 14.609899999999925
+          },
+          {
+            "totalMs": 167.70479999999998,
+            "queueMs": 151.41629999999986,
+            "actionMs": 15.03729999999996
+          },
+          {
+            "totalMs": 166.3125,
+            "queueMs": 150.19140000000016,
+            "actionMs": 14.985999999999876
+          },
+          {
+            "totalMs": 165.0993000000003,
+            "queueMs": 148.97400000000016,
+            "actionMs": 15.07990000000018
+          },
+          {
+            "totalMs": 175.04239999999982,
+            "queueMs": 159.3703999999998,
+            "actionMs": 14.106400000000122
+          },
+          {
+            "totalMs": 173.92570000000023,
+            "queueMs": 158.47900000000027,
+            "actionMs": 14.371700000000146
+          },
+          {
+            "totalMs": 172.29340000000002,
+            "queueMs": 156.92339999999967,
+            "actionMs": 14.30390000000034
+          },
+          {
+            "totalMs": 171.0954999999999,
+            "queueMs": 155.76469999999972,
+            "actionMs": 14.330500000000029
+          }
+        ]
+      },
+      "speedup": 2.3974341949980373,
+      "workload": "40 independent synthetic 10ms queries; resource cap is 4. Not external-service throughput."
+    },
+    "output_artifacts": {
+      "samples": [
+        {
+          "chars": 1000,
+          "beforeBytes": 3011,
+          "afterBytes": 3011,
+          "reduction": 0,
+          "truncated": false,
+          "artifactComplete": null
+        },
+        {
+          "chars": 1000,
+          "beforeBytes": 3011,
+          "afterBytes": 3011,
+          "reduction": 0,
+          "truncated": false,
+          "artifactComplete": null
+        },
+        {
+          "chars": 1000,
+          "beforeBytes": 3011,
+          "afterBytes": 3011,
+          "reduction": 0,
+          "truncated": false,
+          "artifactComplete": null
+        },
+        {
+          "chars": 1000,
+          "beforeBytes": 3011,
+          "afterBytes": 3011,
+          "reduction": 0,
+          "truncated": false,
+          "artifactComplete": null
+        },
+        {
+          "chars": 1000,
+          "beforeBytes": 3011,
+          "afterBytes": 3011,
+          "reduction": 0,
+          "truncated": false,
+          "artifactComplete": null
+        },
+        {
+          "chars": 32000,
+          "beforeBytes": 96011,
+          "afterBytes": 52354,
+          "reduction": 0.4547083146722771,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 32000,
+          "beforeBytes": 96011,
+          "afterBytes": 52354,
+          "reduction": 0.4547083146722771,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 32000,
+          "beforeBytes": 96011,
+          "afterBytes": 52354,
+          "reduction": 0.4547083146722771,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 32000,
+          "beforeBytes": 96011,
+          "afterBytes": 52354,
+          "reduction": 0.4547083146722771,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 32000,
+          "beforeBytes": 96011,
+          "afterBytes": 52354,
+          "reduction": 0.4547083146722771,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 200000,
+          "beforeBytes": 600011,
+          "afterBytes": 52355,
+          "reduction": 0.9127432663734498,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 200000,
+          "beforeBytes": 600011,
+          "afterBytes": 52355,
+          "reduction": 0.9127432663734498,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 200000,
+          "beforeBytes": 600011,
+          "afterBytes": 52355,
+          "reduction": 0.9127432663734498,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 200000,
+          "beforeBytes": 600011,
+          "afterBytes": 52355,
+          "reduction": 0.9127432663734498,
+          "truncated": true,
+          "artifactComplete": true
+        },
+        {
+          "chars": 200000,
+          "beforeBytes": 600011,
+          "afterBytes": 52355,
+          "reduction": 0.9127432663734498,
+          "truncated": true,
+          "artifactComplete": true
+        }
+      ],
+      "largeOutputByteReduction": {
+        "n": 10,
+        "min": 0.4547083146722771,
+        "p50": 0.4547083146722771,
+        "p95": 0.9127432663734498,
+        "max": 0.9127432663734498,
+        "mean": 0.6837257905228636
+      },
+      "completeArtifacts": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "note": "Byte reduction is measured, not token savings."
+    },
+    "loop_guards": {
+      "failureLoopProtection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "progressFalseBlocks": 0,
+      "samples": [
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        },
+        {
+          "blocked": true,
+          "changingArgumentsNotBlocked": true
+        }
+      ]
+    },
+    "http_retry_and_unknown": {
+      "readRecovery": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "unsafeWritesNotRetried": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "rejected429WriteRecovery": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1,
+        "wilson95": [
+          0.8864829086095221,
+          1
+        ]
+      },
+      "transportRequests": 150,
+      "samples": [
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 344.0272
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 360.2225000000003
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 365.26020000000017
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 376.3386999999998
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 391.13020000000006
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 312.56650000000036
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 327.9074999999998
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 328.13340000000017
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 358.4987000000001
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 359.01760000000013
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 311.95889999999963
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 312.1243999999997
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 312.2736
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 342.6466999999998
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 358.3564000000001
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 329.5079000000005
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 330.1826000000001
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 345.14609999999993
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 361.78070000000025
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 361.8642999999993
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 309.3236999999999
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 324.4863999999998
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 324.46190000000024
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 355.1769000000004
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 370.76720000000023
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 313.39789999999994
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 343.84599999999955
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 344.1259
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 358.51380000000063
+        },
+        {
+          "kind": "read-retry",
+          "attempts": 2,
+          "effects": 0,
+          "ok": true,
+          "latencyMs": 358.8918999999996
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.9965999999994892
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.32090000000062
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.3464999999996508
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.446799999999712
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.527299999999741
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.391899999999623
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.4378999999998996
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.6340000000000146
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.748899999999594
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.7521000000006097
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.473800000000665
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.5593000000008033
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.6926000000003114
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.8047999999998865
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.8963999999996304
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.5091000000002168
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.5806000000002314
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.674699999999575
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.7615999999998166
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.8301999999994223
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.6643000000003667
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.7818000000006577
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 1.9156000000002678
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 2.0039000000006126
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 2.083599999999933
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 2.7829000000001543
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 2.9935999999997875
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.3010999999996784
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.728499999999258
+        },
+        {
+          "kind": "write-lost",
+          "attempts": 1,
+          "effects": 1,
+          "ok": false,
+          "error": {
+            "name": "ToolHttpError",
+            "code": "HTTP_503",
+            "category": "upstream",
+            "outcome": "unknown"
+          },
+          "latencyMs": 3.9976999999998952
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 321.1216999999997
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 321.91039999999975
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 321.90999999999985
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 336.5029000000004
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 351.21630000000005
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 325.65689999999995
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 326.0182999999997
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 340.6938
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 356.9342000000006
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 372.8744999999999
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 327.96559999999954
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 328.21350000000075
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 343.9269999999997
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 344.28369999999995
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 360.1868999999997
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 340.66309999999976
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 340.58969999999954
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 340.96180000000004
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 354.96839999999975
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 370.5021000000006
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 309.47359999999935
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 339.9265999999998
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 371.1886000000004
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 371.3024000000005
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 371.41740000000027
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 323.47209999999995
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 323.9892999999993
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 339.29110000000037
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 370.84040000000005
+        },
+        {
+          "kind": "write-limited",
+          "attempts": 2,
+          "effects": 1,
+          "ok": true,
+          "latencyMs": 371.34680000000026
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "finishedAt": "2026-11-15T14:48:32.538Z",
+  "passed": true
+}

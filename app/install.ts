@@ -36,12 +36,20 @@ function runPowerShell(script: string): string {
   writeFileSync(file, "\uFEFF" + script, "utf8");
   const r = spawnSync(
     "powershell",
-    ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file],
+    [
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      file,
+    ],
     { encoding: "utf8", windowsHide: true },
   );
   rmSync(dir, { recursive: true, force: true }); // 临时脚本用完就删，别在 Temp 里堆着
   const out = `${r.stdout ?? ""}${r.stderr ?? ""}`.trim();
-  if (r.status !== 0) throw new Error(`PowerShell 失败（code=${r.status}）：\n${out}`);
+  if (r.status !== 0)
+    throw new Error(`PowerShell 失败（code=${r.status}）：\n${out}`);
   return out;
 }
 
@@ -107,7 +115,9 @@ foreach ($p in @($lnkDesktop, $lnkMenu, $lnkStartup, $lnkRestart, $legacyTelegra
   }
 
   if (!existsSync(path.join(root, "config.json"))) {
-    console.log("提醒：还没有 config.json，装出来的图标双击会弹错误框（先把 config.example.json 复制成 config.json 填好）。");
+    console.log(
+      "提醒：还没有 config.json，装出来的图标双击会弹错误框（先把 config.example.json 复制成 config.json 填好）。",
+    );
   }
 
   // 图标文件随包提供（app/pi-agent.ico，由 app/icon-source.png 生成）；
@@ -127,7 +137,7 @@ if (Test-Path $legacyTelegram) {
       throw '现有 Telegram 开机快捷方式指向其他目标，拒绝覆盖。'
     }
   }
-  New-Lnk -Path $legacyTelegram -Target ${q(process.execPath)} -Arguments ${q(`${args} --no-window`)} -WorkDir ${q(root)} -Icon ${q(icon)} -Desc ${q(`${NAME} + Telegram`)}
+  Remove-Item -LiteralPath $legacyTelegram -Force
 }
 `;
 
@@ -142,7 +152,11 @@ ${legacyBlock}
   console.log(`图标：${icon}`);
   console.log(out.trim() || "(PowerShell 没有输出)");
   console.log(`node：${process.execPath}`);
-  console.log(wantAutostart ? "已装好，并设为开机自启。" : "启动图标已装好，已有开机自启设置保持启用；新增自启用 --autostart，卸掉用 --remove。");
+  console.log(
+    wantAutostart
+      ? "已装好，并设为开机自启。"
+      : "启动图标已装好，已有开机自启设置保持启用；新增自启用 --autostart，卸掉用 --remove。",
+  );
 }
 
 main();

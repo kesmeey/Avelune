@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-15T15:20:40.274Z",
+  "testsPassed": 64,
+  "testsTotal": 64,
+  "finalRoutingTests": 21,
+  "typecheckPassed": true,
+  "syntaxCheckedScripts": 11,
+  "requestBudgetGuardTests": 3,
+  "validationPaidRequests": 0,
+  "credentialPatternScan": {
+    "passed": true,
+    "filesScanned": 23
+  }
+}

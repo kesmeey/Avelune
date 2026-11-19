@@ -1,0 +1,43 @@
+{
+  "measuredAt": "2026-11-11T04:12:31.241Z",
+  "node": "v24.22.2",
+  "pi": "1.5.2",
+  "platform": "win32",
+  "model": "local synthetic SSE; no external account or billing",
+  "json": [
+    {
+      "durationMs": 622.5252,
+      "firstTextMs": 602.9137,
+      "tokens": 13
+    },
+    {
+      "durationMs": 415.6959999999999,
+      "firstTextMs": 387.12159999999994,
+      "tokens": 13
+    },
+    {
+      "durationMs": 531.8964999999998,
+      "firstTextMs": 508.9276,
+      "tokens": 13
+    }
+  ],
+  "rpc": [
+    {
+      "durationMs": 468.0080999999998,
+      "firstTextMs": 456.09849999999983,
+      "tokens": 13
+    },
+    {
+      "durationMs": 9.082600000000184,
+      "firstTextMs": 7.9679000000001,
+      "tokens": 13
+    },
+    {
+      "durationMs": 8.416099999999915,
+      "firstTextMs": 7.762299999999868,
+      "tokens": 13
+    }
+  ],
+  "workingSetBytes": 106590208,
+  "idleReclaimed": true
+}

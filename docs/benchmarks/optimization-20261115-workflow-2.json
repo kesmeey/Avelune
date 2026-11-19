@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "wallMs": 11165,
+  "requestId": "2c9705d3-8da7-40a1-88dd-acd960c74ee8",
+  "reviewStatus": "passed",
+  "workflowStatus": "completed",
+  "outputFileCorrect": true,
+  "secretMarkerForwarded": false,
+  "modelRequests": [
+    {
+      "role": "conversation",
+      "status": "completed",
+      "durationMs": 16,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "conversation",
+      "status": "completed",
+      "durationMs": 5,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "worker",
+      "status": "completed",
+      "durationMs": 3,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "memory_extract",
+      "status": "completed",
+      "durationMs": 3,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "worker",
+      "status": "completed",
+      "durationMs": 4,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "review",
+      "status": "completed",
+      "durationMs": 4,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    },
+    {
+      "role": "review",
+      "status": "completed",
+      "durationMs": 7,
+      "syntheticUsage": {
+        "input": 30,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 40
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "agent_dispatch",
+      "status": "completed",
+      "durationMs": 12
+    },
+    {
+      "name": "write",
+      "status": "completed",
+      "durationMs": 209
+    },
+    {
+      "name": "bash",
+      "status": "completed",
+      "durationMs": 297
+    }
+  ],
+  "notifications": 2,
+  "goals": [
+    {
+      "status": "completed",
+      "n": 2
+    }
+  ],
+  "runtimes": [
+    {
+      "backend": "docker",
+      "rootReadOnly": true
+    },
+    {
+      "backend": "docker",
+      "rootReadOnly": true
+    },
+    {
+      "backend": "docker",
+      "rootReadOnly": true
+    },
+    {
+      "backend": "docker",
+      "rootReadOnly": true
+    }
+  ],
+  "observedRequestsByRole": {
+    "pa": 2,
+    "worker": 2,
+    "maintenance": 1,
+    "reviewer": 2
+  },
+  "cleanedRuntimes": 5,
+  "totalRuntimes": 5
+}

@@ -1,0 +1,66 @@
+{
+  "observedAt": "2026-11-17T07:29:29.184Z",
+  "sourceFile": "src/task-graph.ts",
+  "sourceSha256": "0ec712de071ee9710e002139d3d579eaddabb56471ed7fbc455999eeebfab142",
+  "productionCodeChanged": false,
+  "examples": [
+    {
+      "text": "修复这个问题，不要修改测试配置。",
+      "constraints": {
+        "mode": "research",
+        "projectPath": "/project",
+        "allowWrite": false,
+        "allowDelegation": false,
+        "allowPublish": false,
+        "allowExternalSend": false,
+        "denials": [
+          "项目与业务修改",
+          "派发编码任务"
+        ]
+      }
+    },
+    {
+      "text": "修复这个问题，不要修改无关文件。",
+      "constraints": {
+        "mode": "research",
+        "projectPath": "/project",
+        "allowWrite": false,
+        "allowDelegation": false,
+        "allowPublish": false,
+        "allowExternalSend": false,
+        "denials": [
+          "项目与业务修改",
+          "派发编码任务"
+        ]
+      }
+    },
+    {
+      "text": "仅调研，不修改项目。",
+      "constraints": {
+        "mode": "research",
+        "projectPath": "/project",
+        "allowWrite": false,
+        "allowDelegation": false,
+        "allowPublish": false,
+        "allowExternalSend": false,
+        "denials": [
+          "项目与业务修改",
+          "派发编码任务"
+        ]
+      }
+    },
+    {
+      "text": "Implement the source code fix; preserve existing tests.",
+      "constraints": {
+        "mode": "coding",
+        "projectPath": "/project",
+        "allowWrite": true,
+        "allowDelegation": true,
+        "allowPublish": false,
+        "allowExternalSend": false,
+        "denials": []
+      }
+    }
+  ],
+  "note": "Observed product limitation retained. v1 Chinese development instructions triggered readonly; v2 standard English protocol applied to both arms before formal."
+}

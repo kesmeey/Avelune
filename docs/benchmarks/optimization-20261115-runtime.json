@@ -1,0 +1,725 @@
+{
+  "kind": "synthetic-runtime-experiments",
+  "startedAt": "2026-11-15T15:13:54.081Z",
+  "environment": {
+    "node": "v24.22.2",
+    "platform": "win32",
+    "paidRequests": 0
+  },
+  "methodology": {
+    "provider": "Loopback synthetic SSE. Tool choices and token usage are scripted; not model quality or real token cost.",
+    "runtime": "JSON/RPC benchmark is an isolated runner microbenchmark. Workflow runs real application, Docker, PA, worker and reviewer on disposable fixtures.",
+    "workflowTrials": 3
+  },
+  "workflows": [
+    {
+      "passed": true,
+      "wallMs": 13431,
+      "requestId": "6cfc6fe3-c000-4b51-975f-dd7478a2e1df",
+      "reviewStatus": "passed",
+      "workflowStatus": "completed",
+      "outputFileCorrect": true,
+      "secretMarkerForwarded": false,
+      "modelRequests": [
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 20,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 6,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "memory_extract",
+          "status": "completed",
+          "durationMs": 6,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 8,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 5,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "agent_dispatch",
+          "status": "completed",
+          "durationMs": 16
+        },
+        {
+          "name": "write",
+          "status": "completed",
+          "durationMs": 199
+        },
+        {
+          "name": "bash",
+          "status": "completed",
+          "durationMs": 310
+        }
+      ],
+      "notifications": 2,
+      "goals": [
+        {
+          "status": "completed",
+          "n": 2
+        }
+      ],
+      "runtimes": [
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        }
+      ],
+      "observedRequestsByRole": {
+        "pa": 2,
+        "maintenance": 1,
+        "worker": 2,
+        "reviewer": 2
+      },
+      "cleanedRuntimes": 5,
+      "totalRuntimes": 5,
+      "exitCode": 0
+    },
+    {
+      "passed": true,
+      "wallMs": 11006,
+      "requestId": "40cd728c-e5d9-4812-927f-28c5644b9546",
+      "reviewStatus": "passed",
+      "workflowStatus": "completed",
+      "outputFileCorrect": true,
+      "secretMarkerForwarded": false,
+      "modelRequests": [
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 17,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 5,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "memory_extract",
+          "status": "completed",
+          "durationMs": 2,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "agent_dispatch",
+          "status": "completed",
+          "durationMs": 11
+        },
+        {
+          "name": "write",
+          "status": "completed",
+          "durationMs": 184
+        },
+        {
+          "name": "bash",
+          "status": "completed",
+          "durationMs": 302
+        }
+      ],
+      "notifications": 2,
+      "goals": [
+        {
+          "status": "completed",
+          "n": 2
+        }
+      ],
+      "runtimes": [
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        }
+      ],
+      "observedRequestsByRole": {
+        "pa": 2,
+        "worker": 2,
+        "maintenance": 1,
+        "reviewer": 2
+      },
+      "cleanedRuntimes": 5,
+      "totalRuntimes": 5,
+      "exitCode": 0
+    },
+    {
+      "passed": true,
+      "wallMs": 11165,
+      "requestId": "2c9705d3-8da7-40a1-88dd-acd960c74ee8",
+      "reviewStatus": "passed",
+      "workflowStatus": "completed",
+      "outputFileCorrect": true,
+      "secretMarkerForwarded": false,
+      "modelRequests": [
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 16,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "conversation",
+          "status": "completed",
+          "durationMs": 5,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 3,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "memory_extract",
+          "status": "completed",
+          "durationMs": 3,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "worker",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 4,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        },
+        {
+          "role": "review",
+          "status": "completed",
+          "durationMs": 7,
+          "syntheticUsage": {
+            "input": 30,
+            "output": 10,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "totalTokens": 40
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "agent_dispatch",
+          "status": "completed",
+          "durationMs": 12
+        },
+        {
+          "name": "write",
+          "status": "completed",
+          "durationMs": 209
+        },
+        {
+          "name": "bash",
+          "status": "completed",
+          "durationMs": 297
+        }
+      ],
+      "notifications": 2,
+      "goals": [
+        {
+          "status": "completed",
+          "n": 2
+        }
+      ],
+      "runtimes": [
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        },
+        {
+          "backend": "docker",
+          "rootReadOnly": true
+        }
+      ],
+      "observedRequestsByRole": {
+        "pa": 2,
+        "worker": 2,
+        "maintenance": 1,
+        "reviewer": 2
+      },
+      "cleanedRuntimes": 5,
+      "totalRuntimes": 5,
+      "exitCode": 0
+    }
+  ],
+  "errors": [],
+  "baselineSourceHash": "9357b1bf09fcfd939a73c527326d54d2c182f1dbcb2771e1076ba15a20de0ded",
+  "runner": {
+    "measuredAt": "2026-11-15T15:13:54.217Z",
+    "node": "v24.22.2",
+    "pi": "1.5.2",
+    "platform": "win32",
+    "model": "local synthetic SSE; no external account or billing",
+    "json": [
+      {
+        "durationMs": 353.06559999999996,
+        "firstTextMs": 340.1742,
+        "tokens": 13
+      },
+      {
+        "durationMs": 337.2400999999999,
+        "firstTextMs": 323.7017,
+        "tokens": 13
+      },
+      {
+        "durationMs": 335.9144,
+        "firstTextMs": 321.9895,
+        "tokens": 13
+      },
+      {
+        "durationMs": 346.07190000000014,
+        "firstTextMs": 331.1214,
+        "tokens": 13
+      },
+      {
+        "durationMs": 336.40229999999997,
+        "firstTextMs": 320.1527000000001,
+        "tokens": 13
+      },
+      {
+        "durationMs": 349.1337000000001,
+        "firstTextMs": 335.10940000000005,
+        "tokens": 13
+      },
+      {
+        "durationMs": 348.38509999999997,
+        "firstTextMs": 333.6903000000002,
+        "tokens": 13
+      },
+      {
+        "durationMs": 347.9942000000001,
+        "firstTextMs": 334.2765999999997,
+        "tokens": 13
+      },
+      {
+        "durationMs": 345.36220000000003,
+        "firstTextMs": 331.75509999999986,
+        "tokens": 13
+      },
+      {
+        "durationMs": 345.11270000000013,
+        "firstTextMs": 331.3135000000002,
+        "tokens": 13
+      },
+      {
+        "durationMs": 347.81939999999986,
+        "firstTextMs": 333.99829999999974,
+        "tokens": 13
+      },
+      {
+        "durationMs": 367.0483999999997,
+        "firstTextMs": 353.1332000000002,
+        "tokens": 13
+      },
+      {
+        "durationMs": 335.84490000000005,
+        "firstTextMs": 323.0104000000001,
+        "tokens": 13
+      },
+      {
+        "durationMs": 338.9946,
+        "firstTextMs": 325.0753000000004,
+        "tokens": 13
+      },
+      {
+        "durationMs": 346.46219999999994,
+        "firstTextMs": 329.8272999999999,
+        "tokens": 13
+      },
+      {
+        "durationMs": 340.4912000000004,
+        "firstTextMs": 326.47749999999996,
+        "tokens": 13
+      },
+      {
+        "durationMs": 339.3668000000007,
+        "firstTextMs": 324.6701000000003,
+        "tokens": 13
+      },
+      {
+        "durationMs": 333.1062000000002,
+        "firstTextMs": 318.299,
+        "tokens": 13
+      },
+      {
+        "durationMs": 340.5511999999999,
+        "firstTextMs": 326.60229999999956,
+        "tokens": 13
+      },
+      {
+        "durationMs": 335.9846000000007,
+        "firstTextMs": 321.6095000000005,
+        "tokens": 13
+      },
+      {
+        "durationMs": 350.4376999999995,
+        "firstTextMs": 336.4430999999995,
+        "tokens": 13
+      }
+    ],
+    "rpc": [
+      {
+        "durationMs": 329.4277000000002,
+        "firstTextMs": 323.53070000000025,
+        "tokens": 13
+      },
+      {
+        "durationMs": 7.689099999999598,
+        "firstTextMs": 7.20299999999952,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.297700000000077,
+        "firstTextMs": 4.743199999999888,
+        "tokens": 13
+      },
+      {
+        "durationMs": 7.751200000000608,
+        "firstTextMs": 6.657000000000153,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.741899999999987,
+        "firstTextMs": 5.244499999999789,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.8127000000004045,
+        "firstTextMs": 4.314199999999801,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.856800000000476,
+        "firstTextMs": 5.214600000000246,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.886599999999817,
+        "firstTextMs": 4.407999999999447,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.210199999999531,
+        "firstTextMs": 4.635299999999916,
+        "tokens": 13
+      },
+      {
+        "durationMs": 6.5770000000002256,
+        "firstTextMs": 6.038700000000063,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.149099999999635,
+        "firstTextMs": 3.777200000000448,
+        "tokens": 13
+      },
+      {
+        "durationMs": 3.8023999999995794,
+        "firstTextMs": 3.429599999999482,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.534299999999348,
+        "firstTextMs": 3.944100000000617,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.166699999999764,
+        "firstTextMs": 4.699099999999817,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.255400000000009,
+        "firstTextMs": 3.779700000000048,
+        "tokens": 13
+      },
+      {
+        "durationMs": 4.606099999999969,
+        "firstTextMs": 4.0721999999996115,
+        "tokens": 13
+      },
+      {
+        "durationMs": 5.67029999999977,
+        "firstTextMs": 5.162900000000263,
+        "tokens": 13
+      },
+      {
+        "durationMs": 3.981999999999971,
+        "firstTextMs": 3.61200000000008,
+        "tokens": 13
+      },
+      {
+        "durationMs": 3.9560999999994237,
+        "firstTextMs": 3.4713000000001557,
+        "tokens": 13
+      },
+      {
+        "durationMs": 3.8153999999994994,
+        "firstTextMs": 3.464299999999639,
+        "tokens": 13
+      },
+      {
+        "durationMs": 6.011500000000524,
+        "firstTextMs": 5.568599999999606,
+        "tokens": 13
+      }
+    ],
+    "workingSetBytes": 110010368,
+    "idleReclaimed": true,
+    "jsonLatencyMs": {
+      "n": 21,
+      "min": 333.1062000000002,
+      "p50": 345.11270000000013,
+      "p95": 353.06559999999996,
+      "max": 367.0483999999997,
+      "mean": 343.8471142857144
+    },
+    "rpcColdMs": 329.4277000000002,
+    "rpcWarmLatencyMs": {
+      "n": 20,
+      "min": 3.8023999999995794,
+      "p50": 4.886599999999817,
+      "p95": 7.689099999999598,
+      "max": 7.751200000000608,
+      "mean": 5.188624999999911
+    },
+    "warmMeanSpeedup": 66.26940938798242
+  },
+  "workflowSourceHash": "959e214e71c73dd307825170d59c901a202a1c1ca4eaf60db01d3288df5f5e05",
+  "finishedAt": "2026-11-15T15:14:48.141Z",
+  "summary": {
+    "workflows": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1,
+      "wilson95": [
+        0.43849391955098227,
+        1
+      ]
+    },
+    "workflowWallMs": {
+      "n": 3,
+      "min": 11006,
+      "p50": 11165,
+      "p95": 13431,
+      "max": 13431,
+      "mean": 11867.333333333334
+    },
+    "toolCounts": {
+      "agent_dispatch": 3,
+      "write": 3,
+      "bash": 3
+    },
+    "cleanedRuntimes": 15,
+    "totalRuntimes": 15
+  }
+}

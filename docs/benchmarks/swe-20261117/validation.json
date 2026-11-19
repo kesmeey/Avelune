@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-11-17T07:54:16.1911552Z",
+  "paidRequests": 0,
+  "unitTests": {
+    "command": "node --test scripts/swe-model-proxy-selftest.mjs scripts/swe-ablation-selftest.mjs scripts/swe-app-runner-selftest.mjs scripts/swe-analysis-selftest.mjs",
+    "passed": 18,
+    "failed": 0
+  },
+  "serverTypeCheck": {
+    "passed": true,
+    "command": "node node_modules/typescript/bin/tsc --project tsconfig.server.json --noEmit"
+  },
+  "offlinePipelineSmoke": {
+    "previouslyPassed": true,
+    "evidence": "bench/swe/offline-pipeline-smoke-v2/summary.json",
+    "notRealSWEModelScore": true
+  },
+  "reportGenerator": {
+    "offlineSyntheticAssertionsPassed": true,
+    "paidRequests": 0,
+    "syntaxCheckPassed": true
+  }
+}

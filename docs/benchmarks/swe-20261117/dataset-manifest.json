@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "createdAt": "2026-11-16T18:28:12.093484+00:00",
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "datasetRevision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "harnessCommit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "seed": "personal-agent-swe-lite-20261117-v1",
+  "formalSplit": "test",
+  "formalQuotas": {
+    "psf/requests": 6,
+    "pytest-dev/pytest": 7,
+    "sphinx-doc/sphinx": 7
+  },
+  "developmentTasks": 3,
+  "developmentSelection": "Prefer development rows from formal repositories, then fill from all other development repositories in seeded hash order if fewer than three exist. This availability fallback is declared before inference.",
+  "smallBudgetFormalCount": 10,
+  "smallBudgetSelection": "First 10 of the frozen 20 formal task order; this prefix is declared before any inference.",
+  "selection": "Sort each repository by SHA256(seed + NUL + split + NUL + instance_id), take fixed quota; no model outcomes, gold patches or tests used for selection.",
+  "scope": "A fixed 20-task subset of requests/pytest/sphinx. Not representative of full SWE-bench Lite, and not an official leaderboard score.",
+  "files": [
+    {
+      "path": "private\\raw\\test.parquet",
+      "bytes": 2702170,
+      "sha256": "438e281d80587aa7be470896ce410557002fde02d2ceee3e099331d308f62dd3",
+      "rows": 300
+    },
+    {
+      "path": "private\\raw\\dev.parquet",
+      "bytes": 217277,
+      "sha256": "b90bcbfaca1b5f65155500124a977876c264a4003ab384aca4dfc39a54bef89f",
+      "rows": 23
+    }
+  ],
+  "selectedIds": [
+    "pvlib__pvlib-python-1154",
+    "marshmallow-code__marshmallow-1359",
+    "pylint-dev__astroid-1866",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-7373",
+    "psf__requests-2674",
+    "psf__requests-2317",
+    "pytest-dev__pytest-8365",
+    "sphinx-doc__sphinx-10325",
+    "sphinx-doc__sphinx-8506",
+    "sphinx-doc__sphinx-8801",
+    "pytest-dev__pytest-5221",
+    "sphinx-doc__sphinx-8435",
+    "sphinx-doc__sphinx-10451",
+    "psf__requests-1963",
+    "pytest-dev__pytest-11143",
+    "pytest-dev__pytest-7168",
+    "sphinx-doc__sphinx-7975",
+    "psf__requests-863",
+    "psf__requests-2148",
+    "psf__requests-3362",
+    "sphinx-doc__sphinx-11445",
+    "pytest-dev__pytest-5495"
+  ],
+  "safeTasksSha256": "b38cb952b1e5a3489b712656052d9155644df6efb80a2b51270d067e5e2167d8",
+  "privateFieldsExcluded": [
+    "patch",
+    "test_patch",
+    "eval_script",
+    "FAIL_TO_PASS",
+    "PASS_TO_PASS",
+    "hints_text",
+    "log_parser",
+    "eval_type"
+  ]
+}

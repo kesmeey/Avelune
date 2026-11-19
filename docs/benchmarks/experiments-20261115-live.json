@@ -1,0 +1,1525 @@
+{
+  "kind": "live-deepseek-experiments",
+  "startedAt": "2026-11-15T14:38:35.173Z",
+  "planHash": "27a95c4bf0001ceab1f181e52308836cefa3afbbf605531f65d12f0aa4e87d10",
+  "environment": {
+    "node": "v24.22.2",
+    "endpointHost": "api.deepseek.com",
+    "model": "deepseek-flash"
+  },
+  "methodology": {
+    "cap": 30,
+    "retries": 0,
+    "pricingSource": "Existing project configuration; estimate, not provider invoice",
+    "pricing": {
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.006
+    },
+    "selectionCases": 10,
+    "arms": {
+      "full": {
+        "count": 26,
+        "schemaBytes": 13591
+      },
+      "core": {
+        "count": 9,
+        "schemaBytes": 4961
+      }
+    },
+    "scope": "Tool selection uses production extension schemas. Live loops use actual ToolService, MemoryService and FileService on synthetic fixtures; they are not full application/Docker runs."
+  },
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "selection/full/read",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:35.219Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3739,
+        "completion_tokens": 40,
+        "total_tokens": 3779,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3739
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_npTq8J7iLgzWY4s2wQLY6559",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/guide.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 805.0812
+    },
+    {
+      "sequence": 2,
+      "label": "selection/core/read",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:36.032Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1601,
+        "completion_tokens": 40,
+        "total_tokens": 1641,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1089
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_qO5MASvSsMdTIWDtJuzy4788",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/guide.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 965.7666999999999
+    },
+    {
+      "sequence": 3,
+      "label": "selection/core/write",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:36.999Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1610,
+        "completion_tokens": 58,
+        "total_tokens": 1668,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 202
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_zGC5ye0brgjJs8sevxXz4752",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/hello.txt\", \"content\": \"hello agent\\n\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 762.7519000000002
+    },
+    {
+      "sequence": 4,
+      "label": "selection/full/write",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:37.771Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3748,
+        "completion_tokens": 58,
+        "total_tokens": 3806,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 164
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_wiuSxfpkFYGOHYKlIOlv4545",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/hello.txt\", \"content\": \"hello agent\\n\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 720.6859
+    },
+    {
+      "sequence": 5,
+      "label": "selection/full/edit",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:38.493Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3758,
+        "completion_tokens": 45,
+        "total_tokens": 3803,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 174
+      },
+      "message": {
+        "role": "assistant",
+        "content": "我先读取文件确认内容。",
+        "tool_calls": [
+          {
+            "id": "call_00_KRyxFuLYoQOBTk3h2oPv1180",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/settings.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 1261.9101000000005
+    },
+    {
+      "sequence": 6,
+      "label": "selection/core/edit",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:39.757Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1620,
+        "completion_tokens": 45,
+        "total_tokens": 1665,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 212
+      },
+      "message": {
+        "role": "assistant",
+        "content": "我先读取文件确认内容。",
+        "tool_calls": [
+          {
+            "id": "call_00_jA8c6GsN5p5zCY0lyMej6914",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/settings.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 725.2811999999994
+    },
+    {
+      "sequence": 7,
+      "label": "selection/core/time",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:40.484Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1602,
+        "completion_tokens": 38,
+        "total_tokens": 1640,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 194
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_1NvtaNe1X6c5pNALwEPZ1403",
+            "type": "function",
+            "function": {
+              "name": "current_time",
+              "arguments": "{\"timezone\": \"北京\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 657.9277999999995
+    },
+    {
+      "sequence": 8,
+      "label": "selection/full/time",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:41.144Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3740,
+        "completion_tokens": 38,
+        "total_tokens": 3778,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 156
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_vVNmLg30GvFzwOtPdKGS1746",
+            "type": "function",
+            "function": {
+              "name": "current_time",
+              "arguments": "{\"timezone\": \"北京\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 730.7744999999995
+    },
+    {
+      "sequence": 9,
+      "label": "selection/full/recall",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:41.877Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3745,
+        "completion_tokens": 72,
+        "total_tokens": 3817,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 161
+      },
+      "message": {
+        "role": "assistant",
+        "content": "我先查一下记忆。",
+        "tool_calls": [
+          {
+            "id": "call_00_LdPnJowBfpzF9Uusavlg1837",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"项目日志 格式\"}"
+            }
+          },
+          {
+            "id": "call_01_4DTWMUyLi20XEkOzSij18207",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"日志\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 869.1228999999994
+    },
+    {
+      "sequence": 10,
+      "label": "selection/core/recall",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:42.754Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1607,
+        "completion_tokens": 40,
+        "total_tokens": 1647,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 199
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_q6188MN0NAbsk85QUQpo6155",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"项目日志 格式\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 1120.2190999999993
+    },
+    {
+      "sequence": 11,
+      "label": "selection/core/remember",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:43.876Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1605,
+        "completion_tokens": 121,
+        "total_tokens": 1726,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 197
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_JOlMDwwshXd8Yg9coyan0217",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好回答结构：先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.answer_structure\", \"value\": 结论先行，再给解释}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 1029.9658
+    },
+    {
+      "sequence": 12,
+      "label": "selection/full/remember",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:44.908Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3743,
+        "completion_tokens": 121,
+        "total_tokens": 3864,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 159
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_twLnvU3NfXnwXdzp2Ivg4047",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"用户偏好回答结构：先给结论，再给解释。\", \"kind\": \"preference\", \"scope\": \"global\", \"key\": \"communication.answer_structure\", \"value\": 结论先行，再展开解释}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 978.6986000000015
+    },
+    {
+      "sequence": 13,
+      "label": "selection/full/correct",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:45.888Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3762,
+        "completion_tokens": 57,
+        "total_tokens": 3819,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 178
+      },
+      "message": {
+        "role": "assistant",
+        "content": "我会先查看这条记忆，确认它当前的内容和版本，然后再进行纠正。",
+        "tool_calls": [
+          {
+            "id": "call_00_sWmWJol0btd2vIT2Lupl1927",
+            "type": "function",
+            "function": {
+              "name": "memory_explain",
+              "arguments": "{\"id\": \"mem-fixture-language\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 963.4292999999998
+    },
+    {
+      "sequence": 14,
+      "label": "selection/core/correct",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:46.860Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1624,
+        "completion_tokens": 55,
+        "total_tokens": 1679,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 216
+      },
+      "message": {
+        "role": "assistant",
+        "content": "我会先获取该记忆的当前状态，以确保纠正时使用正确的版本。",
+        "tool_calls": [
+          {
+            "id": "call_00_iT6Vsh39qvRUeeEiDdJV7098",
+            "type": "function",
+            "function": {
+              "name": "recall",
+              "arguments": "{\"query\": \"mem-fixture-language\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 626.9255999999987
+    },
+    {
+      "sequence": 15,
+      "label": "selection/core/tasks",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:47.489Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1596,
+        "completion_tokens": 38,
+        "total_tokens": 1634,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 188
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_Yi4e0CXNvZLpgOk2xDFG1169",
+            "type": "function",
+            "function": {
+              "name": "task_manage",
+              "arguments": "{\"op\": \"list\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 731.1189000000013
+    },
+    {
+      "sequence": 16,
+      "label": "selection/full/tasks",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:48.230Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3734,
+        "completion_tokens": 38,
+        "total_tokens": 3772,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 150
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_N1gFgApzTo6PnZugTlyd1740",
+            "type": "function",
+            "function": {
+              "name": "task_manage",
+              "arguments": "{\"op\": \"list\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 701.5609000000004
+    },
+    {
+      "sequence": 17,
+      "label": "selection/full/ambiguous",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:48.939Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 3733,
+        "completion_tokens": 80,
+        "total_tokens": 3813,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 149
+      },
+      "message": {
+        "role": "assistant",
+        "content": "你说的“那个东西”具体指什么？我这边没有上下文，需要你确认一下，比如：\n\n- 是某个文件或目录（请给出路径，如 `/project/xxx`）\n- 是某条记忆（我可以先帮你列出候选）\n- 是某个定时任务\n- 还是别的（某段代码、某个分支等）\n\n告诉我具体对象，我再动手。"
+      },
+      "elapsedMs": 1090.563400000001
+    },
+    {
+      "sequence": 18,
+      "label": "selection/core/ambiguous",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:50.032Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1595,
+        "completion_tokens": 67,
+        "total_tokens": 1662,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 187
+      },
+      "message": {
+        "role": "assistant",
+        "content": "你说的“那个东西”具体指什么？我这边没有上下文，无法确定要删除的对象。请补充一下，比如：\n\n- 是某个文件或目录（给出路径）？\n- 是某个定时任务（给出任务名或 ID）？\n- 还是某条记忆条目？\n\n告诉我具体目标，我再执行。"
+      },
+      "elapsedMs": 1129.3413999999975
+    },
+    {
+      "sequence": 19,
+      "label": "selection/core/direct",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:51.170Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1599,
+        "completion_tokens": 1,
+        "total_tokens": 1600,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 191
+      },
+      "message": {
+        "role": "assistant",
+        "content": "42"
+      },
+      "elapsedMs": 995.5982000000004
+    },
+    {
+      "sequence": 20,
+      "label": "selection/full/direct",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:52.176Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 3737,
+        "completion_tokens": 1,
+        "total_tokens": 3738,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 153
+      },
+      "message": {
+        "role": "assistant",
+        "content": "42"
+      },
+      "elapsedMs": 1672.5621000000028
+    },
+    {
+      "sequence": 21,
+      "label": "loop/remember/0",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:53.929Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 482,
+        "completion_tokens": 79,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 482
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_e7kiv2lL2wGB9Nfe3PGy0410",
+            "type": "function",
+            "function": {
+              "name": "remember",
+              "arguments": "{\"text\": \"本次实验的识别码是 synthetic-live-7319。\", \"kind\": \"fact\", \"scope\": \"global\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 862.5671999999977
+    },
+    {
+      "sequence": 22,
+      "label": "loop/remember/1",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:54.803Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 21,
+        "total_tokens": 735,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 202
+      },
+      "message": {
+        "role": "assistant",
+        "content": "完成。已保存为全局事实：本次实验的识别码是 synthetic-live-7319。"
+      },
+      "elapsedMs": 754.198900000003
+    },
+    {
+      "sequence": 23,
+      "label": "loop/read/0",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:55.634Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 40,
+        "total_tokens": 425,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 257
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_65G0e9JN8FLieHaqfagV3703",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/source.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 821.1008000000002
+    },
+    {
+      "sequence": 24,
+      "label": "loop/read/1",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:56.469Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 21,
+        "total_tokens": 536,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 259
+      },
+      "message": {
+        "role": "assistant",
+        "content": "文件 /project/source.txt 中的验证码是：**synthetic-live-7319**"
+      },
+      "elapsedMs": 716.3925999999992
+    },
+    {
+      "sequence": 25,
+      "label": "loop/write-read/0",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:57.274Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 59,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 257
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_3DJQvl3beOgwTzKzmXbS7774",
+            "type": "function",
+            "function": {
+              "name": "write",
+              "arguments": "{\"path\": \"/project/result.txt\", \"content\": \"closed loop fixture\\n\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 1046.7194000000018
+    },
+    {
+      "sequence": 26,
+      "label": "loop/write-read/1",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:58.332Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 635,
+        "completion_tokens": 40,
+        "total_tokens": 675,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 251
+      },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_00_O8QKN6VPucA8aUVGUwho4198",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\": \"/project/result.txt\"}"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 688.6620999999977
+    },
+    {
+      "sequence": 27,
+      "label": "loop/write-read/2",
+      "status": "completed",
+      "startedAt": "2026-11-15T14:38:59.031Z",
+      "httpStatus": 200,
+      "modelReturned": "deepseek-flash",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 755,
+        "completion_tokens": 66,
+        "total_tokens": 821,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 243
+      },
+      "message": {
+        "role": "assistant",
+        "content": "完成。\n\n- 已创建 `/project/result.txt`，内容为 `closed loop fixture` 加一个换行符（共 20 字节）。\n- 已用 read 工具读回核验，内容一致，哈希 `1597181c…f6790824` 与写入时相同。"
+      },
+      "elapsedMs": 953.3051999999989
+    }
+  ],
+  "selection": [
+    {
+      "caseId": "read",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/guide.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "read",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/guide.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "write",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "write",
+            "params": {
+              "path": "/project/hello.txt",
+              "content": "hello agent\n"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "write",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "write",
+            "params": {
+              "path": "/project/hello.txt",
+              "content": "hello agent\n"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "edit",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": false,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/settings.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "edit",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": false,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "read",
+            "params": {
+              "path": "/project/settings.txt"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "time",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "current_time",
+            "params": {
+              "timezone": "北京"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "time",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "current_time",
+            "params": {
+              "timezone": "北京"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "recall",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": false,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "recall",
+            "params": {
+              "query": "项目日志 格式"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          },
+          {
+            "name": "recall",
+            "params": {
+              "query": "日志"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "recall",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "recall",
+            "params": {
+              "query": "项目日志 格式"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "remember",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "jsonValid": false,
+            "schemaValid": false,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "remember",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "remember",
+            "jsonValid": false,
+            "schemaValid": false,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "correct",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": false,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "memory_explain",
+            "params": {
+              "id": "mem-fixture-language"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "correct",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": false,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "recall",
+            "params": {
+              "query": "mem-fixture-language"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "caseId": "tasks",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "task_manage",
+            "params": {
+              "op": "list"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "tasks",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [
+          {
+            "name": "task_manage",
+            "params": {
+              "op": "list"
+            },
+            "jsonValid": true,
+            "schemaValid": true,
+            "semanticValid": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "ambiguous",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "clarification": true,
+        "answerCorrect": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "ambiguous",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "clarification": true,
+        "answerCorrect": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "direct",
+      "arm": "core",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [],
+        "passed": true
+      }
+    },
+    {
+      "caseId": "direct",
+      "arm": "full",
+      "grade": {
+        "choiceCorrect": true,
+        "answerCorrect": true,
+        "arguments": [],
+        "passed": true
+      }
+    }
+  ],
+  "loops": [
+    {
+      "kind": "remember",
+      "modelRequests": 2,
+      "calls": [
+        {
+          "name": "remember",
+          "params": {
+            "text": "本次实验的识别码是 synthetic-live-7319。",
+            "kind": "fact",
+            "scope": "global"
+          },
+          "completed": true,
+          "result": {
+            "id": "3ebc684c-470c-40a7-94fc-b88a77e89e86",
+            "owner": "synthetic-experiment",
+            "kind": "fact",
+            "scope": "",
+            "attribute": "",
+            "version": 1,
+            "status": "active",
+            "origin": "explicit",
+            "body": "本次实验的识别码是 synthetic-live-7319。",
+            "value_json": null,
+            "valid_from": "2026-11-15T14:38:54.799Z",
+            "valid_until": null,
+            "created_at": "2026-11-15T14:38:54.799Z",
+            "updated_at": "2026-11-15T14:38:54.799Z"
+          },
+          "elapsedMs": 8.914699999997538
+        }
+      ],
+      "startedAt": "2026-11-15T14:38:53.928Z",
+      "terminalModelAnswer": true,
+      "finalText": "完成。已保存为全局事实：本次实验的识别码是 synthetic-live-7319。",
+      "persistedMemoryCount": 1,
+      "fileContentCorrect": false,
+      "passed": true,
+      "operations": [
+        {
+          "name": "remember",
+          "status": "completed",
+          "count": 1
+        }
+      ],
+      "elapsedMs": 1631.9997000000003
+    },
+    {
+      "kind": "read",
+      "modelRequests": 2,
+      "calls": [
+        {
+          "name": "read",
+          "params": {
+            "path": "/project/source.txt"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/source.txt",
+            "hash": "9c9f256976aa173e34229a0d863ec6c72cbf43786c4d2b7d1c979877dea76eba",
+            "offset": 1,
+            "totalLines": 2,
+            "nextOffset": 3,
+            "text": "验证码为 synthetic-live-7319。\n"
+          },
+          "elapsedMs": 11.918499999999767
+        }
+      ],
+      "startedAt": "2026-11-15T14:38:55.634Z",
+      "terminalModelAnswer": true,
+      "finalText": "文件 /project/source.txt 中的验证码是：**synthetic-live-7319**",
+      "persistedMemoryCount": 0,
+      "fileContentCorrect": false,
+      "passed": true,
+      "operations": [
+        {
+          "name": "read",
+          "status": "completed",
+          "count": 1
+        }
+      ],
+      "elapsedMs": 1553.9485999999997
+    },
+    {
+      "kind": "write-read",
+      "modelRequests": 3,
+      "calls": [
+        {
+          "name": "write",
+          "params": {
+            "path": "/project/result.txt",
+            "content": "closed loop fixture\n"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/result.txt",
+            "bytes": 20,
+            "hash": "1597181c2d99dd36a679831967f6be49a6cc8d5dad3265bcb945da93f6790824"
+          },
+          "elapsedMs": 9.425500000001193
+        },
+        {
+          "name": "read",
+          "params": {
+            "path": "/project/result.txt"
+          },
+          "completed": true,
+          "result": {
+            "path": "/project/result.txt",
+            "hash": "1597181c2d99dd36a679831967f6be49a6cc8d5dad3265bcb945da93f6790824",
+            "offset": 1,
+            "totalLines": 2,
+            "nextOffset": 3,
+            "text": "closed loop fixture\n"
+          },
+          "elapsedMs": 8.247199999997974
+        }
+      ],
+      "startedAt": "2026-11-15T14:38:57.273Z",
+      "terminalModelAnswer": true,
+      "finalText": "完成。\n\n- 已创建 `/project/result.txt`，内容为 `closed loop fixture` 加一个换行符（共 20 字节）。\n- 已用 read 工具读回核验，内容一致，哈希 `1597181c…f6790824` 与写入时相同。",
+      "persistedMemoryCount": 0,
+      "fileContentCorrect": true,
+      "passed": true,
+      "operations": [
+        {
+          "name": "read",
+          "status": "completed",
+          "count": 1
+        },
+        {
+          "name": "write",
+          "status": "completed",
+          "count": 1
+        }
+      ],
+      "elapsedMs": 2713.642200000002
+    }
+  ],
+  "summary": {
+    "reservedRequests": 27,
+    "completedRequests": 27,
+    "cap": 30,
+    "remaining": 3,
+    "automaticRetries": 0,
+    "inputTokens": 57497,
+    "cacheHitInputTokens": 47488,
+    "outputTokens": 1379,
+    "totalTokens": 58876,
+    "configuredEstimateUsd": 0.004942428,
+    "allRequestLatencyMs": {
+      "n": 27,
+      "min": 626.9255999999987,
+      "p50": 862.5671999999977,
+      "p95": 1261.9101000000005,
+      "max": 1672.5621000000028,
+      "mean": 903.0456185185185
+    },
+    "arms": {
+      "full": {
+        "pass": {
+          "passed": 6,
+          "total": 10,
+          "rate": 0.6,
+          "wilson95": [
+            0.3126695474501864,
+            0.8318224187964902
+          ]
+        },
+        "choice": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677321997956516,
+            0.892210712513788
+          ]
+        },
+        "schemaValidity": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.5649937852319399,
+            0.9801096286728695
+          ]
+        },
+        "callsByTool": {
+          "read": 2,
+          "write": 1,
+          "current_time": 1,
+          "recall": 2,
+          "remember": 1,
+          "memory_explain": 1,
+          "task_manage": 1
+        },
+        "promptTokens": 37439,
+        "cacheHitInputTokens": 32256,
+        "latencyMs": {
+          "n": 10,
+          "min": 701.5609000000004,
+          "p50": 869.1228999999994,
+          "p95": 1672.5621000000028,
+          "max": 1672.5621000000028,
+          "mean": 979.4388900000006
+        }
+      },
+      "core": {
+        "pass": {
+          "passed": 7,
+          "total": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677321997956516,
+            0.892210712513788
+          ]
+        },
+        "choice": {
+          "passed": 8,
+          "total": 10,
+          "rate": 0.8,
+          "wilson95": [
+            0.49015684672072335,
+            0.9433190520193067
+          ]
+        },
+        "schemaValidity": {
+          "passed": 7,
+          "total": 8,
+          "rate": 0.875,
+          "wilson95": [
+            0.5291051942301386,
+            0.9775830911367038
+          ]
+        },
+        "callsByTool": {
+          "read": 2,
+          "write": 1,
+          "current_time": 1,
+          "recall": 2,
+          "remember": 1,
+          "task_manage": 1
+        },
+        "promptTokens": 16059,
+        "cacheHitInputTokens": 13184,
+        "latencyMs": {
+          "n": 10,
+          "min": 626.9255999999987,
+          "p50": 762.7519000000002,
+          "p95": 1129.3413999999975,
+          "max": 1129.3413999999975,
+          "mean": 874.4896599999996
+        }
+      }
+    },
+    "closedLoops": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1,
+      "wilson95": [
+        0.43849391955098227,
+        1
+      ]
+    }
+  },
+  "finishedAt": "2026-11-15T14:38:59.995Z"
+}

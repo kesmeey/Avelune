@@ -1,0 +1,223 @@
+{
+  "measuredAt": "2026-11-15T14:38:57.123Z",
+  "node": "v24.22.2",
+  "pi": "1.5.2",
+  "platform": "win32",
+  "model": "local synthetic SSE; no external account or billing",
+  "json": [
+    {
+      "durationMs": 1828.7618,
+      "firstTextMs": 1809.6176,
+      "tokens": 13
+    },
+    {
+      "durationMs": 338.4054000000001,
+      "firstTextMs": 325.2329999999997,
+      "tokens": 13
+    },
+    {
+      "durationMs": 331.1947,
+      "firstTextMs": 318.60199999999986,
+      "tokens": 13
+    },
+    {
+      "durationMs": 377.9906000000001,
+      "firstTextMs": 358.0718999999999,
+      "tokens": 13
+    },
+    {
+      "durationMs": 483.2345,
+      "firstTextMs": 468.81060000000025,
+      "tokens": 13
+    },
+    {
+      "durationMs": 348.8296,
+      "firstTextMs": 334.78740000000016,
+      "tokens": 13
+    },
+    {
+      "durationMs": 372.3444999999997,
+      "firstTextMs": 357.94299999999976,
+      "tokens": 13
+    },
+    {
+      "durationMs": 377.0724999999993,
+      "firstTextMs": 364.03229999999985,
+      "tokens": 13
+    },
+    {
+      "durationMs": 338.97469999999976,
+      "firstTextMs": 324.4314999999997,
+      "tokens": 13
+    },
+    {
+      "durationMs": 348.8136999999997,
+      "firstTextMs": 335.1147000000001,
+      "tokens": 13
+    },
+    {
+      "durationMs": 335.15539999999964,
+      "firstTextMs": 321.21869999999944,
+      "tokens": 13
+    },
+    {
+      "durationMs": 330.1373999999996,
+      "firstTextMs": 316.77340000000004,
+      "tokens": 13
+    },
+    {
+      "durationMs": 335.1359000000002,
+      "firstTextMs": 321.72299999999996,
+      "tokens": 13
+    },
+    {
+      "durationMs": 333.6239999999998,
+      "firstTextMs": 320.54609999999957,
+      "tokens": 13
+    },
+    {
+      "durationMs": 334.2043999999996,
+      "firstTextMs": 321.39800000000014,
+      "tokens": 13
+    },
+    {
+      "durationMs": 343.1376,
+      "firstTextMs": 330.79329999999936,
+      "tokens": 13
+    },
+    {
+      "durationMs": 339.1360999999997,
+      "firstTextMs": 326.03200000000015,
+      "tokens": 13
+    },
+    {
+      "durationMs": 346.92029999999977,
+      "firstTextMs": 333.7510999999995,
+      "tokens": 13
+    },
+    {
+      "durationMs": 343.5060000000003,
+      "firstTextMs": 330.1452999999992,
+      "tokens": 13
+    },
+    {
+      "durationMs": 346.2274000000016,
+      "firstTextMs": 332.1941999999999,
+      "tokens": 13
+    },
+    {
+      "durationMs": 347.4294000000009,
+      "firstTextMs": 333.64609999999993,
+      "tokens": 13
+    }
+  ],
+  "rpc": [
+    {
+      "durationMs": 338.65980000000127,
+      "firstTextMs": 332.34039999999914,
+      "tokens": 13
+    },
+    {
+      "durationMs": 6.992400000000998,
+      "firstTextMs": 6.458900000001449,
+      "tokens": 13
+    },
+    {
+      "durationMs": 7.508499999999913,
+      "firstTextMs": 6.5240000000012515,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.8136000000013155,
+      "firstTextMs": 5.258700000000317,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.866899999999077,
+      "firstTextMs": 5.285099999999147,
+      "tokens": 13
+    },
+    {
+      "durationMs": 7.306200000000899,
+      "firstTextMs": 6.4857000000010885,
+      "tokens": 13
+    },
+    {
+      "durationMs": 6.533400000000256,
+      "firstTextMs": 5.813199999998687,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.91320000000087,
+      "firstTextMs": 5.184600000000501,
+      "tokens": 13
+    },
+    {
+      "durationMs": 6.2429000000011,
+      "firstTextMs": 5.628899999999703,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.554600000001301,
+      "firstTextMs": 5.025799999999435,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.3769999999985885,
+      "firstTextMs": 4.738999999999578,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.321399999998903,
+      "firstTextMs": 3.8783999999996013,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.0877999999993335,
+      "firstTextMs": 3.657100000000355,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.3054000000011,
+      "firstTextMs": 3.830599999999322,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.948100000001432,
+      "firstTextMs": 4.367699999998877,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.137800000000425,
+      "firstTextMs": 3.6718999999993684,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.054500000000189,
+      "firstTextMs": 3.680399999999281,
+      "tokens": 13
+    },
+    {
+      "durationMs": 3.8935999999994237,
+      "firstTextMs": 3.5195999999996275,
+      "tokens": 13
+    },
+    {
+      "durationMs": 5.20129999999881,
+      "firstTextMs": 4.600300000000061,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.400399999998626,
+      "firstTextMs": 3.9672000000009575,
+      "tokens": 13
+    },
+    {
+      "durationMs": 4.22360000000117,
+      "firstTextMs": 3.753500000000713,
+      "tokens": 13
+    }
+  ],
+  "workingSetBytes": 116174848,
+  "idleReclaimed": true
+}

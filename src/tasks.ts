@@ -37,7 +37,7 @@ function parseAt(at: string): number {
 }
 
 export class TaskScheduler {
-  private readonly tasks: ScheduledTask[];
+  private tasks: ScheduledTask[];
   private readonly client: TaskClient;
   private readonly log: (...a: unknown[]) => void;
   private lastFired = new Map<string, string>(); // task.name -> 已触发的日期
@@ -91,8 +91,8 @@ export class TaskScheduler {
         if (this.lastFired.get(task.name) === `at:${task.at}`) continue;
         this.lastFired.set(task.name, `at:${task.at}`);
         this.log(`[tasks] 触发一次性任务: ${task.name}（${task.at}）`);
-        await this.fire(task);
-        await this.client.removeTask?.(task.name);
+        const completed = await this.fire(task);
+        if (completed) await this.client.removeTask?.(task.name);
         continue;
       }
 
@@ -111,13 +111,15 @@ export class TaskScheduler {
   }
 
   /** 执行任务并把结果写进对话记录。 */
-  private async fire(task: ScheduledTask): Promise<void> {
+  private async fire(task: ScheduledTask): Promise<boolean> {
     try {
       const result = await this.client.runSchedule(task.prompt, task);
       if (result.ok) await this.client.sendTo(result.text);
       else await this.client.sendTo(`定时任务「${task.name}」执行失败：${result.text.slice(0, 200)}`);
+      return result.ok;
     } catch (err) {
       this.log(`[tasks] ${task.name} 执行异常:`, err instanceof Error ? err.message : err);
+      return false;
     }
   }
 }

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { chmodSync, closeSync, copyFileSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import type { AppDatabase } from "./database.ts";
 
 export interface ProjectIdentity {
   kind: "git" | "directory"; projectKey: string; targetRoot: string; targetCwd: string; relativeCwd: string;
@@ -64,10 +65,12 @@ function readHead(gitDir: string, commonDir: string): { branch: string | null; h
 }
 
 export class ProjectDelivery {
+  private readonly database?: AppDatabase;
   private readonly root: string; private readonly trees: string; private readonly hooks: string;
   private readonly maxFiles: number; private readonly maxBytes: number; private readonly timeout: number;
   private busy = new Map<string, Promise<DeliveryRecord>>();
-  constructor(opts: { rootDir: string; worktreesDir?: string; maxFiles?: number; maxSnapshotBytes?: number; gitTimeoutMs?: number }) {
+  constructor(opts: { rootDir: string; worktreesDir?: string; maxFiles?: number; maxSnapshotBytes?: number; gitTimeoutMs?: number; database?: AppDatabase }) {
+    this.database = opts.database;
     this.root = path.resolve(opts.rootDir); this.trees = path.resolve(opts.worktreesDir ?? path.join(this.root, "worktrees"));
     this.hooks = path.join(this.root, ".empty-hooks"); this.maxFiles = opts.maxFiles ?? 20000; this.maxBytes = opts.maxSnapshotBytes ?? 256 * 1024 * 1024; this.timeout = opts.gitTimeoutMs ?? 30000;
     mkdirSync(this.root, { recursive: true }); mkdirSync(this.trees, { recursive: true }); mkdirSync(this.hooks, { recursive: true });
@@ -95,8 +98,10 @@ export class ProjectDelivery {
     return { kind: "directory", projectKey: `dir:${key(targetCwd)}`, targetRoot: targetCwd, targetCwd, relativeCwd: "" };
   }
   get(id: string): DeliveryRecord | undefined {
-    const file = this.stateFile(id); if (absent(file)) return undefined;
-    const r = JSON.parse(readFileSync(file, "utf8")) as DeliveryRecord;
+    const file = this.stateFile(id);
+    const row = this.database?.sql.prepare("SELECT payload FROM deliveries WHERE id=?").get(id);
+    if (!row && absent(file)) return undefined;
+    const r = JSON.parse(row ? String(row.payload) : readFileSync(file, "utf8")) as DeliveryRecord;
     if (r.version !== 1 || r.id !== id || !r.identity || !path.isAbsolute(r.identity.targetRoot) || !r.baseline || !Array.isArray(r.changes) || !Array.isArray(r.appliedPaths)) throw new Error("交付记录损坏，拒绝覆盖");
     if (!["git-worktree", "in-place"].includes(r.mode) || !["preparing", "prepared", "changes_ready", "applying", "applied", "verified", "cleaned", "blocked", "rolled_back", "partial", "failed"].includes(r.state)) throw new Error("交付模式或状态无效");
     if (!path.isAbsolute(r.identity.targetCwd) || typeof r.identity.relativeCwd !== "string" || path.isAbsolute(r.identity.relativeCwd) || key(path.resolve(r.identity.targetRoot, r.identity.relativeCwd)) !== key(r.identity.targetCwd)) throw new Error("交付目标路径无效");
@@ -108,10 +113,16 @@ export class ProjectDelivery {
       relative(name); if (!/^[a-f0-9]{64}$/.test(e.hash) || !Number.isSafeInteger(e.size) || e.size < 0 || !Number.isSafeInteger(e.mode)) throw new Error("快照条目无效");
     }
     for (const c of r.changes) relative(c.path); for (const p of r.appliedPaths) relative(p); if (r.pendingPath) relative(r.pendingPath);
+    if (this.database && !row) this.database.sql.prepare("INSERT OR IGNORE INTO deliveries(id,payload) VALUES(?,?)").run(id, JSON.stringify(r));
     return clone(r);
   }
   private stateFile(id: string): string { if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) throw new Error("交付 id 无效"); return path.join(this.root, id, "state.json"); }
   private save(r: DeliveryRecord): DeliveryRecord {
+    if (this.database) {
+      r.updatedAt = new Date().toISOString();
+      this.database.sql.prepare("INSERT INTO deliveries(id,payload) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload").run(r.id, JSON.stringify(r));
+      return clone(r);
+    }
     r.updatedAt = new Date().toISOString(); const file = this.stateFile(r.id); mkdirSync(path.dirname(file), { recursive: true });
     const temp = `${file}.${randomUUID()}.tmp`; const fd = openSync(temp, "wx", 0o600);
     try { writeFileSync(fd, JSON.stringify(r, null, 2) + "\n"); fsyncSync(fd); } finally { closeSync(fd); }
@@ -125,7 +136,7 @@ export class ProjectDelivery {
   private require(id: string): DeliveryRecord { const r = this.get(id); if (!r) throw new Error("交付记录不存在"); return r; }
   private git(cwd: string, args: string[], allowed = [0]): Promise<{ text: string; code: number }> {
     return new Promise((resolve, reject) => {
-      const env = { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1" };
+      const env: NodeJS.ProcessEnv = { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1" };
       for (const k of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"]) delete env[k];
       const child = spawn("git", ["-c", `core.hooksPath=${this.hooks}`, "-c", "core.quotePath=false", "-C", cwd, ...args], { env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
       let out = "", err = "", settled = false;

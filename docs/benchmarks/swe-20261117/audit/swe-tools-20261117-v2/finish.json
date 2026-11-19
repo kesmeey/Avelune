@@ -1,0 +1,19 @@
+{
+  "finishedAt": "2026-11-17T08:23:40.189Z",
+  "provider": {
+    "requests": 432,
+    "completed": 432,
+    "unknownOrFailed": 0,
+    "inputTokens": 4318989,
+    "cacheHitTokens": 4018432,
+    "outputTokens": 74688,
+    "estimatedUsd": 0.20390329199999999,
+    "remaining": 120,
+    "limit": 552,
+    "automaticRetries": 0,
+    "halted": false
+  },
+  "completedPairs": 11,
+  "selectedPairs": 11,
+  "phase": "development and formal separated"
+}

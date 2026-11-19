@@ -1,7 +1,7 @@
 export type ReplySource =
   | { channel: "gui" }
   | { channel: "qq"; target: string }
-  | { channel: "telegram"; chatId: string; threadId?: number };
+  | { channel: "telegram"; chatId: string; threadId?: number; bindingId?: string };
 
 export function normalizeSource(value: unknown): ReplySource {
   if (value === undefined) return { channel: "gui" };
@@ -14,7 +14,10 @@ export function normalizeSource(value: unknown): ReplySource {
     if (source.threadId !== undefined && typeof source.threadId !== "number") throw new Error("Telegram threadId 类型无效");
     const threadId = source.threadId as number | undefined;
     if (threadId !== undefined && (!Number.isSafeInteger(threadId) || threadId < 0)) throw new Error("Telegram threadId 无效");
-    return { channel: "telegram", chatId, ...(threadId === undefined ? {} : { threadId }) };
+    const bindingId = source.bindingId;
+    if (bindingId !== undefined && (typeof bindingId !== "string" || !/^[a-zA-Z0-9_-]{16,128}$/.test(bindingId)))
+      throw new Error("Telegram 绑定标识无效");
+    return { channel: "telegram", chatId, ...(threadId === undefined ? {} : { threadId }), ...(bindingId === undefined ? {} : { bindingId }) };
   }
   if (source.channel === "qq") {
     if (typeof source.target !== "string") throw new Error("QQ 回发目标类型无效");

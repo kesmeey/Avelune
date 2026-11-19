@@ -1,5 +1,20 @@
-import { closeSync, createReadStream, existsSync, fstatSync, mkdirSync, openSync, realpathSync, statSync, writeFileSync } from "node:fs";
-import { createServer, type IncomingMessage, type ServerResponse, type Server } from "node:http";
+import {
+  closeSync,
+  createReadStream,
+  existsSync,
+  fstatSync,
+  mkdirSync,
+  openSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import {
+  createServer,
+  type IncomingMessage,
+  type ServerResponse,
+  type Server,
+} from "node:http";
 import path from "node:path";
 import type { ConversationInput } from "./requests.ts";
 import { normalizeSource, type ReplySource } from "./protocol.ts";
@@ -14,7 +29,10 @@ interface DelegationAPI {
   keys: (target: string, keys: string, text?: string) => Promise<unknown>;
   cancel: (target: string) => Promise<unknown>;
   close: (target: string) => Promise<unknown>;
-  integrate?: (target: string, context?: { requestId?: string; requestText?: string; manual?: boolean }) => unknown;
+  integrate?: (
+    target: string,
+    context?: { requestId?: string; requestText?: string; manual?: boolean },
+  ) => unknown;
 }
 
 /**
@@ -26,6 +44,29 @@ interface DelegationAPI {
  */
 
 export interface ServerDeps {
+  authenticate?: (req: IncomingMessage, url: URL) => boolean;
+  route?: (
+    req: IncomingMessage,
+    res: ServerResponse,
+    url: URL,
+  ) => Promise<boolean>;
+  registerUpload?: (
+    file: string,
+    name: string,
+    bytes: number,
+    conversationId?: string,
+  ) => string;
+  resolveUploads?: (
+    ids: string[],
+    paths: string[],
+    conversationId?: string,
+  ) => string[];
+  recordEvent?: (type: string, data: unknown) => number;
+  replayEvents?: (
+    after: number,
+  ) => Array<{ sequence: number; type: string; payload: unknown }>;
+  checkDelegation?: (req: IncomingMessage, job: any, action: string) => void;
+  filterDelegations?: (req: IncomingMessage, jobs: any[]) => any[];
   /** pi 的工作目录（静态文件与产出的图片只允许从这里读） */
   workspace: string;
   /** 页面所在目录（public/） */
@@ -34,6 +75,7 @@ export interface ServerDeps {
   uploadDir: string;
   host: string;
   port: number;
+  allowedHosts?: string[];
   token?: string;
   log: (...args: unknown[]) => void;
   /** 收到用户消息：由主程序接过去跑 pi，过程中通过 broadcast 推进度 */
@@ -63,16 +105,26 @@ const MAX_BODY = 64 * 1024 * 1024; // 上传上限 64MB
 
 function insideDirectory(root: string, file: string): boolean {
   const relative = path.relative(root, file);
-  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+  return (
+    relative !== "" &&
+    relative !== ".." &&
+    !relative.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relative)
+  );
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {
-  return value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
 }
 
 export class GuiServer {
   private readonly clients = new Set<ServerResponse>();
-  private readonly streams = new Map<string, { redactor: StreamingRedactor; data: Record<string, unknown> }>();
+  private readonly streams = new Map<
+    string,
+    { redactor: StreamingRedactor; data: Record<string, unknown> }
+  >();
   private readonly deps: ServerDeps;
   private http?: Server;
 
@@ -86,10 +138,20 @@ export class GuiServer {
     const requestId = value?.requestId ?? record(value?.meta)?.requestId;
     const key = typeof requestId === "string" ? requestId : "";
     if (event === "reset") this.streams.clear();
-    if (event === "delta" && typeof value?.text === "string" && this.deps.redact) {
+    if (
+      event === "delta" &&
+      typeof value?.text === "string" &&
+      this.deps.redact
+    ) {
       let stream = this.streams.get(key);
       if (!stream) {
-        stream = { redactor: new StreamingRedactor(this.deps.redact, this.deps.redactSecrets), data: value };
+        stream = {
+          redactor: new StreamingRedactor(
+            this.deps.redact,
+            this.deps.redactSecrets,
+          ),
+          data: value,
+        };
         this.streams.set(key, stream);
       }
       stream.data = value;
@@ -109,7 +171,12 @@ export class GuiServer {
   }
 
   private emit(event: string, data: unknown): void {
-    const payload = this.eventPayload(event, data);
+    const sequence = this.deps.recordEvent?.(
+      event,
+      JSON.parse(this.serialize(data)),
+    );
+    const payload =
+      (sequence ? `id: ${sequence}\n` : "") + this.eventPayload(event, data);
     for (const res of this.clients) {
       try {
         res.write(payload);
@@ -127,23 +194,38 @@ export class GuiServer {
   private serialize(data: unknown): string {
     const body = JSON.stringify(data);
     return this.deps.redact
-      ? body.replace(/"(?:[^"\\]|\\.)*"/g, (encoded) => JSON.stringify(this.deps.redact!(JSON.parse(encoded))))
+      ? body.replace(/"(?:[^"\\]|\\.)*"/g, (encoded) =>
+          JSON.stringify(this.deps.redact!(JSON.parse(encoded))),
+        )
       : body;
   }
 
   listen(): Promise<void> {
-    const server = this.http = createServer((req, res) => {
+    const server = (this.http = createServer((req, res) => {
       this.handle(req, res).catch((err) => {
-        this.deps.log("[gui] 请求异常:", err instanceof Error ? err.message : err);
-        if (!res.headersSent) this.json(res, { ok: false, error: err instanceof Error ? err.message : "内部错误" }, 500);
+        this.deps.log(
+          "[gui] 请求异常:",
+          err instanceof Error ? err.message : err,
+        );
+        if (!res.headersSent)
+          this.json(
+            res,
+            {
+              ok: false,
+              error: err instanceof Error ? err.message : "内部错误",
+            },
+            500,
+          );
         else res.end();
       });
-    });
+    }));
     return new Promise((resolve, reject) => {
       server.once("error", reject);
       server.listen(this.deps.port, this.deps.host, () => {
         server.off("error", reject);
-        this.deps.log(`[gui] 已启动 http://${this.deps.host}:${this.deps.port}`);
+        this.deps.log(
+          `[gui] 已启动 http://${this.deps.host}:${this.deps.port}`,
+        );
         resolve();
       });
     });
@@ -151,7 +233,9 @@ export class GuiServer {
 
   get port(): number {
     const address = this.http?.address();
-    return address && typeof address === "object" ? address.port : this.deps.port;
+    return address && typeof address === "object"
+      ? address.port
+      : this.deps.port;
   }
 
   close(): Promise<void> {
@@ -160,52 +244,139 @@ export class GuiServer {
     this.clients.clear();
     return new Promise((resolve, reject) => {
       if (!this.http?.listening) return resolve();
-      this.http.close((error) => error ? reject(error) : resolve());
+      this.http.close((error) => (error ? reject(error) : resolve()));
       this.http.closeIdleConnections();
     });
   }
 
   private authed(req: IncomingMessage, url: URL): boolean {
+    if (this.deps.authenticate) return this.deps.authenticate(req, url);
     const token = this.deps.token;
     if (!token) return true;
-    const given = url.searchParams.get("token") ?? String(req.headers["x-token"] ?? "");
+    const given =
+      url.searchParams.get("token") ?? String(req.headers["x-token"] ?? "");
     return given === token;
   }
 
-  private async handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
-    const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
+  private async handle(
+    req: IncomingMessage,
+    res: ServerResponse,
+  ): Promise<void> {
+    const url = new URL(
+      req.url ?? "/",
+      `http://${req.headers.host ?? "localhost"}`,
+    );
     const p = url.pathname;
+    if (
+      this.deps.allowedHosts &&
+      !this.deps.allowedHosts.includes(url.hostname.toLowerCase())
+    )
+      return this.json(res, { error: "服务地址未授权" }, 403);
 
-    if (req.method !== "GET" && req.method !== "HEAD" && req.headers.origin && req.headers.origin !== url.origin) {
+    if (
+      req.method !== "GET" &&
+      req.method !== "HEAD" &&
+      req.headers.origin &&
+      req.headers.origin !== url.origin
+    ) {
       return this.json(res, { ok: false, error: "拒绝跨站修改请求" }, 403);
+    }
+    if (p === "/" || p === "/index.html")
+      return this.serveFile(
+        res,
+        path.join(this.deps.publicDir, "index.html"),
+        "text/html; charset=utf-8",
+      );
+    if (p.startsWith("/assets/") && req.method === "GET") {
+      const target = path.resolve(
+        this.deps.publicDir,
+        "." + decodeURIComponent(p),
+      );
+      if (
+        !insideDirectory(path.resolve(this.deps.publicDir), target) ||
+        !existsSync(target) ||
+        !statSync(target).isFile()
+      )
+        return this.json(res, { error: "资源不存在" }, 404);
+      const extension = path.extname(target);
+      const mime =
+        extension === ".js"
+          ? "text/javascript; charset=utf-8"
+          : extension === ".css"
+            ? "text/css; charset=utf-8"
+            : extension === ".png"
+              ? "image/png"
+              : extension === ".woff2"
+                ? "font/woff2"
+                : extension === ".woff"
+                  ? "font/woff"
+                  : "application/octet-stream";
+      return this.serveFile(res, target, mime);
+    }
+    if (p === "/api/login" && req.method === "POST") {
+      const body = await this.readJson(req);
+      if (this.deps.token && body.token !== this.deps.token)
+        return this.json(res, { error: "访问口令无效" }, 401);
+      res.setHeader(
+        "set-cookie",
+        "pa_session=" +
+          encodeURIComponent(String(body.token ?? "")) +
+          "; HttpOnly; SameSite=Strict; Path=/",
+      );
+      return this.json(res, { ok: true });
     }
     if (!this.authed(req, url)) {
       res.writeHead(401, { "content-type": "text/plain; charset=utf-8" });
       res.end("需要 token（在地址后加 ?token=…）");
       return;
     }
+    if (this.deps.route && (await this.deps.route(req, res, url))) return;
 
-    if (p === "/" || p === "/index.html") return this.serveFile(res, path.join(this.deps.publicDir, "index.html"), "text/html; charset=utf-8");
+    if (p === "/" || p === "/index.html")
+      return this.serveFile(
+        res,
+        path.join(this.deps.publicDir, "index.html"),
+        "text/html; charset=utf-8",
+      );
     if (p === "/api/status") return this.json(res, this.deps.status());
 
     if (p === "/api/events") return this.sse(req, res);
 
     if (p === "/api/history") {
       const n = Number(url.searchParams.get("n") ?? 300);
-      return this.json(res, this.deps.history(Number.isFinite(n) && n > 0 ? n : 300));
+      return this.json(
+        res,
+        this.deps.history(Number.isFinite(n) && n > 0 ? n : 300),
+      );
     }
 
-    if (p === "/api/requests" || p.startsWith("/api/requests/") || p === "/api/delegations" || p.startsWith("/api/delegations/") || p === "/api/notifications" || p.startsWith("/api/notifications/")) {
+    if (
+      p === "/api/requests" ||
+      p.startsWith("/api/requests/") ||
+      p === "/api/delegations" ||
+      p.startsWith("/api/delegations/") ||
+      p === "/api/notifications" ||
+      p.startsWith("/api/notifications/")
+    ) {
       try {
         return await this.backgroundApi(req, res, url);
       } catch (error) {
-        return this.json(res, { ok: false, error: error instanceof Error ? error.message : String(error) }, 400);
+        return this.json(
+          res,
+          {
+            ok: false,
+            error: error instanceof Error ? error.message : String(error),
+          },
+          400,
+        );
       }
     }
 
-    if (p === "/api/upload" && req.method === "POST") return this.upload(req, res, url);
+    if (p === "/api/upload" && req.method === "POST")
+      return this.upload(req, res, url);
     if (p === "/api/send" && req.method === "POST") return this.send(req, res);
-    if (p === "/api/external" && req.method === "POST") return this.external(req, res);
+    if (p === "/api/external" && req.method === "POST")
+      return this.external(req, res);
     if (p === "/api/abort" && req.method === "POST") {
       this.deps.onAbort();
       return this.json(res, { ok: true });
@@ -221,7 +392,10 @@ export class GuiServer {
   }
 
   /** 外部入口（TG bridge）：收到消息后交给主程序，等处理完把回复文本同步返回。 */
-  private async external(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  private async external(
+    req: IncomingMessage,
+    res: ServerResponse,
+  ): Promise<void> {
     const body = await this.readBody(req);
     let payload: { text?: string };
     try {
@@ -242,42 +416,100 @@ export class GuiServer {
   }
 
   private json(res: ServerResponse, data: unknown, status = 200): void {
-    res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+    res.writeHead(status, {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    });
     res.end(this.serialize(data));
   }
 
-  private async readJson(req: IncomingMessage): Promise<Record<string, unknown>> {
+  private async readJson(
+    req: IncomingMessage,
+  ): Promise<Record<string, unknown>> {
     const body = await this.readBody(req);
     if (!body.length) return {};
     let value: unknown;
-    try { value = JSON.parse(body.toString("utf8")); } catch { throw new Error("请求体不是合法 JSON"); }
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("请求体必须为对象");
+    try {
+      value = JSON.parse(body.toString("utf8"));
+    } catch {
+      throw new Error("请求体不是合法 JSON");
+    }
+    if (!value || typeof value !== "object" || Array.isArray(value))
+      throw new Error("请求体必须为对象");
     return value as Record<string, unknown>;
   }
 
   private conversationInput(body: Record<string, unknown>): ConversationInput {
-    if (body.text !== undefined && typeof body.text !== "string") throw new Error("text 必须是字符串");
-    if (body.uploads !== undefined && (!Array.isArray(body.uploads) || body.uploads.some((item) => typeof item !== "string"))) throw new Error("uploads 必须是字符串数组");
-    if (body.idempotencyKey !== undefined && typeof body.idempotencyKey !== "string") throw new Error("idempotencyKey 必须是字符串");
-    const text = (body.text as string | undefined ?? "").trim();
-    const uploadPaths = body.uploads as string[] | undefined ?? [];
+    if (
+      body.source !== undefined &&
+      normalizeSource(body.source).channel !== "gui"
+    )
+      throw new Error("仅支持本地工作台来源，旧渠道已移除");
+    if (body.text !== undefined && typeof body.text !== "string")
+      throw new Error("text 必须是字符串");
+    if (
+      body.uploads !== undefined &&
+      (!Array.isArray(body.uploads) ||
+        body.uploads.some((item) => typeof item !== "string"))
+    )
+      throw new Error("uploads 必须是字符串数组");
+    if (
+      body.idempotencyKey !== undefined &&
+      typeof body.idempotencyKey !== "string"
+    )
+      throw new Error("idempotencyKey 必须是字符串");
+    const text = ((body.text as string | undefined) ?? "").trim();
+    if (
+      body.uploadIds !== undefined &&
+      (!Array.isArray(body.uploadIds) ||
+        body.uploadIds.some((id) => typeof id !== "string"))
+    )
+      throw new Error("uploadIds 必须是字符串数组");
+    const uploadPaths = this.deps.resolveUploads
+      ? this.deps.resolveUploads(
+          (body.uploadIds as string[]) ?? [],
+          (body.uploads as string[]) ?? [],
+          body.conversationId ? String(body.conversationId) : undefined,
+        )
+      : ((body.uploads as string[] | undefined) ?? []);
     if (!text && !uploadPaths.length) throw new Error("消息为空");
-    return { text, uploadPaths, ...(body.source === undefined ? {} : { source: normalizeSource(body.source) }), ...(body.idempotencyKey === undefined ? {} : { idempotencyKey: body.idempotencyKey as string }) };
+    return {
+      text,
+      uploadPaths,
+      ...(body.conversationId
+        ? { conversationId: String(body.conversationId) }
+        : {}),
+      ...(body.source === undefined
+        ? {}
+        : { source: normalizeSource(body.source) }),
+      ...(body.idempotencyKey === undefined
+        ? {}
+        : { idempotencyKey: body.idempotencyKey as string }),
+    };
   }
 
-  private async backgroundApi(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
+  private async backgroundApi(
+    req: IncomingMessage,
+    res: ServerResponse,
+    url: URL,
+  ): Promise<void> {
     const parts = url.pathname.split("/").filter(Boolean);
     const family = parts[1];
     const target = parts[2] ? decodeURIComponent(parts[2]) : "";
     const action = parts[3] ?? "";
-    const unavailable = () => this.json(res, { ok: false, error: "此服务未启用后台任务接口" }, 503);
-    const missing = () => this.json(res, { ok: false, error: "没有找到对应记录或接口" }, 404);
+    const unavailable = () =>
+      this.json(res, { ok: false, error: "此服务未启用后台任务接口" }, 503);
+    const missing = () =>
+      this.json(res, { ok: false, error: "没有找到对应记录或接口" }, 404);
     if (parts.length > 4) return missing();
 
     if (family === "requests") {
-      if (!this.deps.submitRequest || !this.deps.requestStatus) return unavailable();
+      if (!this.deps.submitRequest || !this.deps.requestStatus)
+        return unavailable();
       if (req.method === "POST" && !target) {
-        const request = this.deps.submitRequest(this.conversationInput(await this.readJson(req)));
+        const request = this.deps.submitRequest(
+          this.conversationInput(await this.readJson(req)),
+        );
         return this.json(res, { ok: true, request }, 202);
       }
       if (req.method === "GET" && target && !action) {
@@ -291,39 +523,92 @@ export class GuiServer {
       if (!this.deps.notifications) return unavailable();
       if (req.method === "GET" && !target) {
         const channel = url.searchParams.get("channel") ?? "gui";
-        if (!["gui", "qq", "telegram"].includes(channel)) throw new Error("通知渠道无效");
-        const limit = Math.min(100, Math.max(1, Math.floor(Number(url.searchParams.get("limit"))) || 20));
-        return this.json(res, { ok: true, notifications: this.deps.notifications.pending(channel as ReplySource["channel"], limit) });
+        if (!["gui", "qq", "telegram"].includes(channel))
+          throw new Error("通知渠道无效");
+        const limit = Math.min(
+          100,
+          Math.max(1, Math.floor(Number(url.searchParams.get("limit"))) || 20),
+        );
+        return this.json(res, {
+          ok: true,
+          notifications: this.deps.notifications.pending(
+            channel as ReplySource["channel"],
+            limit,
+          ),
+        });
       }
       if (req.method === "POST" && target && action === "ack") {
-        return this.deps.notifications.ack(target) ? this.json(res, { ok: true }) : missing();
+        return this.deps.notifications.ack(target)
+          ? this.json(res, { ok: true })
+          : missing();
       }
       return missing();
     }
 
     const jobs = this.deps.delegations;
     if (!jobs) return unavailable();
-    if (!target && req.method === "GET") return this.json(res, { ok: true, jobs: jobs.list() });
-    if (!target && req.method === "POST") return this.json(res, { ok: true, job: jobs.submit(await this.readJson(req)) }, 202);
+    if (!target && req.method === "GET") {
+      const list = jobs.list();
+      return this.json(res, {
+        ok: true,
+        jobs: this.deps.filterDelegations?.(req, list) ?? list,
+      });
+    }
+    if (!target && req.method === "POST") {
+      const input = await this.readJson(req);
+      this.deps.checkDelegation?.(req, input, "dispatch");
+      return this.json(
+        res,
+        {
+          ok: true,
+          job: jobs.submit({
+            ...input,
+            _runIdentity: (req as any).runIdentity,
+          }),
+        },
+        202,
+      );
+    }
     const job = jobs.get(target);
     if (!job) return missing();
-    if (req.method === "GET" && !action) return this.json(res, { ok: true, job });
+    this.deps.checkDelegation?.(
+      req,
+      job,
+      req.method === "GET" ? "read" : "control",
+    );
+    if (req.method === "GET" && !action)
+      return this.json(res, { ok: true, job });
     if (req.method === "GET" && action === "output") {
-      const lines = Math.min(200, Math.max(10, Number(url.searchParams.get("lines")) || 80));
-      return this.json(res, { ok: true, job, output: jobs.read(target, lines) });
+      const lines = Math.min(
+        200,
+        Math.max(10, Number(url.searchParams.get("lines")) || 80),
+      );
+      return this.json(res, {
+        ok: true,
+        job,
+        output: jobs.read(target, lines),
+      });
     }
     if (req.method !== "POST") return missing();
-    if (action === "cancel") return this.json(res, { ok: true, job: await jobs.cancel(target) });
-    if (action === "close") return this.json(res, { ok: true, job: await jobs.close(target) });
+    if (action === "cancel")
+      return this.json(res, { ok: true, job: await jobs.cancel(target) });
+    if (action === "close")
+      return this.json(res, { ok: true, job: await jobs.close(target) });
     if (action === "integrate") {
       if (!jobs.integrate) return unavailable();
       const body = await this.readJson(req);
       const context = {
-        requestId: typeof body.requestId === "string" ? body.requestId : undefined,
-        requestText: typeof body.requestText === "string" ? body.requestText : undefined,
+        requestId:
+          typeof body.requestId === "string" ? body.requestId : undefined,
+        requestText:
+          typeof body.requestText === "string" ? body.requestText : undefined,
         manual: body.manual === true,
       };
-      return this.json(res, { ok: true, job: jobs.integrate(target, context) }, 202);
+      return this.json(
+        res,
+        { ok: true, job: jobs.integrate(target, context) },
+        202,
+      );
     }
     const body = await this.readJson(req);
     if (action === "reply") {
@@ -347,7 +632,11 @@ export class GuiServer {
       res.end("文件不存在");
       return;
     }
-    res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
+    res.writeHead(200, {
+      "content-type": type,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    });
     createReadStream(file).pipe(res);
   }
 
@@ -375,16 +664,34 @@ export class GuiServer {
     }
     const ext = path.extname(abs).toLowerCase();
     const type =
-      ext === ".png" ? "image/png"
-      : ext === ".jpg" || ext === ".jpeg" ? "image/jpeg"
-      : ext === ".gif" ? "image/gif"
-      : ext === ".webp" ? "image/webp"
-      : ext === ".svg" ? "image/svg+xml"
-      : ext === ".pdf" ? "application/pdf"
-      : ext === ".json" ? "application/json"
-      : ext === ".md" || ext === ".txt" ? "text/plain; charset=utf-8"
-      : "application/octet-stream";
-    res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
+      ext === ".png"
+        ? "image/png"
+        : ext === ".jpg" || ext === ".jpeg"
+          ? "image/jpeg"
+          : ext === ".gif"
+            ? "image/gif"
+            : ext === ".webp"
+              ? "image/webp"
+              : ext === ".svg"
+                ? "image/svg+xml"
+                : ext === ".pdf"
+                  ? "application/pdf"
+                  : ext === ".json"
+                    ? "application/json"
+                    : ext === ".md" || ext === ".txt"
+                      ? "text/plain; charset=utf-8"
+                      : "application/octet-stream";
+    res.writeHead(200, {
+      "content-type": type,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      ...(ext === ".svg"
+        ? {
+            "content-disposition": "attachment",
+            "content-security-policy": "sandbox",
+          }
+        : {}),
+    });
     const stream = createReadStream(file, { fd, autoClose: true });
     stream.on("error", () => res.destroy());
     res.on("close", () => stream.destroy());
@@ -398,6 +705,22 @@ export class GuiServer {
       connection: "keep-alive",
     });
     res.write(this.eventPayload("status", this.deps.status()));
+    const after = Number(req.headers["last-event-id"] ?? 0);
+    if (Number.isSafeInteger(after) && after > 0 && this.deps.replayEvents) {
+      let cursor = after;
+      for (;;) {
+        const batch = this.deps
+          .replayEvents(cursor)
+          .filter((event) => event.sequence > cursor);
+        if (!batch.length) break;
+        for (const event of batch)
+          res.write(
+            `id: ${event.sequence}\n` +
+              this.eventPayload(event.type, event.payload),
+          );
+        cursor = batch[batch.length - 1].sequence;
+      }
+    }
     this.clients.add(res);
     const ping = setInterval(() => {
       try {
@@ -432,27 +755,68 @@ export class GuiServer {
   }
 
   /** 上传：body 是原始字节，文件名放在 query 里（省掉 multipart 解析）。 */
-  private async upload(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
+  private async upload(
+    req: IncomingMessage,
+    res: ServerResponse,
+    url: URL,
+  ): Promise<void> {
     const raw = url.searchParams.get("name") ?? "upload.bin";
-    const name = path.basename(raw).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_").slice(0, 120) || "upload.bin";
+    const name =
+      path
+        .basename(raw)
+        .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_")
+        .slice(0, 120) || "upload.bin";
     const buf = await this.readBody(req);
     if (buf.length === 0) return this.json(res, { ok: false, error: "空文件" });
     mkdirSync(this.deps.uploadDir, { recursive: true });
-    const file = path.join(this.deps.uploadDir, `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${name}`);
+    const file = path.join(
+      this.deps.uploadDir,
+      `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${name}`,
+    );
     writeFileSync(file, buf);
-    this.deps.log(`[gui] 收到上传：${name}（${Math.round(buf.length / 1024)}KB）`);
-    return this.json(res, { ok: true, path: file, name });
+    this.deps.log(
+      `[gui] 收到上传：${name}（${Math.round(buf.length / 1024)}KB）`,
+    );
+    const uploadId = this.deps.registerUpload?.(
+      file,
+      name,
+      buf.length,
+      url.searchParams.get("conversationId") ?? undefined,
+    );
+    return this.json(res, {
+      ok: true,
+      path: file,
+      name,
+      ...(uploadId ? { uploadId } : {}),
+    });
   }
 
   private async send(req: IncomingMessage, res: ServerResponse): Promise<void> {
     let input: ConversationInput;
-    try { input = this.conversationInput(await this.readJson(req)); }
-    catch (error) { return this.json(res, { ok: false, error: error instanceof Error ? error.message : "请求无效" }, 400); }
+    try {
+      input = this.conversationInput(await this.readJson(req));
+    } catch (error) {
+      return this.json(
+        res,
+        {
+          ok: false,
+          error: error instanceof Error ? error.message : "请求无效",
+        },
+        400,
+      );
+    }
     if (this.deps.submitRequest) {
       const request = this.deps.submitRequest(input);
-      return this.json(res, { ok: true, requestId: request.id, status: request.status }, 202);
+      return this.json(
+        res,
+        { ok: true, requestId: request.id, status: request.status },
+        202,
+      );
     }
     this.json(res, { ok: true });
-    this.deps.onMessage({ text: input.text, uploadPaths: input.uploadPaths ?? [] });
+    this.deps.onMessage({
+      text: input.text,
+      uploadPaths: input.uploadPaths ?? [],
+    });
   }
 }

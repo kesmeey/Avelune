@@ -1,0 +1,256 @@
+{
+  "date": "2026-11-18",
+  "datasetSha256": "efcae126ecb53141689059407063c3bd0e9ccf621ab26d81753e930499563785",
+  "paidRequests": 0,
+  "replay": {
+    "baseline": {
+      "dev": {
+        "traces": 4,
+        "probes": 8,
+        "currentProbes": 7,
+        "historyToolProbes": 1,
+        "supportedWithEvidence": {
+          "passed": 6,
+          "total": 7
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 6,
+          "total": 6
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 1,
+          "total": 6
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 8
+        },
+        "unknownWithAnyMemory": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "test": {
+        "traces": 9,
+        "probes": 18,
+        "currentProbes": 14,
+        "historyToolProbes": 4,
+        "supportedWithEvidence": {
+          "passed": 13,
+          "total": 13
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 13,
+          "total": 13
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 1,
+          "total": 12
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 18
+        },
+        "unknownWithAnyMemory": {
+          "passed": 3,
+          "total": 5
+        }
+      },
+      "all": {
+        "traces": 13,
+        "probes": 26,
+        "currentProbes": 21,
+        "historyToolProbes": 5,
+        "supportedWithEvidence": {
+          "passed": 19,
+          "total": 20
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 19,
+          "total": 19
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 2,
+          "total": 18
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 26
+        },
+        "unknownWithAnyMemory": {
+          "passed": 4,
+          "total": 6
+        }
+      }
+    },
+    "optimized": {
+      "dev": {
+        "traces": 4,
+        "probes": 8,
+        "currentProbes": 7,
+        "historyToolProbes": 1,
+        "supportedWithEvidence": {
+          "passed": 6,
+          "total": 7
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 6,
+          "total": 6
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 0,
+          "total": 6
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 8
+        },
+        "unknownWithAnyMemory": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "test": {
+        "traces": 9,
+        "probes": 18,
+        "currentProbes": 14,
+        "historyToolProbes": 4,
+        "supportedWithEvidence": {
+          "passed": 13,
+          "total": 13
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 13,
+          "total": 13
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 0,
+          "total": 12
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 18
+        },
+        "unknownWithAnyMemory": {
+          "passed": 3,
+          "total": 5
+        }
+      },
+      "all": {
+        "traces": 13,
+        "probes": 26,
+        "currentProbes": 21,
+        "historyToolProbes": 5,
+        "supportedWithEvidence": {
+          "passed": 19,
+          "total": 20
+        },
+        "supportedOutsideRecentHistory": {
+          "passed": 19,
+          "total": 19
+        },
+        "forbiddenEvidenceExposed": {
+          "passed": 0,
+          "total": 18
+        },
+        "scopeLeak": {
+          "passed": 0,
+          "total": 26
+        },
+        "unknownWithAnyMemory": {
+          "passed": 4,
+          "total": 6
+        }
+      }
+    }
+  },
+  "app": {
+    "baseline": {
+      "fixture": "app-pi-loopback-test-launcher",
+      "baseline": true,
+      "paidRequests": 0,
+      "localRequests": 9,
+      "probes": [
+        {
+          "values": [
+            "英语",
+            "中文"
+          ],
+          "userMessages": 1,
+          "answer": "存在冲突"
+        },
+        {
+          "values": [
+            "日语",
+            "中文"
+          ],
+          "userMessages": 4,
+          "answer": "存在冲突"
+        },
+        {
+          "values": [
+            "中文"
+          ],
+          "userMessages": 1,
+          "answer": "有效语言：中文"
+        },
+        {
+          "values": [
+            "中文"
+          ],
+          "userMessages": 5,
+          "answer": "有效语言：中文"
+        }
+      ],
+      "conflicts": 2,
+      "logSha256": "76afaf6e5d8e7072f43aabed24cee7f1897f82a669f1dcfb1adf373b11ca432e"
+    },
+    "optimized": {
+      "fixture": "app-pi-loopback-test-launcher",
+      "baseline": false,
+      "paidRequests": 0,
+      "localRequests": 9,
+      "probes": [
+        {
+          "values": [
+            "英语"
+          ],
+          "userMessages": 1,
+          "answer": "有效语言：英语"
+        },
+        {
+          "values": [
+            "日语"
+          ],
+          "userMessages": 4,
+          "answer": "有效语言：日语"
+        },
+        {
+          "values": [
+            "中文"
+          ],
+          "userMessages": 1,
+          "answer": "有效语言：中文"
+        },
+        {
+          "values": [
+            "中文"
+          ],
+          "userMessages": 5,
+          "answer": "有效语言：中文"
+        }
+      ],
+      "conflicts": 0,
+      "logSha256": "de6b063685c3b6c61297bb7960d6cb5d75e868455375e061f2f0b282a5196f86"
+    }
+  },
+  "validation": {
+    "npmTestExitCode": 0,
+    "memorySelfTestsPassed": 50,
+    "memorySelfTestsFailed": 0,
+    "serverTypecheckExitCode": 0,
+    "regressionLogSha256": "b075d411550688fb2539242dc212bd7c1391ed5b52394cadf6af2c536dd6308c",
+    "appSmokeScriptSha256": "930fcd8b2d35e7255b3e3f56b5e618ee6f4e9e9ad751dbfe3ab61b4ae1f5c710"
+  },
+  "scope": "Offline evidence replay and disposable app/Pi loopback using an explicitly substituted fixture launcher. Real-model output quality was not evaluated."
+}

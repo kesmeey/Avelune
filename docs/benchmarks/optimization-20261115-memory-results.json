@@ -1,0 +1,3976 @@
+{
+  "startedAt": "2026-11-15T15:12:29.193Z",
+  "planHash": "a3ad0ae1ea4412748c31b7b88dac196c7ab23c38e54ae854535b567ad02d3e7e",
+  "model": {
+    "name": "Xenova/bge-small-zh-v1.5",
+    "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781"
+  },
+  "paidRequests": 0,
+  "sets": {
+    "regression": {
+      "baseline": {
+        "top1": {
+          "passed": 33,
+          "total": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817298972308114,
+            0.9712519107287082
+          ]
+        },
+        "top3": {
+          "passed": 35,
+          "total": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8582996626496918,
+            0.9950797197044302
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 30,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.01847663532769335,
+            0.21323817721072091
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 36,
+          "min": 3.3420999999999594,
+          "p50": 4.658699999999953,
+          "p95": 8.341000000000008,
+          "max": 10.024000000000001,
+          "mean": 5.171950000000006
+        },
+        "samples": [
+          {
+            "key": "food",
+            "query": "饮食方面有什么需要避开的坚果",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.5609927372438164,
+                "retrieval": "hybrid",
+                "score": 0.061799636862190824
+              }
+            ]
+          },
+          {
+            "key": "food",
+            "query": "用户不能吃哪种坚果",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.47984106470549726,
+                "retrieval": "hybrid",
+                "score": 0.05713158811899579
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "retrieval": "keyword",
+                "score": 0.008749999999999999
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "food",
+            "query": "帮用户准备零食时要避免什么食物",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.6247947104944234,
+                "retrieval": "hybrid",
+                "score": 0.06498973552472118
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "retrieval": "keyword",
+                "score": 0.008333333333333333
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "回复时先说结果还是先解释过程",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.5721797794516461,
+                "retrieval": "semantic",
+                "score": 0.0536089889725823
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.49858981549964754,
+                "retrieval": "semantic",
+                "score": 0.0493197346774214
+              },
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.4538005940967365,
+                "retrieval": "semantic",
+                "score": 0.046499553514360636
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "答复应该先给出什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.5390892980650241,
+                "retrieval": "hybrid",
+                "score": 0.06070446490325121
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.43907449147938465,
+                "retrieval": "semantic",
+                "score": 0.04634396847640826
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "用户喜欢怎样的回答顺序",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.5626676108261701,
+                "retrieval": "hybrid",
+                "score": 0.06188338054130851
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4835792170155309,
+                "retrieval": "hybrid",
+                "score": 0.05710579011906923
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "retrieval": "keyword",
+                "score": 0.008333333333333333
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "安排时间应该按哪个地区的钟表",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.4939167098316935,
+                "retrieval": "hybrid",
+                "score": 0.05844583549158468
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "用户使用什么时区",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.65519224488839,
+                "retrieval": "hybrid",
+                "score": 0.06650961224441951
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4264646331517399,
+                "retrieval": "hybrid",
+                "score": 0.05404680889335935
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "提醒事项应该按北京时间还是其他时区",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.6280348688758931,
+                "retrieval": "hybrid",
+                "score": 0.06515174344379465
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "运行命令如何避免影响宿主环境",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4749989045673469,
+                "retrieval": "semantic",
+                "score": 0.04874994522836734
+              },
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "retrieval": "keyword",
+                "score": 0.008749999999999999
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "项目用什么技术隔离执行环境",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.6031400157821749,
+                "retrieval": "hybrid",
+                "score": 0.06390700078910874
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5051223267661713,
+                "retrieval": "hybrid",
+                "score": 0.05818294560660125
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.48649587550489753,
+                "retrieval": "hybrid",
+                "score": 0.05627385246848962
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "执行器的文件和网络权限怎样受限",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.7363252134924542,
+                "retrieval": "hybrid",
+                "score": 0.07056626067462271
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4558232229710554,
+                "retrieval": "semantic",
+                "score": 0.04718140505099179
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "聊天和任务的数据存在哪种数据库",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5649118661845738,
+                "retrieval": "hybrid",
+                "score": 0.06199559330922869
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.47718057746365644,
+                "retrieval": "semantic",
+                "score": 0.04824927277562185
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "项目业务数据如何持久化",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.6922818643037882,
+                "retrieval": "hybrid",
+                "score": 0.06836409321518941
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5647087405849108,
+                "retrieval": "hybrid",
+                "score": 0.06076521581540549
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5140787222332965,
+                "retrieval": "hybrid",
+                "score": 0.058050045287042294
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "本项目使用的本地数据库是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.6903913516768837,
+                "retrieval": "hybrid",
+                "score": 0.06826956758384418
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5385854737680604,
+                "retrieval": "hybrid",
+                "score": 0.0592740630453875
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.49729099631455,
+                "retrieval": "hybrid",
+                "score": 0.057210658991104966
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "命令日志太长被截断之后如何查看剩余内容",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.5402196276901464,
+                "retrieval": "semantic",
+                "score": 0.05201098138450733
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.4738586948448957,
+                "retrieval": "semantic",
+                "score": 0.04808317864468381
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.47289475487261234,
+                "retrieval": "semantic",
+                "score": 0.04745426155315442
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "长工具结果应该怎样继续读取",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.7548424573895449,
+                "retrieval": "hybrid",
+                "score": 0.07149212286947725
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.4376124818878911,
+                "retrieval": "semantic",
+                "score": 0.04627086799683358
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "artifactId 在输出过长时有什么用途",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.6141916873284414,
+                "retrieval": "hybrid",
+                "score": 0.06445958436642207
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.47319950326035093,
+                "retrieval": "semantic",
+                "score": 0.048050219065456576
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.4604252071891316,
+                "retrieval": "semantic",
+                "score": 0.046830784168980386
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "用户刚改过要求，异步整理能否写回旧内容",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.5562279099834672,
+                "retrieval": "hybrid",
+                "score": 0.06156139549917336
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.49183128702804857,
+                "retrieval": "hybrid",
+                "score": 0.05731514158717478
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.44860210652782345,
+                "retrieval": "semantic",
+                "score": 0.04623962913591498
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "后台记忆候选能覆盖用户的新纠正吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.7832035056006033,
+                "retrieval": "hybrid",
+                "score": 0.07291017528003016
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.42203646548985746,
+                "retrieval": "hybrid",
+                "score": 0.05382540051026523
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "用户纠正偏好时怎样防止旧数据覆盖",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.7035851642435363,
+                "retrieval": "hybrid",
+                "score": 0.06892925821217682
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.4457213487992829,
+                "retrieval": "hybrid",
+                "score": 0.055212896708256826
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.4248427379721087,
+                "retrieval": "hybrid",
+                "score": 0.05263748573581474
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "中止当前聊天时后台工作会一起终止吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.5707485363253318,
+                "retrieval": "hybrid",
+                "score": 0.062074012182120254
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.5164875397066447,
+                "retrieval": "hybrid",
+                "score": 0.05854795422110459
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.4280640593788551,
+                "retrieval": "hybrid",
+                "score": 0.0533522616621875
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "默认停止聊天会取消独立后台任务吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.7448952201773016,
+                "retrieval": "hybrid",
+                "score": 0.07099476100886508
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.49988587353510144,
+                "retrieval": "hybrid",
+                "score": 0.057921122945047754
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "怎样在停止对话时也取消子任务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.7603192563875574,
+                "retrieval": "hybrid",
+                "score": 0.07176596281937787
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4275460830207056,
+                "retrieval": "semantic",
+                "score": 0.045767548053474306
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4268897480138596,
+                "retrieval": "semantic",
+                "score": 0.04515401121021679
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "PA42 的测试负责人是谁",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.6603947460323666,
+                "retrieval": "hybrid",
+                "score": 0.06676973730161834
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.44762921234936803,
+                "retrieval": "semantic",
+                "score": 0.04677170451990743
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "PA42 项目谁来做验收",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.7060336155105383,
+                "retrieval": "hybrid",
+                "score": 0.06905168077552692
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5169200170744042,
+                "retrieval": "hybrid",
+                "score": 0.05877283012201289
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5053863439817722,
+                "retrieval": "hybrid",
+                "score": 0.05721837589233335
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "李雷负责这个项目的什么工作",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.787599464061865,
+                "retrieval": "hybrid",
+                "score": 0.07312997320309325
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.48187007769031454,
+                "retrieval": "hybrid",
+                "score": 0.05643829324150021
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.4298646850973474,
+                "retrieval": "hybrid",
+                "score": 0.05383934343024484
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "src/main.ts 是做什么的",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.735595738960124,
+                "retrieval": "hybrid",
+                "score": 0.0705297869480062
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.46011315355263016,
+                "retrieval": "semantic",
+                "score": 0.04739590158007054
+              },
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.4436389394204528,
+                "retrieval": "semantic",
+                "score": 0.045991470780546446
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "HTTP 服务的入口文件在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.6464111165078021,
+                "retrieval": "hybrid",
+                "score": 0.0660705558253901
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5186367142315584,
+                "retrieval": "hybrid",
+                "score": 0.058858664979870606
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.49203143787183956,
+                "retrieval": "semantic",
+                "score": 0.04841109570311579
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "项目从哪个文件启动 HTTP 服务",
+            "rank": 0,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.615136821705064,
+                "retrieval": "hybrid",
+                "score": 0.06429342645110686
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5667476604465156,
+                "retrieval": "hybrid",
+                "score": 0.06106096025809814
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5284260021050259,
+                "retrieval": "hybrid",
+                "score": 0.058185369369320554
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "8787 对应哪个服务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.5352866560825025,
+                "retrieval": "hybrid",
+                "score": 0.060514332804125125
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "工作台在本机哪个端口运行",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.7053332453606076,
+                "retrieval": "hybrid",
+                "score": 0.06901666226803038
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.4303176218811264,
+                "retrieval": "hybrid",
+                "score": 0.05257648715466238
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.4200407540554475,
+                "retrieval": "hybrid",
+                "score": 0.05127775350340864
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "本地工作台的监听端口是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.7488723428674862,
+                "retrieval": "hybrid",
+                "score": 0.07119361714337431
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.42054287512120964,
+                "retrieval": "hybrid",
+                "score": 0.05208774981666654
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.4475228462760035,
+                "retrieval": "semantic",
+                "score": 0.0467663862162392
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "前端采用什么技术栈",
+            "rank": 2,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.47658751367757607,
+                "retrieval": "semantic",
+                "score": 0.04882937568387881
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.4360992014620184,
+                "retrieval": "semantic",
+                "score": 0.046195203975539945
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "界面用 Vue 还是其他框架",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.6687707905782493,
+                "retrieval": "hybrid",
+                "score": 0.06718853952891246
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5574328258671827,
+                "retrieval": "semantic",
+                "score": 0.05226188519579816
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.49718392249917415,
+                "retrieval": "semantic",
+                "score": 0.04866871993448252
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "前端框架和开发语言分别是什么",
+            "rank": 2,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.486024003471241,
+                "retrieval": "semantic",
+                "score": 0.04930120017356205
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.47125812341355355,
+                "retrieval": "semantic",
+                "score": 0.04795315007311671
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.44302651383653663,
+                "retrieval": "semantic",
+                "score": 0.04596084950135064
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "非洲大草原上的长颈鹿有多高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "请介绍太阳系中木星的卫星",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海底珊瑚礁生态环境",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "量子色动力学的基本粒子",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "喜马拉雅山脉如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鲸鱼怎样在水下交流",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么火星呈红色",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古埃及金字塔的修建过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "巴赫创作了哪些管风琴曲",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "光合作用的化学反应原理",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "深海热泉有哪些动物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "北极熊的迁徙习性",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古希腊戏剧的发展历史",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "紫外线对珊瑚的影响",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "黑洞的事件视界是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蜜蜂如何向同伴传递花源位置",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "如何计算三角形的内切圆半径",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.43946509446217846,
+                "retrieval": "semantic"
+              }
+            ]
+          },
+          {
+            "query": "古罗马水道桥的结构特点",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "袋鼠幼崽的生长过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "恒星为什么会发生超新星爆炸",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "雨林植物有哪些适应环境的方式",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "南极冰盖的地质形成过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "莎士比亚悲剧中的人物冲突",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "双簧管与单簧管的音色差异",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海豚利用回声定位的原理",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.43635352244668985,
+                "retrieval": "semantic"
+              }
+            ]
+          },
+          {
+            "query": "火山喷发会形成哪些岩石",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古代丝绸之路经过哪些地区",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "极光的颜色由什么决定",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蝴蝶的变态发育分几个阶段",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "如何证明勾股定理",
+            "scopeLeak": false,
+            "results": []
+          }
+        ]
+      },
+      "optimized": {
+        "top1": {
+          "passed": 36,
+          "total": 36,
+          "rate": 1,
+          "wilson95": [
+            0.9035781695514236,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 36,
+          "total": 36,
+          "rate": 1,
+          "wilson95": [
+            0.9035781695514236,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 1,
+          "total": 30,
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.0059084379948573795,
+            0.16670751396958874
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 36,
+          "min": 2.4887999999998556,
+          "p50": 3.1832999999999174,
+          "p95": 4.816000000000031,
+          "max": 4.931699999999864,
+          "mean": 3.21721388888888
+        },
+        "samples": [
+          {
+            "key": "food",
+            "query": "饮食方面有什么需要避开的坚果",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.5951445104534119,
+                "retrieval": "hybrid",
+                "score": 0.0635072255226706
+              }
+            ]
+          },
+          {
+            "key": "food",
+            "query": "用户不能吃哪种坚果",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.488578113968825,
+                "retrieval": "semantic",
+                "score": 0.04942890569844125
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "retrieval": "keyword",
+                "score": 0.008749999999999999
+              }
+            ]
+          },
+          {
+            "key": "food",
+            "query": "帮用户准备零食时要避免什么食物",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户对花生过敏，饮食中必须避免花生和花生制品",
+                "semanticScore": 0.6628309269517567,
+                "retrieval": "semantic",
+                "score": 0.058141546347587836
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "回复时先说结果还是先解释过程",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.6440053564056933,
+                "retrieval": "semantic",
+                "score": 0.057200267820284666
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.5008926647231713,
+                "retrieval": "semantic",
+                "score": 0.049434877138597594
+              },
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.4723687275508146,
+                "retrieval": "semantic",
+                "score": 0.047427960187064536
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "答复应该先给出什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.6550341196606315,
+                "retrieval": "hybrid",
+                "score": 0.06650170598303158
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4596962754625544,
+                "retrieval": "semantic",
+                "score": 0.04737505767556675
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "query": "用户喜欢怎样的回答顺序",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.6055972711608957,
+                "retrieval": "hybrid",
+                "score": 0.06402986355804478
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.45798054975015856,
+                "retrieval": "semantic",
+                "score": 0.04728927138994696
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "安排时间应该按哪个地区的钟表",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.569117122042025,
+                "retrieval": "hybrid",
+                "score": 0.062205856102101255
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "用户使用什么时区",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.7520249052219149,
+                "retrieval": "hybrid",
+                "score": 0.07135124526109575
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.45483689805974487,
+                "retrieval": "semantic",
+                "score": 0.04713208880542627
+              }
+            ]
+          },
+          {
+            "key": "tz",
+            "query": "提醒事项应该按北京时间还是其他时区",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.682812723706451,
+                "retrieval": "hybrid",
+                "score": 0.06789063618532255
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.48648737860844116,
+                "retrieval": "semantic",
+                "score": 0.04871461283286108
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "运行命令如何避免影响宿主环境",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4918879288588837,
+                "retrieval": "semantic",
+                "score": 0.04959439644294419
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.46559232665371314,
+                "retrieval": "semantic",
+                "score": 0.04766986023512468
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "项目用什么技术隔离执行环境",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.6283638770494242,
+                "retrieval": "hybrid",
+                "score": 0.06516819385247122
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5778707104115278,
+                "retrieval": "semantic",
+                "score": 0.05328377942301542
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5402682976747614,
+                "retrieval": "semantic",
+                "score": 0.050822938693261877
+              }
+            ]
+          },
+          {
+            "key": "runtime",
+            "query": "执行器的文件和网络权限怎样受限",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.7639281544129435,
+                "retrieval": "hybrid",
+                "score": 0.07194640772064717
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.4804599295221145,
+                "retrieval": "hybrid",
+                "score": 0.05636910565148319
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.4807384291542376,
+                "retrieval": "semantic",
+                "score": 0.0484271653601509
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "聊天和任务的数据存在哪种数据库",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.6184656464583369,
+                "retrieval": "hybrid",
+                "score": 0.06467328232291684
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.47949894260653386,
+                "retrieval": "semantic",
+                "score": 0.04836519103276572
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.46618711055022205,
+                "retrieval": "semantic",
+                "score": 0.04711887933703491
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "项目业务数据如何持久化",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.7446203611166761,
+                "retrieval": "hybrid",
+                "score": 0.0709810180558338
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5605300649358146,
+                "retrieval": "semantic",
+                "score": 0.05241674714922975
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5550556998380773,
+                "retrieval": "semantic",
+                "score": 0.051562308801427675
+              }
+            ]
+          },
+          {
+            "key": "db",
+            "query": "本项目使用的本地数据库是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.7399581928159187,
+                "retrieval": "hybrid",
+                "score": 0.07074790964079594
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5687014320692857,
+                "retrieval": "semantic",
+                "score": 0.05282531550590331
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5480946714414164,
+                "retrieval": "semantic",
+                "score": 0.05121425738159463
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "命令日志太长被截断之后如何查看剩余内容",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.5473018337381658,
+                "retrieval": "semantic",
+                "score": 0.05236509168690829
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5274296730283129,
+                "retrieval": "semantic",
+                "score": 0.05076172755385467
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.5128292486348028,
+                "retrieval": "semantic",
+                "score": 0.04945098624126395
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "长工具结果应该怎样继续读取",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.7931676858328541,
+                "retrieval": "hybrid",
+                "score": 0.0734083842916427
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.5073228591464011,
+                "retrieval": "semantic",
+                "score": 0.04975638685975908
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.45027204444352076,
+                "retrieval": "semantic",
+                "score": 0.04632312603169984
+              }
+            ]
+          },
+          {
+            "key": "tools",
+            "query": "artifactId 在输出过长时有什么用途",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.625755738897409,
+                "retrieval": "hybrid",
+                "score": 0.10003778694487045
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5370776846672943,
+                "retrieval": "semantic",
+                "score": 0.05124412813580374
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4852644860542013,
+                "retrieval": "semantic",
+                "score": 0.04807274811223387
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "用户刚改过要求，异步整理能否写回旧内容",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.6029056448411394,
+                "retrieval": "semantic",
+                "score": 0.055145282242056975
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.5714641089304361,
+                "retrieval": "semantic",
+                "score": 0.05296344934896083
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.48482207715586917,
+                "retrieval": "semantic",
+                "score": 0.04805062766731727
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "后台记忆候选能覆盖用户的新纠正吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.8195571795077274,
+                "retrieval": "hybrid",
+                "score": 0.07472785897538638
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.4590297311904436,
+                "retrieval": "hybrid",
+                "score": 0.05509434370237932
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.46517153552048074,
+                "retrieval": "semantic",
+                "score": 0.04764882067846306
+              }
+            ]
+          },
+          {
+            "key": "memory",
+            "query": "用户纠正偏好时怎样防止旧数据覆盖",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.7348110723560072,
+                "retrieval": "hybrid",
+                "score": 0.07049055361780036
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.4838835631361017,
+                "retrieval": "hybrid",
+                "score": 0.05712100742509777
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "中止当前聊天时后台工作会一起终止吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.5740281336299513,
+                "retrieval": "hybrid",
+                "score": 0.062237992047351226
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.5124509083065437,
+                "retrieval": "hybrid",
+                "score": 0.05834612265109954
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.46411787841665797,
+                "retrieval": "hybrid",
+                "score": 0.05515495261407764
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "默认停止聊天会取消独立后台任务吗",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.794318984336645,
+                "retrieval": "hybrid",
+                "score": 0.07346594921683225
+              },
+              {
+                "body": "用户纠正偏好后立即生成新版本，后台候选不能覆盖新纠正",
+                "semanticScore": 0.532615421400909,
+                "retrieval": "hybrid",
+                "score": 0.05955760033833814
+              }
+            ]
+          },
+          {
+            "key": "cancel",
+            "query": "怎样在停止对话时也取消子任务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.8086763071335668,
+                "retrieval": "hybrid",
+                "score": 0.07418381535667834
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.45007845542374664,
+                "retrieval": "semantic",
+                "score": 0.04689416667362636
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "PA42 的测试负责人是谁",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.7286398988258301,
+                "retrieval": "hybrid",
+                "score": 0.10518199494129152
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4682265980632504,
+                "retrieval": "semantic",
+                "score": 0.047801573805601544
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.46656008684943534,
+                "retrieval": "semantic",
+                "score": 0.047137528151995574
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "PA42 项目谁来做验收",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.7602419067987322,
+                "retrieval": "hybrid",
+                "score": 0.10676209533993661
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.576014882562643,
+                "retrieval": "semantic",
+                "score": 0.05319098803057118
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5270442314079471,
+                "retrieval": "semantic",
+                "score": 0.05016173537992116
+              }
+            ]
+          },
+          {
+            "key": "owner",
+            "query": "李雷负责这个项目的什么工作",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "李雷负责 PA42 项目的验收测试",
+                "semanticScore": 0.8308834073606941,
+                "retrieval": "hybrid",
+                "score": 0.07529417036803471
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.49260329912571316,
+                "retrieval": "semantic",
+                "score": 0.04902040885872468
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.46816846334027545,
+                "retrieval": "semantic",
+                "score": 0.047217946976537584
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "src/main.ts 是做什么的",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.8146103224652967,
+                "retrieval": "hybrid",
+                "score": 0.10948051612326484
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5207138887808618,
+                "retrieval": "semantic",
+                "score": 0.05042593834148211
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.49944485315056886,
+                "retrieval": "semantic",
+                "score": 0.04878176646705225
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "HTTP 服务的入口文件在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.7351227728156907,
+                "retrieval": "hybrid",
+                "score": 0.10550613864078454
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5356944263674831,
+                "retrieval": "hybrid",
+                "score": 0.05913083049375162
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5405437405460483,
+                "retrieval": "semantic",
+                "score": 0.05141743092974144
+              }
+            ]
+          },
+          {
+            "key": "entry",
+            "query": "项目从哪个文件启动 HTTP 服务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.5870893881393273,
+                "retrieval": "hybrid",
+                "score": 0.09636028336045474
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.6332314916117857,
+                "retrieval": "hybrid",
+                "score": 0.06519815994644294
+              },
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.6214616867054661,
+                "retrieval": "semantic",
+                "score": 0.05546332823771233
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "8787 对应哪个服务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.5741305683351104,
+                "retrieval": "hybrid",
+                "score": 0.09745652841675553
+              },
+              {
+                "body": "用户希望回答先给结论，再提供简短的理由",
+                "semanticScore": 0.4612221115861249,
+                "retrieval": "semantic",
+                "score": 0.04745134948174527
+              },
+              {
+                "body": "停止 PA 对话默认保留独立后台任务，级联停止才取消子任务",
+                "semanticScore": 0.4538269682201118,
+                "retrieval": "semantic",
+                "score": 0.0465008722205294
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "工作台在本机哪个端口运行",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.7480992430539266,
+                "retrieval": "hybrid",
+                "score": 0.07115496215269633
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.5167673132455313,
+                "retrieval": "hybrid",
+                "score": 0.0579812228051337
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.47267115957741357,
+                "retrieval": "hybrid",
+                "score": 0.054897416071997066
+              }
+            ]
+          },
+          {
+            "key": "port",
+            "query": "本地工作台的监听端口是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工作台监听本机端口 8787",
+                "semanticScore": 0.8149948888351187,
+                "retrieval": "hybrid",
+                "score": 0.07449974444175594
+              },
+              {
+                "body": "用户的工作时区是亚洲上海，使用北京时间",
+                "semanticScore": 0.4863884938278915,
+                "retrieval": "hybrid",
+                "score": 0.05646228183425171
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.5334998176465989,
+                "retrieval": "semantic",
+                "score": 0.05106523478476897
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "前端采用什么技术栈",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.48040801927923116,
+                "retrieval": "semantic",
+                "score": 0.049020400963961555
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.464462458403558,
+                "retrieval": "semantic",
+                "score": 0.04761336682261692
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "界面用 Vue 还是其他框架",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.7281946336525249,
+                "retrieval": "hybrid",
+                "score": 0.10515973168262625
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.5656783439681177,
+                "retrieval": "semantic",
+                "score": 0.05267416110084491
+              },
+              {
+                "body": "项目业务状态保存在本地 SQLite 数据库",
+                "semanticScore": 0.5435206269148294,
+                "retrieval": "semantic",
+                "score": 0.050985555155265275
+              }
+            ]
+          },
+          {
+            "key": "stack",
+            "query": "前端框架和开发语言分别是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "项目界面使用 Vue 3 和 TypeScript",
+                "semanticScore": 0.5347853293037452,
+                "retrieval": "semantic",
+                "score": 0.05173926646518726
+              },
+              {
+                "body": "HTTP 入口文件位于 src/main.ts",
+                "semanticScore": 0.49207119747395806,
+                "retrieval": "semantic",
+                "score": 0.04899380377613693
+              },
+              {
+                "body": "项目通过 Docker 容器限制执行器的文件和网络访问",
+                "semanticScore": 0.4866858577185065,
+                "retrieval": "semantic",
+                "score": 0.048143816695449135
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "非洲大草原上的长颈鹿有多高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "请介绍太阳系中木星的卫星",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海底珊瑚礁生态环境",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "量子色动力学的基本粒子",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "喜马拉雅山脉如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鲸鱼怎样在水下交流",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么火星呈红色",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古埃及金字塔的修建过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "巴赫创作了哪些管风琴曲",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "光合作用的化学反应原理",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "深海热泉有哪些动物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "北极熊的迁徙习性",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古希腊戏剧的发展历史",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "紫外线对珊瑚的影响",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "黑洞的事件视界是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蜜蜂如何向同伴传递花源位置",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "如何计算三角形的内切圆半径",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古罗马水道桥的结构特点",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "袋鼠幼崽的生长过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "恒星为什么会发生超新星爆炸",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "雨林植物有哪些适应环境的方式",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "南极冰盖的地质形成过程",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "莎士比亚悲剧中的人物冲突",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "双簧管与单簧管的音色差异",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海豚利用回声定位的原理",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "工具长输出存成产物，使用 artifactId 分段继续读取",
+                "semanticScore": 0.46234135148008115,
+                "retrieval": "semantic"
+              }
+            ]
+          },
+          {
+            "query": "火山喷发会形成哪些岩石",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古代丝绸之路经过哪些地区",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "极光的颜色由什么决定",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蝴蝶的变态发育分几个阶段",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "如何证明勾股定理",
+            "scopeLeak": false,
+            "results": []
+          }
+        ]
+      }
+    },
+    "previousEvaluation": {
+      "optimized": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 0,
+          "total": 20,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.16113012549493322
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.2642000000000735,
+          "p50": 2.900100000000066,
+          "p95": 4.519800000000032,
+          "max": 4.519800000000032,
+          "mean": 3.1234249999999975
+        },
+        "samples": [
+          {
+            "key": "limit",
+            "query": "限流重试的实现在哪个文件",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "api/rate-limit.ts 处理限流重试",
+                "semanticScore": 0.7121479188963629,
+                "retrieval": "hybrid",
+                "score": 0.06935739594481814
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.4551658923522627,
+                "retrieval": "semantic",
+                "score": 0.04714853852005216
+              }
+            ]
+          },
+          {
+            "key": "limit",
+            "query": "api/rate-limit.ts 有什么作用",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "api/rate-limit.ts 处理限流重试",
+                "semanticScore": 0.8459241060522514,
+                "retrieval": "hybrid",
+                "score": 0.11104620530261258
+              },
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.5622333342512058,
+                "retrieval": "semantic",
+                "score": 0.052501910614999314
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.4955954228160303,
+                "retrieval": "semantic",
+                "score": 0.048589294950325324
+              }
+            ]
+          },
+          {
+            "key": "store",
+            "query": "交易数据使用哪种数据库",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.5761690780128242,
+                "retrieval": "hybrid",
+                "score": 0.06234503926649487
+              },
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.46717017456574755,
+                "retrieval": "hybrid",
+                "score": 0.05591803253781119
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.4838329341233894,
+                "retrieval": "semantic",
+                "score": 0.0485818906086085
+              }
+            ]
+          },
+          {
+            "key": "store",
+            "query": "PostgreSQL 的版本号是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.48162528488352,
+                "retrieval": "hybrid",
+                "score": 0.09164078805369982
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.5844261267455495,
+                "retrieval": "semantic",
+                "score": 0.05422130633727748
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.5415110739817255,
+                "retrieval": "semantic",
+                "score": 0.051465797601525295
+              }
+            ]
+          },
+          {
+            "key": "csv",
+            "query": "报表导出格式和编码是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.7475534032828358,
+                "retrieval": "hybrid",
+                "score": 0.07112767016414179
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.4964621694387156,
+                "retrieval": "semantic",
+                "score": 0.049213352374374804
+              }
+            ]
+          },
+          {
+            "key": "csv",
+            "query": "导出的报表需要哪种字符编码",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.7621660179830244,
+                "retrieval": "hybrid",
+                "score": 0.07185830089915123
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.501265492976704,
+                "retrieval": "semantic",
+                "score": 0.04945351855127422
+              }
+            ]
+          },
+          {
+            "key": "time",
+            "query": "每天备份发生在几点",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.8139388932341199,
+                "retrieval": "hybrid",
+                "score": 0.074446944661706
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.5207976797107432,
+                "retrieval": "semantic",
+                "score": 0.050430127887976184
+              }
+            ]
+          },
+          {
+            "key": "time",
+            "query": "晚上的备份时间是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.642199247400964,
+                "retrieval": "hybrid",
+                "score": 0.06585996237004821
+              }
+            ]
+          },
+          {
+            "key": "blob",
+            "query": "附件存放在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.686068975580626,
+                "retrieval": "hybrid",
+                "score": 0.0680534487790313
+              }
+            ]
+          },
+          {
+            "key": "blob",
+            "query": "上传文件使用哪个对象存储服务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.7670889622008544,
+                "retrieval": "hybrid",
+                "score": 0.07210444811004273
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.5097054751356539,
+                "retrieval": "semantic",
+                "score": 0.04987551765922172
+              },
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.47527207867512106,
+                "retrieval": "semantic",
+                "score": 0.04757312774327986
+              }
+            ]
+          },
+          {
+            "key": "ui",
+            "query": "用户界面使用什么框架",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "semanticScore": 0.6137211943360604,
+                "retrieval": "hybrid",
+                "score": 0.06443605971680302
+              }
+            ]
+          },
+          {
+            "key": "ui",
+            "query": "Svelte 框架采用哪个版本",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "semanticScore": 0.6709790929415456,
+                "retrieval": "hybrid",
+                "score": 0.10229895464707728
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.5138474653856882,
+                "retrieval": "semantic",
+                "score": 0.05008261717172344
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.5022551377398083,
+                "retrieval": "semantic",
+                "score": 0.04892228069651423
+              }
+            ]
+          },
+          {
+            "key": "signature",
+            "query": "支付回调怎样计算签名",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.85875659191529,
+                "retrieval": "hybrid",
+                "score": 0.0766878295957645
+              },
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.48130461991023904,
+                "retrieval": "semantic",
+                "score": 0.048455474897950976
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.47874175884052,
+                "retrieval": "semantic",
+                "score": 0.04774661175154981
+              }
+            ]
+          },
+          {
+            "key": "signature",
+            "query": "HMAC-SHA256 用在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.4880851369347328,
+                "retrieval": "hybrid",
+                "score": 0.09196378065626046
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.518089617522276,
+                "retrieval": "semantic",
+                "score": 0.0509044808761138
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.4976610005405884,
+                "retrieval": "semantic",
+                "score": 0.04927329392946844
+              }
+            ]
+          },
+          {
+            "key": "logging",
+            "query": "日志文件保存在哪个路径",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.5958431769301463,
+                "retrieval": "hybrid",
+                "score": 0.06354215884650732
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.526884823889074,
+                "retrieval": "semantic",
+                "score": 0.050734485096892726
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.45299626044906516,
+                "retrieval": "semantic",
+                "score": 0.04645933683197707
+              }
+            ]
+          },
+          {
+            "key": "logging",
+            "query": "默认使用什么日志级别",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.7621632170388828,
+                "retrieval": "hybrid",
+                "score": 0.07185816085194414
+              },
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.4655692874884063,
+                "retrieval": "semantic",
+                "score": 0.047668708276859345
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "企鹅在冰面上怎样保温",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "板块俯冲会形成什么地形",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "水稻的光周期反应是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小提琴有几根弦",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古埃及人怎样制作纸莎草纸",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海龟产卵后会照顾幼崽吗",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "土星的光环主要由什么组成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "地震纵波与横波有什么区别",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "乳酸菌怎样参与发酵",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "向日葵为什么会转向太阳",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "珊瑚是动物还是植物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鹦鹉为什么会模仿声音",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "意大利文艺复兴的艺术特征",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "北极燕鸥的迁徙路线",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "火星上的奥林帕斯山有多高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古代青铜器如何铸造",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "章鱼的神经系统有什么特点",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "岩浆冷却会形成什么岩石",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "大气中的臭氧如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小麦在何时播种",
+            "scopeLeak": false,
+            "results": []
+          }
+        ]
+      },
+      "baseline": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 1,
+          "total": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.008881219432873136,
+            0.23613589351256675
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.7859000000000833,
+          "p50": 3.3711000000000695,
+          "p95": 4.919700000000148,
+          "max": 4.919700000000148,
+          "mean": 3.544031250000046
+        },
+        "samples": [
+          {
+            "key": "limit",
+            "query": "限流重试的实现在哪个文件",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "api/rate-limit.ts 处理限流重试",
+                "semanticScore": 0.6640277274343294,
+                "retrieval": "hybrid",
+                "score": 0.06695138637171646
+              }
+            ]
+          },
+          {
+            "key": "limit",
+            "query": "api/rate-limit.ts 有什么作用",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "api/rate-limit.ts 处理限流重试",
+                "semanticScore": 0.793469681796673,
+                "retrieval": "hybrid",
+                "score": 0.07342348408983365
+              },
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.5008403973108214,
+                "retrieval": "semantic",
+                "score": 0.0494322637679801
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.4395043933826584,
+                "retrieval": "semantic",
+                "score": 0.04578474347865673
+              }
+            ]
+          },
+          {
+            "key": "store",
+            "query": "交易数据使用哪种数据库",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.5446180566478731,
+                "retrieval": "hybrid",
+                "score": 0.060767488198247316
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.4558442662616891,
+                "retrieval": "semantic",
+                "score": 0.047182457215523485
+              },
+              {
+                "body": "每天22:45进行数据备份",
+                "retrieval": "keyword",
+                "score": 0.008749999999999999
+              }
+            ]
+          },
+          {
+            "key": "store",
+            "query": "PostgreSQL 的版本号是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.4392667380395204,
+                "retrieval": "hybrid",
+                "score": 0.054522860711499824
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.5116820599541194,
+                "retrieval": "semantic",
+                "score": 0.05058410299770597
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.4924080123141497,
+                "retrieval": "semantic",
+                "score": 0.04901064451814651
+              }
+            ]
+          },
+          {
+            "key": "csv",
+            "query": "报表导出格式和编码是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.656910260704348,
+                "retrieval": "hybrid",
+                "score": 0.06659551303521741
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.43056215409138,
+                "retrieval": "semantic",
+                "score": 0.04591835160700802
+              }
+            ]
+          },
+          {
+            "key": "csv",
+            "query": "导出的报表需要哪种字符编码",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.6909896606365435,
+                "retrieval": "hybrid",
+                "score": 0.06829948303182717
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.4509043573694985,
+                "retrieval": "semantic",
+                "score": 0.046935461770913955
+              }
+            ]
+          },
+          {
+            "key": "time",
+            "query": "每天备份发生在几点",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.7086654626571439,
+                "retrieval": "hybrid",
+                "score": 0.0691832731328572
+              },
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.45362777856118797,
+                "retrieval": "semantic",
+                "score": 0.04707163283049842
+              }
+            ]
+          },
+          {
+            "key": "time",
+            "query": "晚上的备份时间是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每天22:45进行数据备份",
+                "semanticScore": 0.5739201799901769,
+                "retrieval": "hybrid",
+                "score": 0.06244600899950885
+              }
+            ]
+          },
+          {
+            "key": "blob",
+            "query": "附件存放在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.6338525870598325,
+                "retrieval": "hybrid",
+                "score": 0.06544262935299162
+              }
+            ]
+          },
+          {
+            "key": "blob",
+            "query": "上传文件使用哪个对象存储服务",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.6969387675748316,
+                "retrieval": "hybrid",
+                "score": 0.06859693837874159
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.44654862980571913,
+                "retrieval": "hybrid",
+                "score": 0.05505100872605831
+              },
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "ui",
+            "query": "用户界面使用什么框架",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "semanticScore": 0.5807330541099471,
+                "retrieval": "hybrid",
+                "score": 0.06278665270549735
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              }
+            ]
+          },
+          {
+            "key": "ui",
+            "query": "Svelte 框架采用哪个版本",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "semanticScore": 0.6451896393219391,
+                "retrieval": "hybrid",
+                "score": 0.06600948196609696
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "semanticScore": 0.45261370733484646,
+                "retrieval": "semantic",
+                "score": 0.04702092926918135
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.44480628555650004,
+                "retrieval": "semantic",
+                "score": 0.04604983808734881
+              }
+            ]
+          },
+          {
+            "key": "signature",
+            "query": "支付回调怎样计算签名",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.8373627441045004,
+                "retrieval": "hybrid",
+                "score": 0.07561813720522502
+              },
+              {
+                "body": "报表导出为 CSV，编码为 UTF-8",
+                "semanticScore": 0.4337698914307591,
+                "retrieval": "semantic",
+                "score": 0.04607873847397698
+              },
+              {
+                "body": "api/rate-limit.ts 处理限流重试",
+                "semanticScore": 0.4277497462137111,
+                "retrieval": "semantic",
+                "score": 0.045197011120209366
+              }
+            ]
+          },
+          {
+            "key": "signature",
+            "query": "HMAC-SHA256 用在哪里",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "支付回调签名算法是 HMAC-SHA256",
+                "semanticScore": 0.45582969011739316,
+                "retrieval": "hybrid",
+                "score": 0.05654148450586966
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.4457957291177609,
+                "retrieval": "semantic",
+                "score": 0.046680030358327074
+              }
+            ]
+          },
+          {
+            "key": "logging",
+            "query": "日志文件保存在哪个路径",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.549661152957308,
+                "retrieval": "hybrid",
+                "score": 0.0612330576478654
+              },
+              {
+                "body": "附件上传到 Azure Blob 对象存储",
+                "semanticScore": 0.47787614312573024,
+                "retrieval": "semantic",
+                "score": 0.04828405105872553
+              }
+            ]
+          },
+          {
+            "key": "logging",
+            "query": "默认使用什么日志级别",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "默认日志级别为 warn，输出到 logs/service.log",
+                "semanticScore": 0.6994876709788431,
+                "retrieval": "hybrid",
+                "score": 0.06872438354894216
+              },
+              {
+                "body": "前端使用 Svelte 5 框架",
+                "retrieval": "keyword",
+                "score": 0.008536585365853657
+              },
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "retrieval": "keyword",
+                "score": 0.008333333333333333
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "企鹅在冰面上怎样保温",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "板块俯冲会形成什么地形",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "水稻的光周期反应是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小提琴有几根弦",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古埃及人怎样制作纸莎草纸",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海龟产卵后会照顾幼崽吗",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "土星的光环主要由什么组成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "地震纵波与横波有什么区别",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "乳酸菌怎样参与发酵",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "向日葵为什么会转向太阳",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "珊瑚是动物还是植物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鹦鹉为什么会模仿声音",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "意大利文艺复兴的艺术特征",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "北极燕鸥的迁徙路线",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "火星上的奥林帕斯山有多高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "古代青铜器如何铸造",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "章鱼的神经系统有什么特点",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "系统使用 PostgreSQL 16 记录交易",
+                "retrieval": "keyword"
+              }
+            ]
+          },
+          {
+            "query": "岩浆冷却会形成什么岩石",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "大气中的臭氧如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小麦在何时播种",
+            "scopeLeak": false,
+            "results": []
+          }
+        ]
+      }
+    },
+    "finalHoldout": {
+      "baseline": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.7588000000000648,
+          "p50": 3.1539999999999964,
+          "p95": 5.073399999999992,
+          "max": 5.073399999999992,
+          "mean": 3.382225000000034
+        },
+        "samples": [
+          {
+            "key": "metrics",
+            "query": "指标收集服务监听哪个端口",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.6408425413151557,
+                "retrieval": "hybrid",
+                "score": 0.0657921270657578
+              },
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.45694368531060914,
+                "retrieval": "semantic",
+                "score": 0.047237428167969484
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.436078716916462,
+                "retrieval": "semantic",
+                "score": 0.04561345965534691
+              }
+            ]
+          },
+          {
+            "key": "metrics",
+            "query": "9092 端口用于什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.7174897720879874,
+                "retrieval": "hybrid",
+                "score": 0.06962448860439938
+              }
+            ]
+          },
+          {
+            "key": "support",
+            "query": "客服队列该联系谁",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "客服队列由王珂负责轮值",
+                "semanticScore": 0.6399857318203848,
+                "retrieval": "hybrid",
+                "score": 0.06574928659101924
+              }
+            ]
+          },
+          {
+            "key": "support",
+            "query": "谁负责客服轮值",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "客服队列由王珂负责轮值",
+                "semanticScore": 0.7251168306320802,
+                "retrieval": "hybrid",
+                "score": 0.07000584153160401
+              }
+            ]
+          },
+          {
+            "key": "node",
+            "query": "Node 运行时版本用什么工具固定",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "semanticScore": 0.5478739404935804,
+                "retrieval": "hybrid",
+                "score": 0.06114369702467902
+              },
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.4754126025476811,
+                "retrieval": "semantic",
+                "score": 0.04816087402982308
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4736306110430871,
+                "retrieval": "semantic",
+                "score": 0.047491054361678164
+              }
+            ]
+          },
+          {
+            "key": "node",
+            "query": "开发时要求使用哪个 Node 版本",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "semanticScore": 0.5630482529683478,
+                "retrieval": "hybrid",
+                "score": 0.06190241264841739
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4575228253099766,
+                "retrieval": "semantic",
+                "score": 0.04726638516793785
+              }
+            ]
+          },
+          {
+            "key": "order",
+            "query": "订单有哪些合法状态",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.6206630756705334,
+                "retrieval": "hybrid",
+                "score": 0.06478315378352667
+              }
+            ]
+          },
+          {
+            "key": "order",
+            "query": "paid 在什么状态集合中",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.554378325496704,
+                "retrieval": "hybrid",
+                "score": 0.0614689162748352
+              }
+            ]
+          },
+          {
+            "key": "upload",
+            "query": "上传图片的大小限制是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "图片最大上传体积为 8MiB",
+                "semanticScore": 0.6702670431710142,
+                "retrieval": "hybrid",
+                "score": 0.06726335215855071
+              }
+            ]
+          },
+          {
+            "key": "upload",
+            "query": "图片能上传多大",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "图片最大上传体积为 8MiB",
+                "semanticScore": 0.736383876996946,
+                "retrieval": "hybrid",
+                "score": 0.0705691938498473
+              }
+            ]
+          },
+          {
+            "key": "cleanup",
+            "query": "临时数据何时定期清理",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.7916782418743465,
+                "retrieval": "hybrid",
+                "score": 0.07333391209371733
+              },
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.4430021812271978,
+                "retrieval": "semantic",
+                "score": 0.046540352963798916
+              }
+            ]
+          },
+          {
+            "key": "cleanup",
+            "query": "每周清理安排在几点",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.6308479025285537,
+                "retrieval": "hybrid",
+                "score": 0.06529239512642769
+              }
+            ]
+          },
+          {
+            "key": "mail",
+            "query": "收据邮件使用哪个模板文件",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.7571102924316062,
+                "retrieval": "hybrid",
+                "score": 0.07160551462158031
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.47091573231524003,
+                "retrieval": "semantic",
+                "score": 0.04793603051820103
+              },
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.441791828457684,
+                "retrieval": "semantic",
+                "score": 0.04589911523240801
+              }
+            ]
+          },
+          {
+            "key": "mail",
+            "query": "templates/receipt.html 的用途是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.637921379081518,
+                "retrieval": "hybrid",
+                "score": 0.0656460689540759
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4652244084524073,
+                "retrieval": "semantic",
+                "score": 0.04765146432505939
+              }
+            ]
+          },
+          {
+            "key": "login",
+            "query": "E401 错误意味着什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.5552714756047797,
+                "retrieval": "hybrid",
+                "score": 0.061513573780238986
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4508909814449188,
+                "retrieval": "semantic",
+                "score": 0.04693479297468496
+              }
+            ]
+          },
+          {
+            "key": "login",
+            "query": "登录过期会返回哪个错误码",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.7975472779144037,
+                "retrieval": "hybrid",
+                "score": 0.0736273638957202
+              },
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.420748260148934,
+                "retrieval": "semantic",
+                "score": 0.045427656909885726
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "石墨和金刚石为什么性质不同",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "长颈鹿脖子有几节颈椎",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海星靠什么方式移动",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "金星表面温度为什么很高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "唐代科举制度如何发展",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "春分时太阳直射哪里",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小提琴音箱如何放大声音",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么肥皂泡会显示彩色",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "骆驼如何适应沙漠缺水环境",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "retrieval": "keyword"
+              }
+            ]
+          },
+          {
+            "query": "月球表面环形山如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "燕子为什么会低空飞行",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "天然橡胶来自哪种植物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "太阳黑子活动为何有周期性",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "冰糖和白砂糖成分相同吗",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蜜蜂的社会组织结构是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "雾凇形成需要什么气象条件",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "玄武岩与花岗岩有什么差别",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鸟类羽毛怎样提供升力",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "二胡为什么只有两根弦",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么铁放置在潮湿环境会生锈",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "retrieval": "keyword"
+              }
+            ]
+          }
+        ]
+      },
+      "optimized": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.0533000000000357,
+          "p50": 2.4775999999999385,
+          "p95": 3.8641999999999825,
+          "max": 3.8641999999999825,
+          "mean": 2.6791062499999896
+        },
+        "samples": [
+          {
+            "key": "metrics",
+            "query": "指标收集服务监听哪个端口",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.6993202885323071,
+                "retrieval": "hybrid",
+                "score": 0.06871601442661536
+              },
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.4927844071262638,
+                "retrieval": "semantic",
+                "score": 0.049029464258752216
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4614007667699231,
+                "retrieval": "semantic",
+                "score": 0.046879562148019964
+              }
+            ]
+          },
+          {
+            "key": "metrics",
+            "query": "9092 端口用于什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.7477241832349069,
+                "retrieval": "hybrid",
+                "score": 0.10613620916174535
+              }
+            ]
+          },
+          {
+            "key": "support",
+            "query": "客服队列该联系谁",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "客服队列由王珂负责轮值",
+                "semanticScore": 0.6812110606122957,
+                "retrieval": "hybrid",
+                "score": 0.06781055303061478
+              }
+            ]
+          },
+          {
+            "key": "support",
+            "query": "谁负责客服轮值",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "客服队列由王珂负责轮值",
+                "semanticScore": 0.7753713241546664,
+                "retrieval": "hybrid",
+                "score": 0.07251856620773332
+              }
+            ]
+          },
+          {
+            "key": "node",
+            "query": "Node 运行时版本用什么工具固定",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "semanticScore": 0.5639310401767497,
+                "retrieval": "hybrid",
+                "score": 0.09694655200883749
+              },
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.4985120005026252,
+                "retrieval": "semantic",
+                "score": 0.04931584392757028
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.47472349308810796,
+                "retrieval": "semantic",
+                "score": 0.047545698463929205
+              }
+            ]
+          },
+          {
+            "key": "node",
+            "query": "开发时要求使用哪个 Node 版本",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "semanticScore": 0.6119305595945147,
+                "retrieval": "hybrid",
+                "score": 0.09934652797972574
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4817534478050925,
+                "retrieval": "semantic",
+                "score": 0.04847791629269365
+              },
+              {
+                "body": "图片最大上传体积为 8MiB",
+                "semanticScore": 0.45257620073010135,
+                "retrieval": "semantic",
+                "score": 0.04643833384602888
+              }
+            ]
+          },
+          {
+            "key": "order",
+            "query": "订单有哪些合法状态",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.6556848979336449,
+                "retrieval": "hybrid",
+                "score": 0.06653424489668225
+              }
+            ]
+          },
+          {
+            "key": "order",
+            "query": "paid 在什么状态集合中",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.5878767509222134,
+                "retrieval": "hybrid",
+                "score": 0.09814383754611067
+              }
+            ]
+          },
+          {
+            "key": "upload",
+            "query": "上传图片的大小限制是多少",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "图片最大上传体积为 8MiB",
+                "semanticScore": 0.7358948647655624,
+                "retrieval": "hybrid",
+                "score": 0.07054474323827813
+              }
+            ]
+          },
+          {
+            "key": "upload",
+            "query": "图片能上传多大",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "图片最大上传体积为 8MiB",
+                "semanticScore": 0.8109178065289825,
+                "retrieval": "hybrid",
+                "score": 0.07429589032644912
+              }
+            ]
+          },
+          {
+            "key": "cleanup",
+            "query": "临时数据何时定期清理",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.8747916364441034,
+                "retrieval": "hybrid",
+                "score": 0.07748958182220517
+              },
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.5314287546058045,
+                "retrieval": "semantic",
+                "score": 0.05096168163272925
+              }
+            ]
+          },
+          {
+            "key": "cleanup",
+            "query": "每周清理安排在几点",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.6854893121335184,
+                "retrieval": "hybrid",
+                "score": 0.06802446560667592
+              }
+            ]
+          },
+          {
+            "key": "mail",
+            "query": "收据邮件使用哪个模板文件",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.803230116595711,
+                "retrieval": "hybrid",
+                "score": 0.07391150582978555
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.47808355916977036,
+                "retrieval": "semantic",
+                "score": 0.04829442186092754
+              },
+              {
+                "body": "服务通过 9092 端口接收指标",
+                "semanticScore": 0.4506139112796445,
+                "retrieval": "semantic",
+                "score": 0.046340219373506034
+              }
+            ]
+          },
+          {
+            "key": "mail",
+            "query": "templates/receipt.html 的用途是什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "收据邮件模板存放在 templates/receipt.html",
+                "semanticScore": 0.7112007202266137,
+                "retrieval": "hybrid",
+                "score": 0.1043100360113307
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.5266782558048573,
+                "retrieval": "semantic",
+                "score": 0.05072415669268189
+              },
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "semanticScore": 0.45296472116762027,
+                "retrieval": "semantic",
+                "score": 0.04645775986790482
+              }
+            ]
+          },
+          {
+            "key": "login",
+            "query": "E401 错误意味着什么",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.6394414556327003,
+                "retrieval": "hybrid",
+                "score": 0.10072207278163502
+              },
+              {
+                "body": "订单状态为 pending、paid 或 cancelled",
+                "semanticScore": 0.4957178573107443,
+                "retrieval": "semantic",
+                "score": 0.04917613676797624
+              }
+            ]
+          },
+          {
+            "key": "login",
+            "query": "登录过期会返回哪个错误码",
+            "rank": 1,
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "错误码 E401 表示登录已过期",
+                "semanticScore": 0.8658100528770791,
+                "retrieval": "hybrid",
+                "score": 0.07704050264385395
+              },
+              {
+                "body": "每周日04:20清理临时数据",
+                "semanticScore": 0.45545351497938424,
+                "retrieval": "semantic",
+                "score": 0.04716291965140824
+              }
+            ]
+          }
+        ],
+        "negatives": [
+          {
+            "query": "石墨和金刚石为什么性质不同",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "长颈鹿脖子有几节颈椎",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "海星靠什么方式移动",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "金星表面温度为什么很高",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "唐代科举制度如何发展",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "春分时太阳直射哪里",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "小提琴音箱如何放大声音",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么肥皂泡会显示彩色",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "骆驼如何适应沙漠缺水环境",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "retrieval": "keyword"
+              }
+            ]
+          },
+          {
+            "query": "月球表面环形山如何形成",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "燕子为什么会低空飞行",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "天然橡胶来自哪种植物",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "太阳黑子活动为何有周期性",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "冰糖和白砂糖成分相同吗",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "蜜蜂的社会组织结构是什么",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "雾凇形成需要什么气象条件",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "玄武岩与花岗岩有什么差别",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "鸟类羽毛怎样提供升力",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "二胡为什么只有两根弦",
+            "scopeLeak": false,
+            "results": []
+          },
+          {
+            "query": "为什么铁放置在潮湿环境会生锈",
+            "scopeLeak": false,
+            "results": [
+              {
+                "body": "开发环境使用 mise 固定 Node 24",
+                "retrieval": "keyword"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "finishedAt": "2026-11-15T15:12:31.030Z",
+  "integrityPassed": true
+}

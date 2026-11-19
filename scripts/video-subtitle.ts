@@ -8,17 +8,18 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const url = process.argv[2] ?? "";
 
-function write(payload: unknown, code: number): never {
+function write(payload: unknown, code: number): void {
   process.stdout.write(`${JSON.stringify(payload)}\n`);
-  process.exit(code);
+  // Natural exit lets piped stdout drain; process.exit() can truncate a long transcript.
+  process.exitCode = code;
 }
 
-if (process.argv.includes("--help") || process.argv.includes("-h")) {
-  write({ ok: true, usage: "node scripts/video-subtitle.ts <公开视频链接>" }, 0);
-}
-if (!url.trim()) write({ ok: false, error: "缺少视频链接。" }, 2);
-
-try {
+async function main(): Promise<void> {
+  if (process.argv.includes("--help") || process.argv.includes("-h")) {
+    write({ ok: true, usage: "node scripts/video-subtitle.ts <公开视频链接>" }, 0);
+    return;
+  }
+  if (!url.trim()) { write({ ok: false, error: "缺少视频链接。" }, 2); return; }
   const config = loadConfig(path.join(root, "config.json"));
   if (config.video?.enabled === false) write({ ok: false, error: "视频字幕功能未启用。" }, 2);
   const analyzer = new VideoAnalyzer({
@@ -32,17 +33,21 @@ try {
     log: (...args) => console.error(...args),
   });
   const analysis = await analyzer.analyze(url);
+  let payload: unknown;
   try {
-    write({
+    payload = {
       ok: true,
       url: analysis.url,
       title: analysis.title,
       durationSec: analysis.durationSec,
       transcript: readFileSync(analysis.transcriptPath, "utf8"),
-    }, 0);
+    };
   } finally {
     analysis.cleanup();
   }
-} catch (err) {
-  write({ ok: false, error: err instanceof Error ? err.message : String(err) }, 1);
+  write(payload, 0);
 }
+
+await main().catch((err) => {
+  write({ ok: false, error: err instanceof Error ? err.message : String(err) }, 1);
+});

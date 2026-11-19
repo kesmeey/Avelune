@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "createdAt": "2026-11-16T18:28:12.093484+00:00",
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "datasetRevision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "harnessCommit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "seed": "personal-agent-swe-lite-20261117-v1",
+  "formalSplit": "test",
+  "formalQuotas": {
+    "psf/requests": 6,
+    "pytest-dev/pytest": 7,
+    "sphinx-doc/sphinx": 7
+  },
+  "developmentTasks": 3,
+  "developmentSelection": "Prefer development rows from formal repositories, then fill from all other development repositories in seeded hash order if fewer than three exist. This availability fallback is declared before inference.",
+  "smallBudgetFormalCount": 10,
+  "smallBudgetSelection": "First 10 of the frozen 20 formal task order; this prefix is declared before any inference.",
+  "selection": "Sort each repository by SHA256(seed + NUL + split + NUL + instance_id), take fixed quota; no model outcomes, gold patches or tests used for selection.",
+  "scope": "A fixed 20-task subset of requests/pytest/sphinx. Not representative of full SWE-bench Lite, and not an official leaderboard score."
+}

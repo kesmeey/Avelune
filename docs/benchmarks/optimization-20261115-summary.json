@@ -1,0 +1,721 @@
+{
+  "auditPassed": true,
+  "measuredAt": "2026-11-15T15:20:40.429Z",
+  "changes": {
+    "preparedAt": "2026-11-15T15:17:45.201Z",
+    "source": "E:/personal-agent",
+    "changes": [
+      {
+        "path": "src/memory-tool-schema.ts",
+        "beforeSha256": null,
+        "afterSha256": "a99a3ffcf81e43a63fe1c76497f6d2fb257de2f1ff474989f5b2f2fedce18528"
+      },
+      {
+        "path": "src/tool-contracts.ts",
+        "beforeSha256": "85c507afbd44acad0a1b2fb2374b2b5818a53ea4a5380dcfd3e3d73d45eebda8",
+        "afterSha256": "6c1a88a82d4863e36c08902520b3bd0db6226aadee91fb6aee0df8d6e0cfca20"
+      },
+      {
+        "path": "workspace/.pi/extensions/runtime-tools.ts",
+        "beforeSha256": "e1bfc2400e87e413d745ce8f70ad9495d78e235c803a72458e5a24fba0d83a0d",
+        "afterSha256": "370140cf5ff2dd6c6cf2f45038c71dc171a20da21d88f213a4936f0d222e49b5"
+      },
+      {
+        "path": "src/tool-selection.ts",
+        "beforeSha256": null,
+        "afterSha256": "e0d5da21f1c527fda6df0981fc59cce01143b436feabf12a01c93ae22c9daeb0"
+      },
+      {
+        "path": "src/model-gateway.ts",
+        "beforeSha256": "6c7bf40c69238eb48d4acd07fb3727f31cf320bab46e1ff18f42a2e0a10c4721",
+        "afterSha256": "c83544b213208a944ab6535664cc9f3a9f5d4a7dcd3eb35c28e4b68893db08ee"
+      },
+      {
+        "path": "src/memory-index.ts",
+        "beforeSha256": "1d2ee2bac2b1faaa454d3b5b889d0ab40aa6601ec95fd365fd2c3a4393d303ff",
+        "afterSha256": "b77bcef800eb587c230864f888b532943f83d60df418bd376c2a3c3c6a1b777f"
+      },
+      {
+        "path": "src/memory-service.ts",
+        "beforeSha256": "9ef0e6bcf062d3aa6a6e5e0692ef79d88fc1ffde7ec97761ed285a210528e4cc",
+        "afterSha256": "1928d06729d5dffc02bb6bc983de5f35865e2af317115e23710cea5b133a3d28"
+      },
+      {
+        "path": "src/memory-ranking.ts",
+        "beforeSha256": null,
+        "afterSha256": "5bd6709a27bea1837566cc8a857a4d2d3b9c7591733ea659f8e0ee3d007ea66d"
+      },
+      {
+        "path": "src/tool-service.ts",
+        "beforeSha256": "7be4134a7edf1fbd8ed8bdce80d06b3432f06e7acb32bdec90af93228d94b6f8",
+        "afterSha256": "9e5f975bc3f54d08925ca02b68c695572a29dbdb3350f8628779b2c8cc600a82"
+      },
+      {
+        "path": "src/control-api.ts",
+        "beforeSha256": "7550a59b296715abc93b3284efd57b26b10bc6f82aa40939fcfa393bddafbe1e",
+        "afterSha256": "908315bf57fcee282212274fba098ba122c2e2c093e72823a45095cb60e4307f"
+      }
+    ],
+    "finalizedAt": "2026-11-15T15:20:39.756Z"
+  },
+  "validation": {
+    "passed": true,
+    "checkedAt": "2026-11-15T15:20:40.274Z",
+    "testsPassed": 64,
+    "testsTotal": 64,
+    "finalRoutingTests": 21,
+    "typecheckPassed": true,
+    "syntaxCheckedScripts": 11,
+    "requestBudgetGuardTests": 3,
+    "validationPaidRequests": 0,
+    "credentialPatternScan": {
+      "passed": true,
+      "filesScanned": 23
+    }
+  },
+  "paid": {
+    "previousRequests": 27,
+    "newRequests": 63,
+    "cumulativeRequests": 90,
+    "authorizedTotal": 100,
+    "automaticRetries": 0,
+    "requests": 63,
+    "inputTokens": 230879,
+    "cacheHitTokens": 208000,
+    "outputTokens": 5139,
+    "estimatedUsd": 0.0142785
+  },
+  "groups": {
+    "schema/old": {
+      "quality": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9,
+        "wilson95": [
+          0.5958436145024278,
+          0.9821242504842788
+        ]
+      },
+      "choice": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "jsonValidity": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9,
+        "wilson95": [
+          0.5958436145024278,
+          0.9821242504842788
+        ]
+      },
+      "schemaValidity": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9,
+        "wilson95": [
+          0.5958436145024278,
+          0.9821242504842788
+        ]
+      },
+      "inputTokens": 37435,
+      "cacheHitTokens": 35840,
+      "latencyMs": {
+        "n": 10,
+        "min": 681.6030000000001,
+        "p50": 1010.8032999999996,
+        "p95": 1169.0409999999993,
+        "max": 1169.0409999999993,
+        "mean": 997.5499499999996
+      },
+      "toolCounts": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "requests": 10,
+      "outputTokens": 1146,
+      "estimatedUsd": 0.00206874
+    },
+    "schema/new": {
+      "quality": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "choice": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "jsonValidity": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "schemaValidity": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1,
+        "wilson95": [
+          0.7224598312333834,
+          1
+        ]
+      },
+      "inputTokens": 53225,
+      "cacheHitTokens": 46848,
+      "latencyMs": {
+        "n": 10,
+        "min": 609.3133000000016,
+        "p50": 871.2469000000001,
+        "p95": 1106.66,
+        "max": 1106.66,
+        "mean": 873.6109600000002
+      },
+      "toolCounts": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "requests": 10,
+      "outputTokens": 1084,
+      "estimatedUsd": 0.003494988
+    },
+    "routing/full": {
+      "quality": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "choice": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "jsonValidity": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "schemaValidity": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "inputTokens": 85119,
+      "cacheHitTokens": 81920,
+      "latencyMs": {
+        "n": 16,
+        "min": 556.6924999999974,
+        "p50": 880.0935000000027,
+        "p95": 1306.1961999999985,
+        "max": 1306.1961999999985,
+        "mean": 940.4964000000004
+      },
+      "toolCounts": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "requests": 16,
+      "outputTokens": 1003,
+      "estimatedUsd": 0.0026548199999999996
+    },
+    "routing/routed": {
+      "quality": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "choice": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "jsonValidity": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "schemaValidity": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1,
+        "wilson95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "inputTokens": 33509,
+      "cacheHitTokens": 24064,
+      "latencyMs": {
+        "n": 16,
+        "min": 485.1238999999987,
+        "p50": 797.9121999999988,
+        "p95": 1306.5378000000055,
+        "max": 1306.5378000000055,
+        "mean": 889.3498187500002
+      },
+      "toolCounts": [
+        3,
+        5,
+        5,
+        3,
+        4,
+        5,
+        5,
+        4,
+        26,
+        26,
+        26,
+        4,
+        14,
+        11,
+        26,
+        3
+      ],
+      "requests": 16,
+      "outputTokens": 1063,
+      "estimatedUsd": 0.004253484
+    }
+  },
+  "routingInputReduction": 0.6063276119315312,
+  "loops": {
+    "passed": 5,
+    "total": 5,
+    "rate": 1,
+    "wilson95": [
+      0.5655085052479191,
+      1
+    ]
+  },
+  "memory": {
+    "regression": {
+      "baseline": {
+        "top1": {
+          "passed": 33,
+          "total": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817298972308114,
+            0.9712519107287082
+          ]
+        },
+        "top3": {
+          "passed": 35,
+          "total": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8582996626496918,
+            0.9950797197044302
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 30,
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.01847663532769335,
+            0.21323817721072091
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 36,
+          "min": 3.3420999999999594,
+          "p50": 4.658699999999953,
+          "p95": 8.341000000000008,
+          "max": 10.024000000000001,
+          "mean": 5.171950000000006
+        }
+      },
+      "optimized": {
+        "top1": {
+          "passed": 36,
+          "total": 36,
+          "rate": 1,
+          "wilson95": [
+            0.9035781695514236,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 36,
+          "total": 36,
+          "rate": 1,
+          "wilson95": [
+            0.9035781695514236,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 1,
+          "total": 30,
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.0059084379948573795,
+            0.16670751396958874
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 36,
+          "min": 2.4887999999998556,
+          "p50": 3.1832999999999174,
+          "p95": 4.816000000000031,
+          "max": 4.931699999999864,
+          "mean": 3.21721388888888
+        }
+      }
+    },
+    "previousEvaluation": {
+      "optimized": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 0,
+          "total": 20,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.16113012549493322
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.2642000000000735,
+          "p50": 2.900100000000066,
+          "p95": 4.519800000000032,
+          "max": 4.519800000000032,
+          "mean": 3.1234249999999975
+        }
+      },
+      "baseline": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 1,
+          "total": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.008881219432873136,
+            0.23613589351256675
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.7859000000000833,
+          "p50": 3.3711000000000695,
+          "p95": 4.919700000000148,
+          "max": 4.919700000000148,
+          "mean": 3.544031250000046
+        }
+      }
+    },
+    "finalHoldout": {
+      "baseline": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.7588000000000648,
+          "p50": 3.1539999999999964,
+          "p95": 5.073399999999992,
+          "max": 5.073399999999992,
+          "mean": 3.382225000000034
+        }
+      },
+      "optimized": {
+        "top1": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "top3": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1,
+          "wilson95": [
+            0.8063865817272802,
+            1
+          ]
+        },
+        "falsePositives": {
+          "passed": 2,
+          "total": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ]
+        },
+        "scopeLeaks": 0,
+        "latencyMs": {
+          "n": 16,
+          "min": 2.0533000000000357,
+          "p50": 2.4775999999999385,
+          "p95": 3.8641999999999825,
+          "max": 3.8641999999999825,
+          "mean": 2.6791062499999896
+        }
+      }
+    }
+  },
+  "metrics": {
+    "scope": "ToolService entries; SDK observations are separate and must not be added to this denominator",
+    "collectionWriteFailures": 0,
+    "attempts": 9,
+    "executions": 2,
+    "groups": [
+      {
+        "name": "read",
+        "status": "cancelled",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "CANCELLED",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "cached",
+        "executed": 0,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "fresh",
+        "executed": 1,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "completed",
+        "delivery": "joined",
+        "executed": 0,
+        "error_code": null,
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "INVALID_ARGUMENT",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "PERMISSION_DENIED",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "unknown",
+        "delivery": "fresh",
+        "executed": 1,
+        "error_code": "LOST_RECEIPT",
+        "count": 1
+      },
+      {
+        "name": "remember",
+        "status": "unknown",
+        "delivery": "joined",
+        "executed": 0,
+        "error_code": "LOST_RECEIPT",
+        "count": 1
+      },
+      {
+        "name": "unknown",
+        "status": "rejected",
+        "delivery": "fresh",
+        "executed": 0,
+        "error_code": "UNKNOWN_CAPABILITY",
+        "count": 1
+      }
+    ],
+    "runtimeObservedCalls": 0,
+    "runtimeGroups": []
+  },
+  "runtime": {
+    "workflows": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1,
+      "wilson95": [
+        0.43849391955098227,
+        1
+      ]
+    },
+    "workflowWallMs": {
+      "n": 3,
+      "min": 11006,
+      "p50": 11165,
+      "p95": 13431,
+      "max": 13431,
+      "mean": 11867.333333333334
+    },
+    "toolCounts": {
+      "agent_dispatch": 3,
+      "write": 3,
+      "bash": 3
+    },
+    "cleanedRuntimes": 15,
+    "totalRuntimes": 15
+  },
+  "scriptHashes": {
+    "scripts/optimization-live.mjs": "8e24cbfd53a6f7c19f67b6a4e5ec99437282739a9b438f6b4d3b7fa5324bda4c",
+    "scripts/optimization-memory-baseline.mjs": "07c48e67ba4621634b078dae2a2282de4e92a36ef60fabad758245cfcb6a0dd4",
+    "scripts/optimization-memory-calibrate.mjs": "97682afb130aac388023ea0a544480505d71c25c8cfdaa2bff26d84d8c3445de",
+    "scripts/optimization-memory-selftest.mjs": "f97e4e675cd8607defe8ecf8c5d7aff5f0735e5011d01284acd1d0ce807c4564",
+    "scripts/optimization-memory.mjs": "8410f5ab2a554139f3000ef2b84805f00af529ec6c4e0eff53889e7c5a2f3e8b",
+    "scripts/optimization-metrics-selftest.mjs": "692539dedd06f49729fd38b33a37848762d3c1c3803d4d37e9d0eedc19ff275e",
+    "scripts/optimization-offline.mjs": "c773759623e6a59014b457e9764fb963de2cd0e0a9a9acbec1ae41f664addbb7",
+    "scripts/optimization-report.mjs": "ea7236754b4841275170dbcb1f7c0c5c35a7a2b0bb2798e572ecee561b70dbe0",
+    "scripts/optimization-runtime.mjs": "6ca04a4bdd36c8320444ce9d72bf9807ec7193e7d9145a6c9d39a18eb020af1e",
+    "scripts/optimization-schema-selftest.mjs": "a2ed2d117ee82c2de58eee072f94b6fa1ec4fefe4a2088f2c2b5a38584709a74",
+    "scripts/optimization-selection-selftest.mjs": "e48fc3a43cb69afa359c3604e87dfed847741a451e40a21829b7bad4565d4153"
+  }
+}
