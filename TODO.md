@@ -521,6 +521,8 @@
 
 ## 最终原目录检查结果
 
+- [x] 2026-11-25：统一页面与对话的偏好归一化和冲突处理；常见纯文本匹配已有属性，明确修改保留版本历史；含糊内容进入候选，页面对照当前值与建议值；保留并发版本检查，历史重复经确认后原子合并，未解决的矛盾默认值不注入上下文。
+
 E:\personal-agent 已完成 npm ci、typecheck、build、test:all、selftest:report-summary、npm audit 和 git diff --check，全部通过，审计 0 漏洞。completion 33/33，真实 ONNX 不再跳过；6 项真实 Docker 验收通过。仅保留 1 项声明不适用于 Windows 的进程树测试跳过。
 
 39 个文件写入、23 个旧源码删除均有原文件备份；111 个未参与修改的原文件保持基线值，Vite 生成资源另行记录。DeepSeek Flash 配置和加密凭据保留。用户数据库及真实会话未启动，未追加付费模型请求。界面已完成真实离线索引重建与中文检索检查，截图为 D:\gal\personal-agent-final-todo-preview.png（合成样例）。

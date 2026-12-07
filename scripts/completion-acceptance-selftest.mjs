@@ -209,7 +209,8 @@ test("imports retain original IDs and metadata, report changes, and preserve use
     );
     assert.equal(report.duplicates, 1);
     assert.equal(report.conflicts.length, 1);
-    assert.equal(f.memory.get(item.id).value, "英文");
+    assert.equal(f.memory.get(item.id).value, "英语");
+    assert.equal(f.memory.get(item.id).body, "项目中用英文", "canonical values must preserve the original user wording");
     assert.equal(
       f.memory.explain(item.id).imports[0].original.metadata.oldType,
       "taste",

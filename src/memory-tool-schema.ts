@@ -67,7 +67,7 @@ const fields = {
     type: "string",
     maxLength: 200,
     description:
-      "可选的稳定属性键。优先使用 profile.displayName/profile.timezone/communication.language（字符串），communication.concise/communication.conclusionFirst（布尔值），technology.languages/technology.frameworks（字符串数组）；无法匹配时仅填写 text，不要猜测属性键。",
+      "可选的稳定属性键。同一含义必须复用已有 key。优先使用 profile.displayName/profile.timezone/communication.language（字符串），communication.concise/communication.conclusionFirst（布尔值），technology.languages/technology.frameworks（字符串数组）；无法匹配时仅填写 text，不猜测属性键，服务端可能返回待确认候选。",
   },
   value: jsonValue,
   scope: {

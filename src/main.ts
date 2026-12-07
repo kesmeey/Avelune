@@ -31,6 +31,22 @@ import { NotificationStore } from "./notifications.ts";
 import { TelegramBotClient, telegramBotId } from "./telegram-client.ts";
 import { TelegramBridge } from "./telegram-bridge.ts";
 import { TelegramProjects, TelegramProjectError, type TelegramProject } from "./telegram-projects.ts";
+import { DailyBriefService, type NewsCandidate } from "./daily-brief.ts";
+import {
+  fetchRssFeeds,
+  MarkdownNotesConnector,
+  type RssFeedSource,
+} from "./personal-connectors.ts";
+import { ProactiveWatchService } from "./proactive-watch.ts";
+import { collectHealthDiagnostics } from "./diagnostics.ts";
+import { executeFastPathCommand, parseFastPathCommand } from "./fast-path.ts";
+import { ProactiveScheduler } from "./proactive-scheduler.ts";
+import {
+  buildMemoryDigest,
+  exportPersonalBackup,
+  readPersonaConfig,
+  savePersonaConfig,
+} from "./personal-features.ts";
 import {
   DelegationManager,
   selectBackgroundJobs,
@@ -120,6 +136,7 @@ const database = new AppDatabase(
 );
 Object.assign(config.pi, database.setting("pi") ?? {});
 const localMemory = new MemoryService(database, userId);
+let telegramReplySource: ReplySource | undefined;
 const durableJobs = new DurableJobs(database, redactSensitive);
 const embeddingModelFile = path.join(root, "data", "embedding-model.json");
 const embeddingConfig = existsSync(embeddingModelFile)
@@ -478,7 +495,7 @@ const sessions = new SessionService(
   path.join(root, "memory", "sessions"),
   summarizeSession,
   Math.round(
-    (config.memory?.contextWindow ?? 128000) *
+    (config.memory?.contextWindow ?? 600000) *
       (config.memory?.compressAt ?? 0.8),
   ),
 );
@@ -534,6 +551,54 @@ const notifications = new NotificationStore({
     notificationsFile,
   ),
 });
+const dailyBrief = new DailyBriefService({
+  database,
+  memory: localMemory,
+  notifications,
+});
+const proactiveWatch = new ProactiveWatchService({
+  database,
+  owner: userId,
+  notifications,
+});
+const startedAtMs = Date.now();
+const notesConnector = new MarkdownNotesConnector(
+  (config as any).notes?.roots ?? database.setting<string[]>("notes:roots") ?? [],
+);
+const activeNotesConnector = () => {
+  const personaNotes = readPersonaConfig(database).notesDir;
+  return personaNotes ? new MarkdownNotesConnector([personaNotes]) : notesConnector;
+};
+const configuredBriefFeeds = (): RssFeedSource[] => {
+  const personaFeeds = readPersonaConfig(database).rssFeeds;
+  const legacyFeeds = (config as any).brief?.feeds ?? database.setting<RssFeedSource[]>("brief:feeds") ?? [];
+  const seen = new Set<string>();
+  const combined: RssFeedSource[] = [];
+  for (const f of [...personaFeeds, ...legacyFeeds]) {
+    if (f?.url && !seen.has(f.url)) {
+      seen.add(f.url);
+      combined.push(f);
+    }
+  }
+  return combined;
+};
+const proactiveScheduler = new ProactiveScheduler({
+  database,
+  dailyBrief,
+  proactiveWatch,
+  getSettings: () => {
+    const persona = readPersonaConfig(database);
+    return {
+      proactiveEnabled: persona.proactiveEnabled,
+      briefTime: persona.briefTime,
+      watchIntervalMinutes: persona.watchIntervalMinutes,
+      rssFeeds: configuredBriefFeeds(),
+    };
+  },
+  getReplySource: () => telegramReplySource ?? { channel: "gui" },
+  onLog: (msg) => log(msg),
+});
+proactiveScheduler.start();
 const activeRequests = new Map<string, string>();
 const currentActiveRequest = () =>
   [...activeRequests.entries()].find(
@@ -850,6 +915,87 @@ const control = new ControlApi({
             reason: "Docker Desktop 不可用，运行不会回退宿主",
           })),
   }),
+  healthDiagnostics: () => {
+    const tg = config.telegramBridge?.enabled ? config.telegramBridge : undefined;
+    return collectHealthDiagnostics({
+      startedAtMs,
+      proxyUrl: config.telegramBridge?.proxyUrl,
+      telegramEnabled: Boolean(tg),
+      telegramMode: tg?.mode,
+      telegramProjectCount: tg
+        ? (tg.projectPath ? 1 : 0) + (tg.additionalProjectPaths?.length ?? 0)
+        : 0,
+      embeddingReady: () => !!embeddingConfig,
+    });
+  },
+  fastPath: async (text, conversationId) => {
+    const cmd = parseFastPathCommand(text);
+    if (!cmd) return { handled: false };
+    const result = await executeFastPathCommand(
+      cmd,
+      {
+        memory: localMemory,
+        proactiveWatch,
+        dailyBrief,
+        notesConnector: activeNotesConnector(),
+        getFeeds: configuredBriefFeeds,
+      },
+      { sourceType: "web_fast_path", queueBriefNotification: false },
+    );
+    if (conversationId && result.handled && result.text) {
+      const now = new Date().toISOString();
+      const userMsg = {
+        id: "fast-user-" + randomUUID(),
+        role: "user" as const,
+        text,
+        t: now,
+        conversationId,
+      };
+      const assistantMsg = {
+        id: "fast-assistant-" + randomUUID(),
+        role: "assistant" as const,
+        text: result.text,
+        t: now,
+        conversationId,
+      };
+      database.addMessage(userMsg, conversationId);
+      database.addMessage(assistantMsg, conversationId);
+      server.broadcast("message", userMsg);
+      server.broadcast("message", assistantMsg);
+    }
+    return result;
+  },
+  watches: {
+    list: () => proactiveWatch.listWatches(),
+    add: (input) =>
+      proactiveWatch.addWatch({
+        entity: String(input.entity ?? "").trim(),
+        aliases: Array.isArray(input.aliases) ? input.aliases : [],
+        triggerCondition: String(input.triggerCondition ?? "发布").trim(),
+        context: String(input.context ?? input.entity ?? "").trim(),
+        sourceId: "ui:" + randomUUID(),
+      }),
+    dismiss: (id) => proactiveWatch.dismissWatch(id),
+    scan: () => proactiveScheduler.runWatchScanNow(),
+  },
+  briefs: {
+    list: () =>
+      database.sql
+        .prepare("SELECT brief_id, date, items_json, created_at FROM brief_batches ORDER BY created_at DESC LIMIT 20")
+        .all()
+        .map((row: any) => ({
+          briefId: String(row.brief_id),
+          date: String(row.date),
+          items: JSON.parse(String(row.items_json ?? "[]")),
+          createdAt: String(row.created_at),
+        })),
+    run: () => proactiveScheduler.runBriefNow(),
+  },
+  persona: (patch) =>
+    patch ? savePersonaConfig(database, patch) : readPersonaConfig(database),
+  memoryDigest: (days) => buildMemoryDigest(localMemory, proactiveWatch, days),
+  backupExport: (passphrase) =>
+    exportPersonalBackup(database, localMemory, proactiveWatch, passphrase),
   cancelChildren: async (runId) => {
     const affected = [];
     for (const job of delegations.list())
@@ -1461,6 +1607,37 @@ const taskScheduler = new TaskScheduler(
         return accepted;
       });
       const result = await requests.wait(request.id);
+      if (!result.error && (item.name === "daily-brief" || item.name.includes("早报"))) {
+        try {
+          const parsed = JSON.parse(String(result.reply ?? ""));
+          if (Array.isArray(parsed)) {
+            await proactiveWatch.checkAndNotify(parsed as NewsCandidate[], { source: telegramReplySource });
+            const brief = dailyBrief.generateAndQueueBrief({
+              candidates: parsed as NewsCandidate[],
+              date,
+              source: telegramReplySource,
+              notificationId: `brief:${date}:${item.id ?? item.name}`,
+            });
+            return { ok: true, text: brief.text };
+          }
+        } catch {
+          // Non-JSON reply: try configured RSS feeds if available.
+        }
+        const feeds = configuredBriefFeeds();
+        if (feeds.length) {
+          const candidates = await fetchRssFeeds(feeds);
+          if (candidates.length) {
+            await proactiveWatch.checkAndNotify(candidates, { source: telegramReplySource });
+            const brief = dailyBrief.generateAndQueueBrief({
+              candidates,
+              date,
+              source: telegramReplySource,
+              notificationId: `brief:${date}:${item.id ?? item.name}`,
+            });
+            return { ok: true, text: brief.text };
+          }
+        }
+      }
       return { ok: !result.error, text: result.reply ?? result.error ?? "" };
     },
     sendTo: async () => {},
@@ -1737,7 +1914,7 @@ async function handleRequest(
       )
       .find((model) => model.spec === runModel);
     const window =
-        model?.contextWindow ?? config.memory?.contextWindow ?? 128000,
+        model?.contextWindow ?? config.memory?.contextWindow ?? 600000,
       reserve =
         (config.agent.maxOutputTokens ?? 8192) +
         Math.ceil(
@@ -2531,6 +2708,7 @@ async function shutdown() {
     durableJobs.stop(),
     memoryIndex.stop(),
   ]);
+  proactiveScheduler.stop();
   for (const result of results)
     if (result.status === "rejected")
       log("[shutdown] 部分清理未确认", errText(result.reason));
@@ -2607,6 +2785,47 @@ function startTelegramBridge(): TelegramBridge | undefined {
       bindingId,
       projects: () => projects.map(project => ({ id: project.id, path: project.path, active: project === activeProject() })),
       selectProject,
+      onFastPath: async (cmd) => {
+        const tgSource = { channel: "telegram" as const, chatId: peer, bindingId };
+        const result = await executeFastPathCommand(
+          cmd,
+          {
+            memory: localMemory,
+            proactiveWatch,
+            dailyBrief,
+            notesConnector: activeNotesConnector(),
+            getFeeds: configuredBriefFeeds,
+          },
+          {
+            sourceType: "telegram_note",
+            replySource: tgSource,
+            queueBriefNotification: true,
+          },
+        );
+        if (cmd.kind === "brief" && !result.text.startsWith("尚未配置") && !result.text.startsWith("暂未拉取")) {
+          return "";
+        }
+        return result.replyMarkup
+          ? { text: result.text, replyMarkup: result.replyMarkup }
+          : result.text;
+      },
+      onCallbackQuery: (data) => {
+        if (data.startsWith("pref_resolve:")) {
+          const [, proposalId, decision] = data.split(":");
+          if (!proposalId || (decision !== "accept" && decision !== "reject")) {
+            return "无效的偏好确认操作";
+          }
+          try {
+            localMemory.resolveProposal(proposalId, decision === "accept");
+            return decision === "accept" ? "已覆盖更新偏好" : "已保留原有偏好";
+          } catch (err) {
+            return err instanceof Error ? err.message : "处理偏好确认失败";
+          }
+        }
+        return data.startsWith("watch:")
+          ? proactiveWatch.handleWatchCallback(data)
+          : dailyBrief.handleFeedback(data);
+      },
       submit: (text, idempotencyKey) => {
         // A receipt may be retried after another update selected a different active project.
         // Reuse the already accepted request before deriving scope from current chat state.
@@ -2640,6 +2859,7 @@ function startTelegramBridge(): TelegramBridge | undefined {
         throw new TelegramProjectError("Telegram 任务与当前账号、授权项目或会话不匹配，未执行任务。");
       assertScope(project);
     };
+    telegramReplySource = { channel: "telegram", chatId: peer, bindingId };
     bridge.start();
     log("[telegram] 私聊桥接已启动，运行模式", mode);
     return bridge;

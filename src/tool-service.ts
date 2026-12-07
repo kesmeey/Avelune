@@ -35,6 +35,10 @@ export class ToolService {
   private readonly queries = new ResourceScheduler(4);
   private readonly artifactRoot?: string;
   private metricWriteFailures = 0;
+  private experienceResolver?: (
+    errorText: string,
+    projectPath: string,
+  ) => Array<{ id: string; body: string }>;
   constructor(
     db: AppDatabase,
     policy: PolicyService,
@@ -73,6 +77,14 @@ export class ToolService {
         String(row.error),
       );
   }
+  setExperienceResolver(
+    resolver: (
+      errorText: string,
+      projectPath: string,
+    ) => Array<{ id: string; body: string }>,
+  ): void {
+    this.experienceResolver = resolver;
+  }
   list(role: string): ToolContract[] {
     return toolContracts.filter((tool) => tool.roles.includes(role));
   }
@@ -101,6 +113,26 @@ export class ToolService {
         : details?.category === "cancelled" || error?.name === "AbortError" ? "cancelled"
         : attempt.executed ? operation?.status === "unknown" ? "unknown" : "failed"
         : attempt.delivery === "joined" ? "failed" : "rejected";
+      if (
+        this.experienceResolver &&
+        status === "failed" &&
+        code !== "PERMISSION_DENIED" &&
+        code !== "CANCELLED"
+      ) {
+        try {
+          const errText = [error?.message, details?.message, code].filter(Boolean).join(" ");
+          const hints = this.experienceResolver(errText, request.identity.projectPath ?? "");
+          if (hints?.length) {
+            const experienceHints = hints.map((h) => h.body);
+            if (error && typeof error === "object") {
+              error.details = { ...(details ?? {}), experienceHints };
+              error.experienceHints = experienceHints;
+            }
+          }
+        } catch {
+          // Experience lookup failure must never mask the primary tool error.
+        }
+      }
       throw error;
     } finally {
       this.writeMetric(() => this.db.sql.prepare("UPDATE tool_attempts SET status=?,delivery=?,executed=?,error_code=?,finished_at=?,duration_ms=? WHERE id=?")

@@ -10,7 +10,10 @@ import { TelegramProjectError } from "./telegram-projects.ts";
 export interface TelegramBridgeOptions {
   database: AppDatabase;
   notifications: NotificationStore;
-  client: Pick<TelegramBotClient, "getUpdates" | "sendMessage"> & { close?: () => Promise<void> };
+  client: Pick<TelegramBotClient, "getUpdates" | "sendMessage"> & {
+    answerCallbackQuery?: TelegramBotClient["answerCallbackQuery"];
+    close?: () => Promise<void>;
+  };
   botId: string;
   userId: string;
   bindingId: string;
@@ -18,12 +21,14 @@ export interface TelegramBridgeOptions {
   status: (id: string) => ConversationRequest | undefined;
   projects?: () => Array<{ id: string; path: string; active: boolean }>;
   selectProject?: (key: string) => boolean;
+  onFastPath?: (command: { kind: "note" | "ask" | "brief" | "watch"; text: string; key: string }) => Promise<string | { text?: string; replyMarkup?: Record<string, unknown> } | void> | string | { text?: string; replyMarkup?: Record<string, unknown> } | void;
+  onCallbackQuery?: (data: string, callbackId: string) => Promise<string | void> | string | void;
   onError?: (message: string) => void;
 }
 
 type TelegramSource = Extract<ReplySource, { channel: "telegram" }>;
 type Cursor = { offset: number; updatedAt: number };
-type Update = { id: number; message?: Record<string, unknown> };
+type Update = { id: number; message?: Record<string, unknown>; callbackQuery?: Record<string, unknown> };
 
 const pollTimeoutSeconds = 25;
 const notificationPollMs = 400;
@@ -33,7 +38,7 @@ const maxReplyLength = 12000;
 // Telegram retains pending updates for at most 24 hours. Release the saved
 // offset well before the next update ID can be randomized after a week idle.
 const expireOffsetMs = 48 * 60 * 60 * 1000;
-const help = "直接发送任务，或使用 /run <任务>。使用 /status <任务编号> 查询状态。\n/projects 查看已授权项目，/project <编号> 切换当前项目。";
+const help = "直接发送任务，或使用 /run <任务>。使用 /status <任务编号> 查询状态。\n/projects 查看已授权项目，/project <编号> 切换当前项目。\n个人助理快路径：/note <备忘>（或“记一下 …”）、/ask <问题>、/watch <关注内容>、/brief（今日早报）。";
 const statusText: Record<ConversationRequest["status"], string> = {
   queued: "排队中",
   running: "执行中",
@@ -58,7 +63,11 @@ function update(value: unknown): Update | undefined {
   const id = item?.update_id;
   if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 0 || id >= Number.MAX_SAFE_INTEGER)
     return undefined;
-  return { id, message: record(item?.message) };
+  return {
+    id,
+    message: record(item?.message),
+    callbackQuery: record(item?.callback_query),
+  };
 }
 
 function safeBoundary(text: string, proposed: number): number {
@@ -158,11 +167,36 @@ export class TelegramBridge {
       source.bindingId === this.source.bindingId && source.threadId === undefined;
   }
 
-  private info(text: string, id: string): void {
-    this.options.notifications.put({ id, source: this.source, kind: "attention", text });
+  private info(text: string, id: string, meta?: Record<string, unknown>): void {
+    this.options.notifications.put({ id, source: this.source, kind: "attention", text, ...(meta ? { meta } : {}) });
   }
 
-  private receive(item: Update, activatedAt: number): void {
+  private async receiveCallback(item: Update, activatedAt: number, signal: AbortSignal): Promise<void> {
+    const cb = item.callbackQuery;
+    if (!cb) return;
+    const cbId = typeof cb.id === "string" ? cb.id : "";
+    const from = record(cb.from);
+    const message = record(cb.message);
+    const chat = record(message?.chat);
+    const date = message?.date;
+    const data = typeof cb.data === "string" ? cb.data.trim() : "";
+    if (!cbId || !data || data.length > 256 ||
+      chat?.type !== "private" || typeof chat.id !== "number" || String(chat.id) !== this.source.chatId ||
+      typeof from?.id !== "number" || String(from.id) !== this.source.chatId || from.is_bot !== false ||
+      (typeof date === "number" && Number.isSafeInteger(date) && date < activatedAt))
+      return;
+    const dedupeKey = `telegram:cb:${this.options.botId}:${item.id}`;
+    if (this.options.database.setting<boolean>(dedupeKey)) return;
+    let ackText = "已记录反馈";
+    if (this.options.onCallbackQuery) {
+      const reply = await this.options.onCallbackQuery(data, cbId);
+      if (typeof reply === "string" && reply.trim()) ackText = reply.trim();
+    }
+    this.options.database.setSetting(dedupeKey, true);
+    await this.options.client.answerCallbackQuery?.(cbId, ackText, signal);
+  }
+
+  private async receive(item: Update, activatedAt: number): Promise<void> {
     const message = item.message;
     const from = record(message?.from);
     const chat = record(message?.chat);
@@ -182,6 +216,35 @@ export class TelegramBridge {
     if (text === "/help" || text === "/start") {
       this.info(help, receipt);
       return;
+    }
+    if (this.options.onFastPath) {
+      const noteCmd = /^\/note\s+([\s\S]+)$/.exec(text) ?? /^(?:记一下|备忘)[:：\s]\s*([\s\S]+)$/.exec(text);
+      const askCmd = /^\/(?:ask|recall)\s+([\s\S]+)$/.exec(text);
+      const watchCmd = /^\/watch\s+([\s\S]+)$/.exec(text) ?? /^(?:提醒我关注|我很想看|真想看)[:：\s]?\s*([\s\S]+)$/.exec(text);
+      const briefCmd = /^\/brief(?:\s+[\s\S]*)?$/.test(text);
+      if (noteCmd || askCmd || watchCmd || briefCmd) {
+        const fastKey = `telegram:fast:${this.options.botId}:${date}:${item.id}`;
+        if (this.options.database.setting<boolean>(fastKey)) return;
+        const fast = noteCmd
+          ? { kind: "note" as const, text: noteCmd[1].trim(), key }
+          : askCmd
+            ? { kind: "ask" as const, text: askCmd[1].trim(), key }
+            : watchCmd
+              ? { kind: "watch" as const, text: watchCmd[1].trim(), key }
+              : { kind: "brief" as const, text: "", key };
+        const reply = await this.options.onFastPath(fast);
+        this.options.database.setSetting(fastKey, true);
+        if (typeof reply === "string" && reply.trim()) {
+          this.info(reply.trim(), receipt);
+        } else if (reply && typeof reply === "object" && typeof reply.text === "string" && reply.text.trim()) {
+          this.info(
+            reply.text.trim(),
+            receipt,
+            reply.replyMarkup ? { replyMarkup: reply.replyMarkup } : undefined,
+          );
+        }
+        return;
+      }
     }
     if (text === "/projects") {
       const projects = this.options.projects?.() ?? [];
@@ -218,8 +281,24 @@ export class TelegramBridge {
       this.info(help, receipt);
       return;
     }
+    const taskText = run ? run[1].trim() : text;
+    if (this.options.projects && this.options.selectProject) {
+      const projects = this.options.projects();
+      const lower = taskText.toLowerCase();
+      const matched = projects.filter((p) => {
+        const base = p.path.split(/[/\\]/).filter(Boolean).pop()?.toLowerCase() ?? "";
+        return base.length >= 3 && lower.includes(base);
+      });
+      if (matched.length === 1 && !matched[0].active) {
+        try {
+          this.options.selectProject(matched[0].id);
+        } catch {
+          // Ignore auto-route failure and let submit validate scope.
+        }
+      }
+    }
     let request: ConversationRequest;
-    try { request = this.options.submit(run ? run[1].trim() : text, key); }
+    try { request = this.options.submit(taskText, key); }
     catch (error) {
       if (!(error instanceof TelegramProjectError)) throw error;
       this.info(error.message, receipt);
@@ -251,7 +330,8 @@ export class TelegramBridge {
           if (offset !== undefined && item.id < offset) continue;
           // Queue receipt creation is idempotent. Advance only after both the
           // request and its receipt are durable, even if the app stops mid-batch.
-          this.receive(item, activatedAt);
+          if (item.callbackQuery) await this.receiveCallback(item, activatedAt, signal);
+          if (item.message) await this.receive(item, activatedAt);
           offset = item.id + 1;
           database.setSetting(this.cursorKey, { offset, updatedAt: Date.now() });
           advanced = true;
@@ -275,7 +355,14 @@ export class TelegramBridge {
     const index = database.setting<number>(progressKey) ?? 0;
     for (let part = index; part < reply.length; part++) {
       signal.throwIfAborted();
-      await client.sendMessage(this.source.chatId, reply[part], signal);
+      const isLast = part === reply.length - 1;
+      const replyMarkup = isLast ? notification.meta?.replyMarkup : undefined;
+      await client.sendMessage(
+        this.source.chatId,
+        reply[part],
+        signal,
+        replyMarkup !== undefined ? { replyMarkup } : undefined,
+      );
       database.setSetting(progressKey, part + 1);
     }
     notifications.ack(notification.id);

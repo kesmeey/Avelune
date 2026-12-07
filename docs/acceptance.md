@@ -55,3 +55,13 @@ completion 为 33 项，真实 ONNX 用例无需跳过；memory-quality 使用�
 E:\personal-agent 已完成 npm ci、typecheck、build、test:all、selftest:report-summary、npm audit 和 git diff --check，全部通过，审计 0 漏洞。completion 33/33，真实 ONNX 不再跳过；6 项真实 Docker 验收通过。仅保留 1 项声明不适用于 Windows 的进程树测试跳过。
 
 39 个文件写入、23 个旧源码删除均有原文件备份；111 个未参与修改的原文件保持基线值，Vite 生成资源另行记录。DeepSeek Flash 配置和加密凭据保留。用户数据库及真实会话未启动，未追加付费模型请求。界面已完成真实离线索引重建与中文检索检查，截图为 D:\gal\personal-agent-final-todo-preview.png（合成样例）。
+
+## 2026-11-25 偏好冲突优化
+
+新增 15 项偏好冲突回归，覆盖纯文本中文→日语、属性和语言别名、误分类、全局与项目隔离、新会话继承、未读取版本、并发修改、旧无键记录、多个历史记录原子合并、候选过期、推断与明确偏好隔离、临时和条件表达、来源遗忘，以及无法解析的新正文不能沿用旧结构化值。
+
+验证通过：typecheck、build、selftest:memory（65/65）、selftest:completion（33/33）、selftest:runtime（11/11）、selftest:server-security（11/11）、真实离线 memory-quality 与应用/Pi 联调。应用联调使用回环合成模型服务，包含真实 remember 工具调用、新会话读取更新值和候选确认，共 16 次本地请求，付费模型请求为 0。测试计数包含不同脚本组的重叠用例，不相加作为独立覆盖数。本轮未重新执行与该修改无关的 Docker 隔离验收。
+
+Vue 页面在独立临时数据库中实际验证了只读预览、确认更新、v1/v2 历史、复杂偏好进入候选、明确独立新增后生效。验证截图 D:\gal\personal-agent-preference-conflicts-20261125.jpg 为合成数据。临时服务和数据库均已清理，真实用户配置、凭据与数据库未用于测试。日志位于 D:\gal\personal-agent-preferences-*-20261125.log。
+
+识别范围是常见表达的有界规则；复杂、复合或无法确定属性的自然语言需要用户确认。已有的未知自定义字段仍可管理，不宣称完成任意文本的通用语义冲突判定。

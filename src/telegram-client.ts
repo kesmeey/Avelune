@@ -6,7 +6,7 @@ const MAX_UPDATE_BYTES = 2 * 1024 * 1024;
 const MAX_REPLY_BYTES = 128 * 1024;
 const REQUEST_TIMEOUT_MS = 15_000;
 
-type Operation = "getUpdates" | "sendMessage";
+type Operation = "getUpdates" | "sendMessage" | "answerCallbackQuery";
 type Failure = "network" | "timeout" | "response" | "rejected";
 
 function privateTelegramId(value: string): boolean {
@@ -134,20 +134,28 @@ export class TelegramBotClient {
     if (!Number.isSafeInteger(timeoutSeconds) || timeoutSeconds < 0 || timeoutSeconds > 50)
       throw new Error("Telegram 长轮询时限无效");
     const result = await this.call("getUpdates", {
-      offset, timeout: timeoutSeconds, allowed_updates: ["message"], limit: UPDATE_LIMIT,
+      offset, timeout: timeoutSeconds, allowed_updates: ["message", "callback_query"], limit: UPDATE_LIMIT,
     }, REQUEST_TIMEOUT_MS + timeoutSeconds * 1000, MAX_UPDATE_BYTES, signal);
     if (!Array.isArray(result) || result.length > UPDATE_LIMIT)
       throw new TelegramApiError("getUpdates", "response");
     return result;
   }
 
-  async sendMessage(chatId: string, text: string, signal: AbortSignal): Promise<void> {
+  async sendMessage(
+    chatId: string,
+    text: string,
+    signal: AbortSignal,
+    options?: { replyMarkup?: unknown },
+  ): Promise<void> {
     if (typeof chatId !== "string" || !privateTelegramId(chatId))
       throw new Error("Telegram 私聊 ID 无效");
     if (typeof text !== "string" || !text.trim() || text.length > 4096)
       throw new Error("Telegram 消息长度无效");
     const message = object(await this.call("sendMessage", {
-      chat_id: chatId, text, link_preview_options: { is_disabled: true },
+      chat_id: chatId,
+      text,
+      link_preview_options: { is_disabled: true },
+      ...(options?.replyMarkup !== undefined ? { reply_markup: options.replyMarkup } : {}),
     }, REQUEST_TIMEOUT_MS, MAX_REPLY_BYTES, signal));
     const id = message?.message_id;
     const deliveredChatId = object(message?.chat)?.id;
@@ -155,6 +163,15 @@ export class TelegramBotClient {
       || typeof deliveredChatId !== "number" || !Number.isSafeInteger(deliveredChatId)
       || String(deliveredChatId) !== chatId)
       throw new TelegramApiError("sendMessage", "response");
+  }
+
+  async answerCallbackQuery(callbackQueryId: string, text?: string, signal?: AbortSignal): Promise<void> {
+    if (typeof callbackQueryId !== "string" || !callbackQueryId.trim())
+      throw new Error("Telegram callback_query_id 无效");
+    await this.call("answerCallbackQuery", {
+      callback_query_id: callbackQueryId,
+      ...(text ? { text: text.slice(0, 200) } : {}),
+    }, REQUEST_TIMEOUT_MS, MAX_REPLY_BYTES, signal ?? new AbortController().signal);
   }
 
   private async call(

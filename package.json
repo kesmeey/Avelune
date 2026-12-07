@@ -46,7 +46,7 @@
     "selftest:memory-quality": "node scripts/memory-quality.mjs",
     "benchmark:memory": "node scripts/memory-quality.mjs --write-report",
     "selftest:token-efficiency": "node --test scripts/worker-context-selftest.mjs scripts/tool-output-selftest.mjs scripts/review-context-selftest.mjs",
-    "selftest:memory": "node --test scripts/memory-retrieval-selftest.mjs scripts/memory-extraction-selftest.mjs scripts/memory-index-owner-selftest.mjs scripts/completion-memory-selftest.mjs scripts/optimization-memory-selftest.mjs scripts/memory-conversation-context-selftest.mjs",
+    "selftest:memory": "node --test scripts/memory-retrieval-selftest.mjs scripts/memory-extraction-selftest.mjs scripts/memory-index-owner-selftest.mjs scripts/completion-memory-selftest.mjs scripts/optimization-memory-selftest.mjs scripts/memory-conversation-context-selftest.mjs scripts/preference-conflicts-selftest.mjs",
     "benchmark:memory-expanded": "node scripts/memory-benchmark.mjs",
     "selftest:memory-conversation-app": "node --test scripts/memory-conversation-app-selftest.mjs",
     "benchmark:memory-conversations": "node scripts/memory-conversation-replay.mjs",

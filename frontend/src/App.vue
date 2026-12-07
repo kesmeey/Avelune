@@ -36,6 +36,15 @@ const route = useRoute();
 const router = useRouter();
 const token = ref("");
 const loading = ref(false);
+const health = ref<any>();
+async function refreshHealth() {
+  if (!state.authenticated) return;
+  try {
+    health.value = await api("/api/health-diagnostics");
+  } catch {
+    /* Optional diagnostics */
+  }
+}
 const navigation = [
   ["/", "对话"],
   ["/memory", "偏好与记忆"],
@@ -81,7 +90,10 @@ async function switchModel(event: Event) {
     report(error);
   }
 }
-onMounted(connect);
+onMounted(async () => {
+  await connect();
+  await refreshHealth();
+});
 </script>
 
 <template>
@@ -136,6 +148,20 @@ onMounted(connect);
       <header class="topbar">
         <span>{{ route.meta.title }}</span>
         <div class="topbar-right">
+          <RouterLink
+            v-if="health"
+            class="status-pill"
+            to="/settings"
+            :title="health.hints?.join('\n') || '系统自检正常'"
+          >
+            {{
+              health.ok
+                ? "🟢 系统就绪"
+                : !health.checks?.docker?.ok
+                  ? "🟡 轻量模式（Docker未开）"
+                  : "🔴 代理/桥接异常"
+            }}
+          </RouterLink>
           <span class="status-pill">{{
             state.status.sandbox === "docker" ? "Docker 隔离" : "等待环境"
           }}</span

@@ -5,7 +5,7 @@ export const preferenceSchema: Record<
     scope: "global" | "either";
     description: string;
   }
-> = {
+> = Object.assign(Object.create(null), {
   "profile.displayName": {
     type: "string",
     scope: "global",
@@ -41,7 +41,7 @@ export const preferenceSchema: Record<
     scope: "either",
     description: "常用框架集合",
   },
-};
+});
 export function validatePreference(
   key: string | undefined,
   value: unknown,

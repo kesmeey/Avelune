@@ -4,6 +4,7 @@ import { DurableJobs, JobDeferred } from "./durable-jobs.ts";
 import { createHash } from "node:crypto";
 import { canonicalPath } from "./policy.ts";
 import { preferenceSchema, validatePreference } from "./preferences.ts";
+import { normalizePreference, preferenceRecord } from "./preference-normalization.ts";
 import {
   prepareExtractionBaseline, EXTRACTION_BATCH_JOBS, EXTRACTION_BATCH_SOURCES,
   EXTRACTION_BATCH_SOURCE_CHARS,
@@ -62,6 +63,7 @@ export class MemoryMaintenance {
           return { proposals: 0, reason: "来源为空或已排除" };
         const baseline = memory
           .list({ projectPath })
+          .map(preferenceRecord)
           .map((item) => ({
             id: item.id,
             version: item.version,
@@ -101,7 +103,7 @@ export class MemoryMaintenance {
             fullBaselineChars: JSON.stringify(baseline).length,
             memoryExtraction: { version: 1, owner: memory.owner, payloadHash: payloadHash(String(job.row.payload)) },
           }]));
-          const current = memory.list({ projectPath });
+          const current = memory.list({ projectPath }).map(preferenceRecord);
           const knownProposals = new Set(db.sql.prepare("SELECT id FROM memory_proposals WHERE owner=?").all(memory.owner).map((row) => String(row.id)));
           for (const candidate of candidates) {
             signal.throwIfAborted();
@@ -121,7 +123,7 @@ export class MemoryMaintenance {
               result.ignored++;
               continue;
             }
-            const kind: MemoryKind = candidate.kind;
+            let kind: MemoryKind = candidate.kind;
             if (
               source.role === "tool" &&
               ["profile", "preference"].includes(kind)
@@ -158,7 +160,13 @@ export class MemoryMaintenance {
               result.ignored++;
               continue;
             }
-            try { validatePreference(candidate.key, candidate.value, candidateScope); }
+            try {
+              const normalized = normalizePreference({ kind, text: candidate.text, key: candidate.key, value: candidate.value });
+              kind = normalized.kind;
+              candidate.key = normalized.key;
+              candidate.value = normalized.value;
+              validatePreference(candidate.key, candidate.value, candidateScope);
+            }
             catch { result.ignored++; continue; }
             const target = candidate.targetId
               ? baseline.find(

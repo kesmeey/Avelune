@@ -9,6 +9,7 @@ export interface NotificationRecord {
   source: ReplySource;
   text: string;
   kind: "reply" | "job" | "attention";
+  meta?: Record<string, unknown>;
   createdAt: string;
   ackedAt?: string;
 }
@@ -19,7 +20,7 @@ export interface NotificationStoreOptions {
   now?: () => number;
 }
 
-export type NotificationInput = Pick<NotificationRecord, "id" | "source" | "text" | "kind">;
+export type NotificationInput = Pick<NotificationRecord, "id" | "source" | "text" | "kind" | "meta">;
 
 function object(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -37,7 +38,14 @@ function normalizeInput(input: NotificationInput): NotificationInput {
   if (typeof input.text !== "string") throw new Error("通知 text 必须是字符串");
   if (!["reply", "job", "attention"].includes(input.kind)) throw new Error("通知 kind 无效");
   if (!object(input.source) || typeof input.source.channel !== "string") throw new Error("通知 source 无效");
-  return { id: input.id, source: normalizeSource(input.source), text: input.text, kind: input.kind };
+  if (input.meta !== undefined && !object(input.meta)) throw new Error("通知 meta 必须是对象");
+  return {
+    id: input.id,
+    source: normalizeSource(input.source),
+    text: input.text,
+    kind: input.kind,
+    ...(input.meta !== undefined ? { meta: input.meta } : {}),
+  };
 }
 
 // 同目录临时文件 + fsync + 原子 rename。绝不先删除旧文件，也不在读取失败时重建空存储。

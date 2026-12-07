@@ -2,7 +2,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
 import MarkdownIt from "markdown-it";
 import { api, post, date, duration } from "../api";
-import { state, report, refreshConversations, newConversation } from "../state";
+import { state, report, refreshConversations, newConversation, selectConversation } from "../state";
 const markdown = new MarkdownIt({ html: false, linkify: true, breaks: true });
 const input = ref("");
 const sending = ref(false);
@@ -131,6 +131,17 @@ async function send() {
     }
     await saveContext();
     const text = input.value;
+    if (!attachments.value.length && /^(?:\/(?:note|ask|recall|watch|brief)\b|记一下|备忘|提醒我关注|我很想看|真想看)/i.test(text.trim())) {
+      const fast = await post("/api/fast-path", {
+        text,
+        conversationId: state.activeId,
+      });
+      if (fast.handled) {
+        input.value = "";
+        await selectConversation(state.activeId);
+        return;
+      }
+    }
     const result = await post("/api/requests", {
       text,
       conversationId: state.activeId,
@@ -382,7 +393,7 @@ function dictate() {
         <textarea
           v-model="input"
           aria-label="消息"
-          placeholder="写下你的目标，或继续上次的工作…"
+          placeholder="写下你的目标，或使用 /note 记一下、/ask 查记忆、/watch 关注、/brief 早报…"
           rows="3"
           @keydown.enter.exact.prevent="send"
         ></textarea>

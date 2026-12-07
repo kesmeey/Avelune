@@ -40,7 +40,7 @@ export interface MemoryOptions {
   log: (...args: unknown[]) => void;
 }
 
-const DEFAULT_CONTEXT_WINDOW = 128_000; // 上下文窗口 token 数（默认值，可被 config 覆盖）
+const DEFAULT_CONTEXT_WINDOW = 600_000; // 上下文窗口 token 数（默认值，可被 config 覆盖）
 const DEFAULT_COMPRESS_AT = 0.8; // 会话累积到窗口的这个比例就压缩
 const DEFAULT_INJECT_CHARS = 800; // 每轮注入长期记忆的字符上限
 const DEFAULT_MIN_RELEVANCE = 0.2; // 注入的相关度门槛：问题词组被条目覆盖的比例

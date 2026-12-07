@@ -9,6 +9,12 @@ import {
 } from "./preferences.ts";
 import { ConflictError } from "./application-errors.ts";
 import { memoryLexicalEvidence, MEMORY_IDENTIFIER_BOOST } from "./memory-ranking.ts";
+import { normalizePreference, preferenceRecord } from "./preference-normalization.ts";
+import {
+  detectFreeTextPolarityConflict,
+  type SemanticConflictJudge,
+  type SemanticConflictMatch,
+} from "./preference-conflicts.ts";
 
 export type MemoryKind =
   | "profile"
@@ -22,6 +28,22 @@ export type MemoryOrigin =
   | "inferred"
   | "tool"
   | "import";
+export type MemoryAuthority = "explicit_locked" | "explicit" | "inferred";
+const AUTHORITY_RANK: Record<MemoryAuthority, number> = {
+  explicit_locked: 3,
+  explicit: 2,
+  inferred: 1,
+};
+export function resolveAuthority(
+  origin?: MemoryOrigin,
+  requested?: MemoryAuthority,
+): MemoryAuthority {
+  // Background inference or tool receipts can never self-elevate above inferred.
+  if (origin === "inferred" || origin === "tool") return "inferred";
+  if (requested === "explicit_locked" || requested === "explicit" || requested === "inferred")
+    return requested;
+  return "explicit";
+}
 export interface MemoryWrite {
   kind: MemoryKind;
   text: string;
@@ -29,6 +51,8 @@ export interface MemoryWrite {
   value?: unknown;
   projectPath?: string;
   origin?: MemoryOrigin;
+  authority?: MemoryAuthority;
+  threadId?: string;
   sourceId?: string;
   sourceType?: string;
   validFrom?: string;
@@ -48,6 +72,7 @@ export class MemoryService {
     candidates: any[],
     signal?: AbortSignal,
   ) => Promise<any[]>;
+  private conflictJudge?: SemanticConflictJudge;
   private readonly profileCache = new Map<
     string,
     { generation: number; expires: number; items: Map<string, any> }
@@ -99,7 +124,17 @@ export class MemoryService {
       CREATE TABLE IF NOT EXISTS memory_retrievals(run_id TEXT PRIMARY KEY,path TEXT NOT NULL,elapsed_ms REAL NOT NULL,detail TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS memory_import_batches(id TEXT PRIMARY KEY,source TEXT NOT NULL,created_at TEXT NOT NULL,report TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS memory_import_records(source_id TEXT PRIMARY KEY,item_id TEXT NOT NULL,fingerprint TEXT NOT NULL,original TEXT NOT NULL,imported_at TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS memory_supersessions(item_id TEXT PRIMARY KEY,replacement_id TEXT NOT NULL,version INTEGER NOT NULL,created_at TEXT NOT NULL);
     `);
+    const columns = database.sql.prepare("PRAGMA table_info(memory_items)").all() as Array<{ name: string }>;
+    const hasColumn = (name: string) => columns.some((col) => col.name === name);
+    if (!hasColumn("authority"))
+      database.sql.exec("ALTER TABLE memory_items ADD COLUMN authority TEXT NOT NULL DEFAULT 'explicit'");
+    if (!hasColumn("thread_id"))
+      database.sql.exec("ALTER TABLE memory_items ADD COLUMN thread_id TEXT NOT NULL DEFAULT ''");
+    if (!hasColumn("counter_evidence_count"))
+      database.sql.exec("ALTER TABLE memory_items ADD COLUMN counter_evidence_count INTEGER NOT NULL DEFAULT 0");
+    database.sql.exec("CREATE INDEX IF NOT EXISTS memory_thread ON memory_items(owner,thread_id,status) WHERE thread_id<>''");
     this.timeline = new MemoryTimeline(database);
   }
 
@@ -154,9 +189,16 @@ export class MemoryService {
     };
   }
 
-  remember(raw: MemoryWrite, targetId?: string): any {
+  private prepare(raw: MemoryWrite, targetId?: string): MemoryWrite {
     const previous = targetId ? this.get(targetId) : undefined;
-    const input = this.validate({
+    const normalized = normalizePreference(raw);
+    // A new sentence must not accidentally inherit the old scalar value when
+    // its meaning cannot be parsed. Leave it unresolved for external write().
+    const previousAttribute = previous ? preferenceRecord(previous).attribute : undefined;
+    const missingNewValue = previous && preferenceSchema[previousAttribute] &&
+      (!normalized.key || normalized.key === previousAttribute) &&
+      normalized.value === undefined && raw.text !== previous.body;
+    return this.validate({
       ...(previous
         ? {
             key: previous.attribute,
@@ -164,8 +206,67 @@ export class MemoryService {
             projectPath: previous.scope,
           }
         : {}),
-      ...raw,
+      ...normalized,
+      ...(missingNewValue ? { value: undefined } : {}),
     });
+  }
+
+  private preferenceMatches(input: MemoryWrite): any[] {
+    if (!["profile", "preference"].includes(input.kind) || !input.key) return [];
+    return this.list({ projectPath: input.projectPath ?? "" })
+      .map(preferenceRecord)
+      .filter((item) => item.scope === (input.projectPath ?? "") && item.kind === input.kind && item.attribute === input.key);
+  }
+
+  preview(raw: MemoryWrite, targetId?: string): any {
+    const input = this.prepare(raw, targetId);
+    const matches = this.preferenceMatches(input);
+    const current = targetId ? this.get(targetId) : matches[0];
+    const isPreference = ["profile", "preference"].includes(input.kind);
+    const reviewReason = isPreference && !input.key
+      ? "无法可靠识别偏好属性，请确认是替换已有偏好还是独立新增"
+      : isPreference && preferenceSchema[input.key ?? ""] && input.value === undefined
+        ? "尚未确定该偏好的属性值，请补充后确认"
+        : matches.length > 1 ? "存在多条同一属性的历史记录，需要确认合并" : undefined;
+    return {
+      input, current, matches, reviewReason,
+      action: reviewReason ? "review" : current ? "update" : "create",
+    };
+  }
+
+  /** External writes use an observed version; uncertain text is never silently appended. */
+  write(raw: MemoryWrite, targetId?: string, observedRunId?: string): any {
+    return this.database.transaction(() => {
+      const preview = this.preview(raw, targetId);
+      const input: MemoryWrite = { ...preview.input };
+      const isPreference = ["profile", "preference"].includes(input.kind);
+      let reviewReason = preview.reviewReason;
+      if (input.origin === "inferred" || (isPreference && input.origin === "tool"))
+        reviewReason = "推断偏好需要用户确认";
+      // memory_correct is an explicit choice of an existing record, including custom text.
+      if (targetId && input.expectedVersion !== undefined && !input.key && input.origin === "correction")
+        reviewReason = undefined;
+      if (isPreference && preview.current && input.expectedVersion === undefined && !reviewReason) {
+        const observed = observedRunId ? this.database.sql.prepare(
+          "SELECT version FROM memory_usage WHERE run_id=? AND item_id=?",
+        ).get(observedRunId, preview.current.id) : undefined;
+        if (observed) input.expectedVersion = Number(observed.version);
+        else reviewReason = "已有偏好尚未核对，确认后更新";
+      }
+      if (reviewReason)
+        return { proposal: this.propose({ ...input, reason: reviewReason }, targetId), reviewReason };
+      return { item: this.remember(input, targetId) };
+    });
+  }
+
+  observe(runId: string, items: any[]): void {
+    for (const item of items)
+      this.database.sql.prepare("INSERT OR REPLACE INTO memory_usage VALUES(?,?,?,?)")
+        .run(runId, item.id, item.version, "显式读取记忆");
+  }
+
+  remember(raw: MemoryWrite, targetId?: string): any {
+    const input = this.prepare(raw, targetId);
     if (input.origin === "inferred") return this.propose(input, targetId);
     return this.save(input, targetId);
   }
@@ -173,18 +274,22 @@ export class MemoryService {
   private save(input: MemoryWrite, targetId?: string): any {
     return this.database.transaction(() => {
       const sql = this.database.sql;
+      const matches = this.preferenceMatches(input);
+      if (matches.length > 1 || (targetId && matches.some((item) => item.id !== targetId)))
+        throw new ConflictError("同一偏好存在多条记录，请通过待确认候选核对合并");
       const existing = targetId
         ? this.get(targetId)
-        : input.key
+        : matches[0] ?? (
+          input.key
           ? sql
               .prepare(
                 "SELECT * FROM memory_items WHERE owner=? AND scope=? AND kind=? AND attribute=? AND status='active'",
               )
               .get(this.owner, input.projectPath ?? "", input.kind, input.key)
-          : undefined;
+          : undefined);
       if (targetId && !existing) throw new Error("记忆不存在");
       if (existing && input.expectedVersion === undefined)
-        throw new ConflictError("更新已有属性需要提供当前版本，请先读取后纠正");
+        throw new ConflictError(`更新已有属性需要提供当前版本，请先读取后纠正（ID: ${existing.id}，版本: ${existing.version}）`);
       if (existing?.status === "deleted") throw new Error("该记忆已被遗忘");
       if (
         input.expectedVersion !== undefined &&
@@ -199,12 +304,17 @@ export class MemoryService {
         input.value === undefined
           ? (existing?.value_json ?? null)
           : JSON.stringify(input.value);
+      const authority = resolveAuthority(input.origin, input.authority);
+      const threadId = (input.threadId?.trim() || String(existing?.thread_id ?? "")).trim();
+      const counterEvidenceCount = authority === "inferred" ? Number(existing?.counter_evidence_count ?? 0) : 0;
       sql
         .prepare(
-          `INSERT INTO memory_items VALUES(?,?,?,?,?,?,'active',?,?,?,?,?,?,?)
+          `INSERT INTO memory_items(id,owner,kind,scope,attribute,version,status,origin,body,value_json,valid_from,valid_until,created_at,updated_at,authority,thread_id,counter_evidence_count)
+          VALUES(?,?,?,?,?,?,'active',?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,scope=excluded.scope,attribute=excluded.attribute,
         version=excluded.version,status='active',origin=excluded.origin,body=excluded.body,value_json=excluded.value_json,
-        valid_from=excluded.valid_from,valid_until=excluded.valid_until,updated_at=excluded.updated_at`,
+        valid_from=excluded.valid_from,valid_until=excluded.valid_until,updated_at=excluded.updated_at,
+        authority=excluded.authority,thread_id=excluded.thread_id,counter_evidence_count=excluded.counter_evidence_count`,
         )
         .run(
           id,
@@ -220,6 +330,9 @@ export class MemoryService {
           input.validUntil ?? null,
           (existing?.created_at as string) ?? now,
           now,
+          authority,
+          threadId,
+          counterEvidenceCount,
         );
       sql
         .prepare("INSERT INTO memory_versions VALUES(?,?,?,?,?,?,?,?,?)")
@@ -321,7 +434,7 @@ export class MemoryService {
       new Date(at).toISOString(),
       new Date(knownAt).toISOString(),
       allProjects ? undefined : projectPath ? canonicalPath(projectPath) : "",
-    );
+    ).map(preferenceRecord);
   }
 
   private rankLexical(query: string, candidates: any[], limit: number): any[] {
@@ -365,6 +478,31 @@ export class MemoryService {
       .slice(0, Math.min(100, Math.max(1, limit)));
   }
 
+  /**
+   * Error-triggered recall: only invoked when a tool call fails, matching high-relevance
+   * past experience against the error message (returns empty when no strong match exists).
+   */
+  recallExperienceOnError(
+    errorText: string,
+    projectPath = "",
+    limit = 2,
+    minScore = 3,
+  ): Array<{ id: string; body: string; score: number; scope: string }> {
+    const query = errorText.trim();
+    if (!query) return [];
+    const expCandidates = this.candidates(projectPath, new Date().toISOString(), new Date().toISOString())
+      .filter((item) => item.kind === "experience");
+    if (!expCandidates.length) return [];
+    return this.rankLexical(query, expCandidates, Math.max(1, Math.min(10, limit)))
+      .filter((item) => Number(item.score ?? 0) >= minScore)
+      .map((item) => ({
+        id: String(item.id),
+        body: String(item.body),
+        score: Number(item.score),
+        scope: String(item.scope ?? ""),
+      }));
+  }
+
   buildContext(
     query: string,
     projectPath: string,
@@ -378,14 +516,26 @@ export class MemoryService {
       .reverse()) {
       const key = `${item.kind}:${item.attribute || item.id}`;
       const old = preferences.get(key);
-      if (!old || (item.scope === projectPath && old.scope !== projectPath))
+      const itemScopeWin = item.scope === projectPath && old?.scope !== projectPath;
+      const sameScopeHigherAuthority =
+        old &&
+        (item.scope === projectPath) === (old.scope === projectPath) &&
+        AUTHORITY_RANK[resolveAuthority(item.origin, item.authority)] >
+          AUTHORITY_RANK[resolveAuthority(old.origin, old.authority)];
+      if (!old || itemScopeWin || sameScopeHigherAuthority)
         preferences.set(key, item);
     }
     const selected = new Map<string, any>();
     let chars = 0;
+    const recalled = this.recall(query, projectPath, 30).filter(
+      (item) =>
+        !query.trim() ||
+        item.kind !== "experience" ||
+        Number(item.score ?? 0) >= 3,
+    );
     for (const item of [
       ...preferences.values(),
-      ...this.recall(query, projectPath, 30),
+      ...recalled,
     ]) {
       if (selected.has(item.id) || chars + item.body.length > budget) continue;
       selected.set(item.id, item);
@@ -450,6 +600,8 @@ export class MemoryService {
       usage: this.database.sql
         .prepare("SELECT * FROM memory_usage WHERE item_id=?")
         .all(id),
+      superseded: this.database.sql.prepare("SELECT * FROM memory_supersessions WHERE item_id=?").get(id),
+      replaces: this.database.sql.prepare("SELECT * FROM memory_supersessions WHERE replacement_id=?").all(id),
     };
   }
 
@@ -491,6 +643,7 @@ export class MemoryService {
       sql.prepare("DELETE FROM memory_index_jobs WHERE item_id=?").run(id);
       this.changed(id, Number(item.version), false);
       if (purge) {
+        sql.prepare("DELETE FROM memory_supersessions WHERE item_id=? OR replacement_id=?").run(id, id);
         sql
           .prepare(
             "UPDATE memory_items SET body='',value_json=NULL,attribute='' WHERE id=?",
@@ -523,17 +676,7 @@ export class MemoryService {
   }
 
   propose(raw: MemoryWrite, targetId?: string): any {
-    const previous = targetId ? this.get(targetId) : undefined;
-    const input = this.validate({
-      ...(previous
-        ? {
-            key: previous.attribute,
-            value: previous.value,
-            projectPath: previous.scope,
-          }
-        : {}),
-      ...raw,
-    });
+    const input = this.prepare(raw, targetId);
     if (!input.sourceId) throw new Error("推断候选需要原始来源");
     const roots = this.sourceRoots(
       input.sourceId,
@@ -549,18 +692,21 @@ export class MemoryService {
       roots.some((root) => this.excluded(root))
     )
       throw new Error("该来源已排除重新提取");
+    const matches = this.preferenceMatches(input);
     const existing = targetId
       ? this.get(targetId)
-      : input.key
+      : matches[0] ?? (input.key
         ? this.list({ projectPath: input.projectPath }).find(
             (row) =>
               row.scope === input.projectPath &&
               row.kind === input.kind &&
               row.attribute === input.key,
           )
-        : undefined;
+        : undefined);
     targetId = targetId ?? existing?.id;
     if (targetId && !existing) throw new Error("目标记忆不存在");
+    if (input.expectedVersion !== undefined && Number(existing?.version ?? 0) !== input.expectedVersion)
+      throw new ConflictError("记忆版本冲突，请重新读取后提交候选");
     const id = createHash("sha256")
       .update(
         JSON.stringify([
@@ -569,32 +715,188 @@ export class MemoryService {
           existing?.version ?? 0,
           input.kind,
           input.key,
+          input.value,
           input.text,
           input.projectPath,
           roots.sort(),
+          matches.map((item) => [item.id, item.version]).sort(),
         ]),
       )
       .digest("hex");
     const previousProposal = this.database.sql
-      .prepare("SELECT id,status FROM memory_proposals WHERE id=?")
-      .get(id);
-    if (previousProposal) return previousProposal;
+      .prepare("SELECT id,status,payload FROM memory_proposals WHERE id=?")
+      .get(id) as { id: string; status: string; payload: string } | undefined;
+    if (previousProposal) {
+      const prevPayload = JSON.parse(previousProposal.payload);
+      return {
+        id: previousProposal.id,
+        status: previousProposal.status,
+        baseVersion: existing?.version,
+        ...(prevPayload.authorityConflict ? { authorityConflict: true, conflictReason: prevPayload.conflictReason } : {}),
+        ...(prevPayload.authorityDrift ? { authorityDrift: true } : {}),
+      };
+    }
+    const proposedAuthority = resolveAuthority(input.origin, input.authority);
+    const currentAuthority: MemoryAuthority | undefined = existing
+      ? resolveAuthority(existing.origin, existing.authority)
+      : undefined;
+    const authorityConflict =
+      !!existing &&
+      !!currentAuthority &&
+      AUTHORITY_RANK[proposedAuthority] < AUTHORITY_RANK[currentAuthority];
+    let semanticConflicts: SemanticConflictMatch[] = [];
+    if (["profile", "preference"].includes(input.kind) && !input.key) {
+      const scopedPrefs = this.list({ projectPath: input.projectPath ?? "" })
+        .filter((item) => item.scope === (input.projectPath ?? "") && item.kind === input.kind && item.id !== targetId);
+      semanticConflicts = detectFreeTextPolarityConflict(input.text, scopedPrefs);
+    }
+    let status: "pending" | "suppressed" = "pending";
+    let authorityDrift = false;
+    let counterEvidenceCount = Number(existing?.counter_evidence_count ?? 0);
+    let conflictReason: string | undefined = semanticConflicts[0]?.reason;
+    if (authorityConflict && existing) {
+      if (currentAuthority === "explicit_locked") {
+        counterEvidenceCount += 1;
+        this.database.sql
+          .prepare("UPDATE memory_items SET counter_evidence_count=? WHERE id=?")
+          .run(counterEvidenceCount, existing.id);
+        if (counterEvidenceCount < 3) {
+          status = "suppressed";
+          conflictReason = "与用户锁定偏好冲突，已静默抑制并累计反向证据";
+        } else {
+          authorityDrift = true;
+          conflictReason = `检测到连续 ${counterEvidenceCount} 次反向行为，建议确认是否更新已锁定的偏好`;
+        }
+      } else {
+        conflictReason = "与用户显式设置冲突（用户显式 > Agent 推断）";
+      }
+    }
     this.database.sql
-      .prepare("INSERT INTO memory_proposals VALUES(?,?,?,?,'pending',?,?)")
+      .prepare("INSERT INTO memory_proposals VALUES(?,?,?,?,?,?,?)")
       .run(
         id,
         this.owner,
         targetId ?? null,
         existing?.version ?? null,
+        status,
         JSON.stringify({
           ...input,
+          proposedAuthority,
+          ...(currentAuthority ? { currentAuthority } : {}),
+          ...(authorityConflict ? { authorityConflict: true, conflictReason } : {}),
+          ...(authorityDrift ? { authorityDrift: true, counterEvidenceCount } : {}),
+          ...(semanticConflicts.length ? { semanticConflict: true, semanticConflicts, conflictReason } : {}),
           rootSourceIds: roots,
           independentSources: roots.length,
           confidence: Math.min(0.89, 0.45 + Math.log2(roots.length + 1) * 0.12),
+          conflicts: matches.map((item) => ({ id: item.id, version: item.version, body: item.body, value: item.value, authority: item.authority })),
         }),
         new Date().toISOString(),
       );
-    return { id, status: "pending", baseVersion: existing?.version };
+    return {
+      id,
+      status,
+      baseVersion: existing?.version,
+      ...(authorityConflict ? { authorityConflict: true, currentAuthority, proposedAuthority, conflictReason } : {}),
+      ...(authorityDrift ? { authorityDrift: true, counterEvidenceCount } : {}),
+      ...(semanticConflicts.length ? { semanticConflict: true, semanticConflicts, conflictReason } : {}),
+      ...(status === "suppressed" ? { counterEvidenceCount } : {}),
+    };
+  }
+
+  setConflictJudge(judge: SemanticConflictJudge): void {
+    this.conflictJudge = judge;
+  }
+
+  /** Async write that runs optional LLM NLI conflict checking for free-text preferences. */
+  async writeWithSemanticCheck(raw: MemoryWrite, targetId?: string, observedRunId?: string): Promise<any> {
+    const result = this.write(raw, targetId, observedRunId);
+    if (!this.conflictJudge || !result?.proposal || !["profile", "preference"].includes(raw.kind)) {
+      return result;
+    }
+    const candidates = this.list({ projectPath: raw.projectPath ?? "" })
+      .filter((item) => item.scope === (raw.projectPath ? canonicalPath(raw.projectPath) : "") && item.kind === raw.kind && !item.attribute)
+      .slice(0, 8)
+      .map((item) => ({ id: item.id, version: Number(item.version), body: String(item.body), authority: item.authority }));
+    if (!candidates.length) return result;
+    const judged = await this.conflictJudge(raw.text, candidates);
+    const contradictions = judged.filter((j) => j.relation === "contradiction");
+    if (!contradictions.length) return result;
+    const semanticConflicts = contradictions
+      .map((c) => {
+        const hit = candidates.find((item) => item.id === c.itemId);
+        return hit ? { itemId: hit.id, version: hit.version, body: hit.body, authority: hit.authority, reason: c.reason ?? "NLI 判定为语义矛盾" } : undefined;
+      })
+      .filter(Boolean);
+    if (semanticConflicts.length) {
+      const row = this.database.sql.prepare("SELECT payload FROM memory_proposals WHERE id=?").get(result.proposal.id) as { payload: string } | undefined;
+      if (row) {
+        const payload = JSON.parse(row.payload);
+        const merged = [...(payload.semanticConflicts ?? []), ...semanticConflicts];
+        this.database.sql
+          .prepare("UPDATE memory_proposals SET payload=? WHERE id=?")
+          .run(JSON.stringify({ ...payload, semanticConflict: true, semanticConflicts: merged, conflictReason: (semanticConflicts[0] as any).reason }), result.proposal.id);
+      }
+      return {
+        ...result,
+        proposal: { ...result.proposal, semanticConflict: true, semanticConflicts },
+      };
+    }
+    return result;
+  }
+
+  /** Lock or unlock an explicit preference so single background inferences stay suppressed. */
+  lockPreference(id: string, locked = true, expectedVersion?: number): any {
+    return this.database.transaction(() => {
+      const existing = this.get(id);
+      if (!existing || existing.status !== "active") throw new Error("记忆不存在或已停用");
+      if (expectedVersion !== undefined && Number(existing.version) !== expectedVersion)
+        throw new ConflictError("记忆版本冲突，请重新读取后修改");
+      const authority: MemoryAuthority = locked ? "explicit_locked" : "explicit";
+      this.database.sql
+        .prepare("UPDATE memory_items SET authority=?, counter_evidence_count=0, updated_at=? WHERE id=? AND owner=?")
+        .run(authority, this.clock(), id, this.owner);
+      const updated = this.get(id);
+      this.timeline.record(updated);
+      this.changed(id, Number(updated.version));
+      return updated;
+    });
+  }
+
+  /** Recall chronological events for an explicit threadId or match recent related events within a time window. */
+  recallThread(
+    query: string,
+    options: { projectPath?: string; windowDays?: number; limit?: number; threadId?: string } = {},
+  ): { threadId?: string; events: any[]; rollingSummary: string } {
+    const limit = Math.max(1, Math.min(20, options.limit ?? 5));
+    if (options.threadId?.trim()) {
+      const events = this.database.sql
+        .prepare(
+          "SELECT * FROM memory_items WHERE owner=? AND thread_id=? AND status='active' ORDER BY valid_from ASC, created_at ASC LIMIT ?",
+        )
+        .all(this.owner, options.threadId.trim(), limit)
+        .map((row: any) => ({
+          ...row,
+          value: row.value_json ? JSON.parse(String(row.value_json)) : undefined,
+        }));
+      const rollingSummary = events
+        .map((e) => `[${String(e.valid_from).slice(0, 10)}] ${String(e.body)}`)
+        .join(" -> ");
+      return { threadId: options.threadId.trim(), events, rollingSummary };
+    }
+    const windowDays = Math.max(1, Math.min(90, options.windowDays ?? 14));
+    const cutoff = Date.now() - windowDays * 24 * 60 * 60 * 1000;
+    const matched = this.recall(query, options.projectPath ?? "", limit)
+      .filter((item) => Date.parse(String(item.valid_from ?? item.created_at)) >= cutoff);
+    if (!matched.length) return { events: [], rollingSummary: "" };
+    const top = matched[0];
+    const threadId = String(top.thread_id || top.id);
+    if (top.thread_id) {
+      return this.recallThread(query, { ...options, threadId });
+    }
+    const events = [top];
+    const rollingSummary = `[${String(top.valid_from).slice(0, 10)}] ${String(top.body)}`;
+    return { threadId, events, rollingSummary };
   }
 
   proposals(): any[] {
@@ -603,10 +905,130 @@ export class MemoryService {
         "SELECT * FROM memory_proposals WHERE owner=? ORDER BY created_at DESC",
       )
       .all(this.owner)
-      .map((row) => ({ ...row, input: JSON.parse(String(row.payload)) }));
+      .map((row: any) => {
+        const input = JSON.parse(String(row.payload));
+        const current = row.item_id ? this.get(String(row.item_id)) : undefined;
+        const confidence = Number(input.confidence ?? 0.57);
+        const confidenceLevel: "high" | "medium" | "low" =
+          confidence >= 0.7 ? "high" : confidence >= 0.6 ? "medium" : "low";
+        const shouldPrompt =
+          row.status === "pending" &&
+          (confidence >= 0.7 ||
+            !!input.authorityConflict ||
+            !!input.authorityDrift ||
+            !!input.semanticConflict ||
+            !!input.crossProjectPromotion);
+        return {
+          ...row,
+          input,
+          current,
+          confidence,
+          confidenceLevel,
+          shouldPrompt,
+          stale: !!row.item_id && (!current || current.status !== "active" || current.version !== row.base_version),
+          alternatives: row.status === "pending" && !input.key ? this.list({ projectPath: input.projectPath })
+            .filter((item) => item.scope === input.projectPath && item.kind === input.kind &&
+              (!preferenceSchema[item.attribute] || input.value !== undefined)).slice(0, 100) : [],
+        };
+      })
+      .sort((a, b) => {
+        const rankStatus = (s: string) => (s === "pending" ? 2 : s === "suppressed" ? 1 : 0);
+        const statusDiff = rankStatus(b.status) - rankStatus(a.status);
+        if (statusDiff !== 0) return statusDiff;
+        const promptDiff = Number(b.shouldPrompt) - Number(a.shouldPrompt);
+        if (promptDiff !== 0) return promptDiff;
+        if (b.confidence !== a.confidence) return b.confidence - a.confidence;
+        return String(b.created_at).localeCompare(String(a.created_at));
+      });
   }
 
-  resolveProposal(id: string, accept: boolean): any {
+  /** Proposals that meet prompt threshold (high confidence or explicit/semantic conflict). */
+  promptableProposals(): any[] {
+    return this.proposals().filter((p) => p.shouldPrompt);
+  }
+
+  /**
+   * Detect preferences that appear consistently across >= minProjects distinct project scopes
+   * and propose promoting them to global scope (never auto-escalating without user confirmation).
+   */
+  detectCrossProjectPromotions(minProjects = 3): any[] {
+    const threshold = Math.max(2, Math.min(20, minProjects));
+    const allActive = this.list({ kind: "preference" }).map(preferenceRecord);
+    const globalByAttr = new Map<string, any>();
+    for (const item of allActive) {
+      if (item.scope === "" && item.attribute) globalByAttr.set(item.attribute, item);
+    }
+
+    const groups = new Map<string, { attribute: string; value: unknown; text: string; items: any[] }>();
+    for (const item of allActive) {
+      if (!item.scope || !item.attribute || item.value === undefined) continue;
+      const valueKey = JSON.stringify(item.value);
+      const groupKey = `${item.attribute}=${valueKey}`;
+      const existingGroup = groups.get(groupKey);
+      if (existingGroup) {
+        if (!existingGroup.items.some((x) => x.scope === item.scope)) {
+          existingGroup.items.push(item);
+        }
+      } else {
+        groups.set(groupKey, {
+          attribute: item.attribute,
+          value: item.value,
+          text: String(item.body),
+          items: [item],
+        });
+      }
+    }
+
+    const created: any[] = [];
+    for (const group of groups.values()) {
+      if (group.items.length < threshold) continue;
+      const globalExisting = globalByAttr.get(group.attribute);
+      if (globalExisting && JSON.stringify(globalExisting.value) === JSON.stringify(group.value)) {
+        continue;
+      }
+      const scopes = group.items.map((i) => String(i.scope)).sort();
+      const sourceId = `promotion:${group.attribute}:${createHash("sha256").update(JSON.stringify([scopes, group.value])).digest("hex").slice(0, 16)}`;
+      const rootIds = group.items.map((i) => `item:${i.id}:v${i.version}`);
+      const proposal = this.propose(
+        {
+          kind: "preference",
+          key: group.attribute,
+          value: group.value,
+          text: group.text,
+          projectPath: "",
+          origin: "inferred",
+          sourceType: "cross_project_promotion",
+          sourceId,
+          rootSourceIds: rootIds,
+          reason: `检测到 ${scopes.length} 个独立项目均使用该偏好，建议升级为全局默认`,
+          ...(globalExisting ? { expectedVersion: Number(globalExisting.version) } : {}),
+        },
+        globalExisting?.id,
+      );
+      const row = this.database.sql
+        .prepare("SELECT payload FROM memory_proposals WHERE id=?")
+        .get(proposal.id) as { payload: string } | undefined;
+      if (row) {
+        const payload = JSON.parse(row.payload);
+        if (!payload.crossProjectPromotion) {
+          this.database.sql
+            .prepare("UPDATE memory_proposals SET payload=? WHERE id=?")
+            .run(
+              JSON.stringify({
+                ...payload,
+                crossProjectPromotion: true,
+                promotedFromScopes: scopes,
+              }),
+              proposal.id,
+            );
+        }
+      }
+      created.push({ ...proposal, attribute: group.attribute, promotedFromScopes: scopes });
+    }
+    return created;
+  }
+
+  resolveProposal(id: string, accept: boolean, resolution?: { targetId: string | null; expectedVersion?: number }): any {
     return this.database.transaction(() => {
       const proposal = this.database.sql
         .prepare(
@@ -617,22 +1039,58 @@ export class MemoryService {
       const input = JSON.parse(String(proposal.payload));
       let item;
       if (accept) {
-        if (
-          this.database.sql
-            .prepare(
-              "SELECT 1 FROM memory_source_exclusions WHERE owner=? AND source_hash=?",
-            )
-            .get(this.owner, this.hash(input.sourceId))
-        )
+        if (this.excluded(input.sourceId) || (input.rootSourceIds ?? []).some((root: string) => this.excluded(root)))
           throw new Error("该来源已被遗忘");
+        let targetId = (proposal.item_id as string | undefined) ?? undefined;
+        let expectedVersion = proposal.base_version ?? 0;
+        if (resolution) {
+          targetId = resolution.targetId ?? undefined;
+          const target = targetId ? preferenceRecord(this.get(targetId) ?? {}) : undefined;
+          if (targetId && (!target || target.scope !== input.projectPath || target.kind !== input.kind || target.status !== "active"))
+            throw new ConflictError("替换目标的作用域、类型或状态不匹配，请重新选择");
+          if (targetId && resolution.expectedVersion === undefined)
+            throw new ConflictError("确认替换需要当前版本");
+          if (input.key && target && target.attribute !== input.key)
+            throw new ConflictError("替换目标不是同一偏好属性");
+          expectedVersion = resolution.expectedVersion ?? 0;
+          if (!input.key && target?.attribute) input.key = target.attribute;
+        }
+        if (["profile", "preference"].includes(input.kind) && !input.key && !targetId && !resolution)
+          throw new ConflictError("未识别属性的偏好需要选择替换目标或明确独立新增");
+        if (preferenceSchema[input.key] && input.value === undefined)
+          throw new ConflictError("该属性缺少明确值，请补充偏好后重新保存");
+        const conflicts = input.conflicts ?? [];
+        for (const conflict of conflicts) {
+          const current = this.get(conflict.id);
+          const version = conflict.id === targetId && resolution ? expectedVersion : conflict.version;
+          if (!current || current.status !== "active" || current.version !== version)
+            throw new ConflictError("候选生成后偏好已变化，请重新核对");
+        }
+        // Retire only the exact same-property records shown at proposal time.
+        // This is supersession, not forgetting: sources and history remain available.
+        const retired = conflicts.filter((conflict: any) => conflict.id !== targetId);
+        if (retired.length && !targetId) throw new ConflictError("合并偏好需要选择保留的记录");
+        for (const conflict of retired) {
+          const current = preferenceRecord(this.get(conflict.id));
+          if (current.scope !== input.projectPath || current.kind !== input.kind || current.attribute !== input.key)
+            throw new ConflictError("冲突记录已变化，请重新核对");
+          this.database.sql.prepare("UPDATE memory_items SET status='inactive',updated_at=? WHERE id=?")
+            .run(this.clock(), current.id);
+          this.database.sql.prepare("DELETE FROM memory_search WHERE item_id=?").run(current.id);
+          this.database.sql.prepare("DELETE FROM memory_vectors WHERE item_id=?").run(current.id);
+          this.database.sql.prepare("DELETE FROM memory_index_jobs WHERE item_id=?").run(current.id);
+          this.database.sql.prepare("INSERT OR REPLACE INTO memory_supersessions VALUES(?,?,?,?)")
+            .run(current.id, targetId!, current.version, this.clock());
+          this.changed(current.id, current.version, false);
+        }
         item = this.save(
           {
             ...input,
             origin: "correction",
-            reason: "用户确认推断候选",
-            expectedVersion: proposal.base_version ?? undefined,
+            reason: "用户确认偏好或推断候选",
+            expectedVersion,
           },
-          (proposal.item_id as string | undefined) ?? undefined,
+          targetId,
         );
       }
       this.database.sql
@@ -1006,19 +1464,26 @@ export class MemoryService {
       cached.expires <= Date.now()
     ) {
       const preferences = new Map<string, any>();
+      const conflicts = new Set<string>();
       for (const item of this.recall("", input.projectPath, 100000)) {
         const id = profileKey(item);
         if (id === undefined) continue;
         const old = preferences.get(id);
+        if (old && item.attribute && old.id !== item.id && item.scope === old.scope &&
+          ["explicit", "correction"].includes(item.origin) === ["explicit", "correction"].includes(old.origin) &&
+          JSON.stringify(item.value ?? item.body) !== JSON.stringify(old.value ?? old.body)) conflicts.add(id);
         if (
           !old ||
           (!!item.scope && !old.scope) ||
           (item.scope === old.scope &&
             ["explicit", "correction"].includes(item.origin) &&
             !["explicit", "correction"].includes(old.origin))
-        )
+        ) {
           preferences.set(id, item);
+          conflicts.delete(id);
+        }
       }
+      for (const id of conflicts) preferences.delete(id);
       const boundary = this.database.sql
         .prepare(
           "SELECT min(t) AS t FROM (SELECT valid_from AS t FROM memory_items WHERE owner=? AND status='active' UNION ALL SELECT valid_until FROM memory_items WHERE owner=? AND status='active') WHERE t>?",

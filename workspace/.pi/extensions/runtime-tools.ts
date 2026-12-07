@@ -327,7 +327,7 @@ export default function runtimeTools(pi: any): void {
   );
   register(
     "remember",
-    '保存用户明确要求记住的内容。完整 text 必填，结构化 key/value 可省略。先给结论的偏好可用 key="communication.conclusionFirst", value=true；字符串值必须带双引号。推断使用 memory_propose。',
+    '保存用户明确要求长期记住的内容。全局与项目范围必须明确。回答语言使用 communication.language，简洁程度用 communication.concise，先给结论用 communication.conclusionFirst；同一属性的修改更新已有记录。已有准确 ID 和版本时使用 memory_correct，否则先 recall。常见纯文本会由服务端归一化；语义不明确时返回 pending 候选，尚未生效，不能报告为已记住。推断使用 memory_propose；临时、条件性要求不能直接写成永久默认。',
     toolContracts.find((tool) => tool.name === "remember")!.input,
     "memory/remember",
   );

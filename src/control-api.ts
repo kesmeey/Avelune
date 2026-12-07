@@ -63,6 +63,21 @@ interface ControlDeps {
   shutdown?: () => void;
   cancelQueued?: (id: string) => boolean;
   files?: (identity: RunIdentity, action: string, input: any) => Promise<any>;
+  healthDiagnostics?: () => Promise<unknown>;
+  fastPath?: (text: string, conversationId?: string) => Promise<unknown>;
+  watches?: {
+    list: () => unknown;
+    add: (input: any) => unknown;
+    dismiss: (id: string) => unknown;
+    scan?: () => Promise<unknown>;
+  };
+  briefs?: {
+    list: () => unknown;
+    run: () => Promise<unknown>;
+  };
+  persona?: (patch?: any) => unknown;
+  memoryDigest?: (days?: number) => unknown;
+  backupExport?: (passphrase?: string) => unknown;
 }
 
 export class ControlApi {
@@ -76,6 +91,9 @@ export class ControlApi {
       deps.runs.policy,
       deps.redact,
       deps.artifactRoot,
+    );
+    this.tools.setExperienceResolver((errorText, projectPath) =>
+      deps.memory.recallExperienceOnError(errorText, projectPath, 2),
     );
     deps.database.sql.exec(
       "CREATE TABLE IF NOT EXISTS upload_resources(upload_id TEXT PRIMARY KEY REFERENCES uploads(id),conversation_id TEXT NOT NULL,mime_type TEXT NOT NULL,expires_at TEXT NOT NULL,source_hash TEXT,artifact_id TEXT)",
@@ -333,8 +351,8 @@ export class ControlApi {
               if (!item || (item.scope && item.scope !== projectPath))
                 throw new PermissionError("记忆超出运行作用域");
             }
-            if (action === "recall")
-              result = await this.deps.memory.search(
+            if (action === "recall") {
+              const recalled = await this.deps.memory.search(
                 String(input.query ?? ""),
                 projectPath,
                 Number(input.limit ?? 20),
@@ -345,7 +363,9 @@ export class ControlApi {
                   signal: currentToolSignal(),
                 },
               );
-            else if (action === "explain") {
+              result = recalled;
+              this.deps.memory.observe(identity.runId, recalled);
+            } else if (action === "explain") {
               const detail = this.deps.memory.explain(String(input.id));
               result = {
                 ...detail,
@@ -391,10 +411,11 @@ export class ControlApi {
                 sourceType: "run",
                 rootSourceIds: this.deps.memory.sourceRoots(identity.runId),
               };
-              result =
-                action === "propose"
-                  ? this.deps.memory.propose(memoryInput, input.id)
-                  : this.deps.memory.remember(memoryInput, input.id);
+              if (action === "propose") result = this.deps.memory.propose(memoryInput, input.id);
+              else {
+                const saved = this.deps.memory.write(memoryInput, input.id, identity.runId);
+                result = saved.item ?? { ...saved.proposal, reviewReason: saved.reviewReason, message: "已提交待确认候选，尚未生效，不要报告为已更新偏好" };
+              }
             } else throw new Error("记忆操作无效");
           } else if (p === "/api/tools/tasks") {
             this.deps.runs.policy.check(
@@ -666,16 +687,21 @@ export class ControlApi {
         this.json(res, { ok: true });
         return true;
       }
+      if (p === "/api/memory-preview" && method === "POST") {
+        const input = await this.body(req);
+        this.json(res, this.deps.memory.preview(input, input.id));
+        return true;
+      }
       if (p === "/api/memories") {
         if (method === "POST") {
           const input = await this.body(req);
-          const item = this.deps.memory.remember({
+          const saved = this.deps.memory.write({
             ...input,
             origin: "explicit",
             sourceType: "user",
             sourceId: "ui:" + randomUUID(),
           });
-          this.json(res, { ok: true, item });
+          this.json(res, { ok: true, ...saved });
         } else {
           const query = url.searchParams.get("q");
           this.json(res, {
@@ -757,7 +783,7 @@ export class ControlApi {
           }
           this.json(res, {
             ok: true,
-            item: this.deps.memory.remember(
+            ...this.deps.memory.write(
               {
                 kind: old.kind,
                 text: old.body,
@@ -785,11 +811,13 @@ export class ControlApi {
       }
       const proposal = /^\/api\/memory-proposals\/([^/]+)$/.exec(p);
       if (proposal && method === "POST") {
+        const input = await this.body(req);
         this.json(res, {
           ok: true,
           result: this.deps.memory.resolveProposal(
             proposal[1],
-            Boolean((await this.body(req)).accept),
+            Boolean(input.accept),
+            Object.hasOwn(input, "targetId") ? { targetId: input.targetId, expectedVersion: input.expectedVersion } : undefined,
           ),
         });
         return true;
@@ -848,6 +876,72 @@ export class ControlApi {
             scheduler: this.deps.runs.schedulerStatus(),
           },
         );
+        return true;
+      }
+      if (p === "/api/health-diagnostics") {
+        this.json(
+          res,
+          (await this.deps.healthDiagnostics?.()) ?? { ok: true, checks: {}, hints: [] },
+        );
+        return true;
+      }
+      if (p === "/api/fast-path" && method === "POST") {
+        const input = await this.body(req);
+        const result = (await this.deps.fastPath?.(
+          String(input.text ?? ""),
+          typeof input.conversationId === "string" ? input.conversationId : undefined,
+        )) ?? { handled: false };
+        this.json(res, result);
+        return true;
+      }
+      if (p === "/api/watches") {
+        if (method === "GET") {
+          this.json(res, { watches: this.deps.watches?.list() ?? [] });
+        } else if (method === "POST") {
+          const input = await this.body(req);
+          this.json(res, { ok: true, watch: this.deps.watches?.add(input) });
+        }
+        return true;
+      }
+      if (p === "/api/watches/scan" && method === "POST") {
+        this.json(res, { ok: true, result: await this.deps.watches?.scan?.() });
+        return true;
+      }
+      const watchDismiss = /^\/api\/watches\/([^/]+)\/dismiss$/.exec(p);
+      if (watchDismiss && method === "POST") {
+        this.json(res, { ok: true, watch: this.deps.watches?.dismiss(watchDismiss[1]) });
+        return true;
+      }
+      if (p === "/api/briefs") {
+        this.json(res, { briefs: this.deps.briefs?.list() ?? [] });
+        return true;
+      }
+      if (p === "/api/briefs/run" && method === "POST") {
+        const brief = await this.deps.briefs?.run();
+        this.json(res, { ok: Boolean(brief), brief: brief ?? null });
+        return true;
+      }
+      if (p === "/api/persona") {
+        this.json(
+          res,
+          this.deps.persona?.(method === "PATCH" ? await this.body(req) : undefined) ?? {},
+        );
+        return true;
+      }
+      if (p === "/api/memory-digest") {
+        const days = Number(url.searchParams.get("days") ?? 7);
+        this.json(
+          res,
+          this.deps.memoryDigest?.(Number.isFinite(days) && days > 0 ? days : 7) ?? {},
+        );
+        return true;
+      }
+      if (p === "/api/backup/export" && method === "POST") {
+        const input = await this.body(req);
+        const bundle = this.deps.backupExport?.(
+          typeof input.passphrase === "string" ? input.passphrase : undefined,
+        );
+        this.json(res, { ok: true, bundle });
         return true;
       }
       if (p === "/api/inputs") {

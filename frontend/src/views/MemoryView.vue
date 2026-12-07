@@ -12,6 +12,9 @@ const detail = ref<any>();
 const editing = ref(false);
 const form = ref({ text: "", kind: "preference", key: "", projectPath: "" });
 const saving = ref(false);
+const preview = ref<any>();
+const notice = ref("");
+const proposalTargets = ref<Record<string, string>>({});
 const project = ref(""),
   at = ref(""),
   knownAt = ref(""),
@@ -19,7 +22,28 @@ const project = ref(""),
   schema = ref<Record<string, any>>({}),
   index = ref<any>({}),
   imports = ref<any[]>([]),
-  jobs = ref<any[]>([]);
+  jobs = ref<any[]>([]),
+  digest = ref<any>(),
+  watches = ref<any[]>([]),
+  briefs = ref<any[]>([]),
+  watchEntity = ref(""),
+  watchCondition = ref("发布"),
+  watchBusy = ref(false),
+  briefNotice = ref("");
+async function addWatchItem() {
+  if (!watchEntity.value.trim()) return;
+  try {
+    await post("/api/watches", {
+      entity: watchEntity.value,
+      triggerCondition: watchCondition.value,
+    });
+    watchEntity.value = "";
+    await load();
+  } catch (error) {
+    report(error);
+  }
+}
+watch([form, valueJson], () => { preview.value = undefined; }, { deep: true });
 watch(() => state.revision, load);
 const kinds: Record<string, string> = {
   profile: "用户档案",
@@ -46,18 +70,26 @@ async function load() {
     if (at.value) params.set("at", new Date(at.value).toISOString());
     if (knownAt.value)
       params.set("knownAt", new Date(knownAt.value).toISOString());
-    const [data, definitions, indexState, jobState] = await Promise.all([
+    const [data, definitions, indexState, jobState, digestData, watchData, briefData] = await Promise.all([
       api("/api/memories?" + params),
       api("/api/memory-schema"),
       api("/api/memory-index"),
       api("/api/background-jobs"),
+      api("/api/memory-digest").catch(() => undefined),
+      api("/api/watches").catch(() => ({ watches: [] })),
+      api("/api/briefs").catch(() => ({ briefs: [] })),
     ]);
     items.value = data.items;
     proposals.value = data.proposals;
+    for (const proposal of data.proposals)
+      if (!(proposal.id in proposalTargets.value)) proposalTargets.value[proposal.id] = proposal.item_id ?? "";
     imports.value = data.imports;
     schema.value = definitions;
     index.value = indexState;
     jobs.value = jobState.jobs;
+    digest.value = digestData;
+    watches.value = watchData.watches ?? [];
+    briefs.value = briefData.briefs ?? [];
   } catch (error) {
     report(error);
   }
@@ -66,6 +98,7 @@ async function open(item: any) {
   try {
     selected.value = item;
     detail.value = await api("/api/memories/" + item.id);
+    selected.value = detail.value.item;
     editing.value = false;
   } catch (error) {
     report(error);
@@ -77,8 +110,12 @@ function create() {
   form.value = { text: "", kind: "preference", key: "", projectPath: "" };
   editing.value = true;
   valueJson.value = "";
+  preview.value = undefined;
+  notice.value = "";
 }
 function edit() {
+  preview.value = undefined;
+  notice.value = "";
   valueJson.value =
     selected.value.value === undefined
       ? ""
@@ -98,17 +135,33 @@ async function save() {
       ...form.value,
       ...(valueJson.value.trim() ? { value: JSON.parse(valueJson.value) } : {}),
     };
-    const data = selected.value
-      ? await api("/api/memories/" + selected.value.id, {
+    const fingerprint = JSON.stringify(input);
+    if (!preview.value || preview.value.fingerprint !== fingerprint) {
+      const checked = await post("/api/memory-preview", { ...input, ...(selected.value ? { id: selected.value.id } : {}) });
+      preview.value = { ...checked, fingerprint };
+      if (checked.action !== "create") return;
+    }
+    const checked = preview.value;
+    const target = selected.value ?? checked.current;
+    const data = target && checked.action === "update"
+      ? await api("/api/memories/" + target.id, {
           method: "PATCH",
           body: JSON.stringify({
-            ...input,
-            expectedVersion: selected.value.version,
+            ...checked.input,
+            expectedVersion: target.version,
           }),
         })
       : await post("/api/memories", input);
     await load();
-    await open(data.item);
+    preview.value = undefined;
+    if (data.item) {
+      notice.value = data.item.version > 1 ? "偏好已更新，旧内容保留在修订历史中。" : "记忆已保存。";
+      await open(data.item);
+    } else {
+      editing.value = false;
+      selected.value = undefined;
+      notice.value = "已加入待确认候选，确认后才会生效。";
+    }
   } catch (error) {
     report(error);
   } finally {
@@ -142,11 +195,29 @@ async function forget(purge: boolean) {
 }
 async function resolve(id: string, accept: boolean) {
   try {
-    await post("/api/memory-proposals/" + id, { accept });
+    const proposal = proposals.value.find((item) => item.id === id);
+    const body: any = { accept };
+    if (accept && needsChoice(proposal)) {
+      const targetId = proposalTargets.value[id];
+      if (!targetId) throw new Error("请选择替换已有偏好或独立新增");
+      body.targetId = targetId === "__new__" ? null : targetId;
+      if (body.targetId) body.expectedVersion = proposal.alternatives.find((item: any) => item.id === body.targetId)?.version;
+    } else if (accept && proposal.stale && proposal.current?.status === "active") {
+      body.targetId = proposal.current.id;
+      body.expectedVersion = proposal.current.version;
+    }
+    await post("/api/memory-proposals/" + id, body);
+    notice.value = accept ? "已采用，后续对话将读取更新后的偏好。" : "已拒绝该候选。";
     await load();
   } catch (error) {
     report(error);
   }
+}
+function needsChoice(proposal: any) {
+  return ["profile", "preference"].includes(proposal?.input.kind) && !proposal.input.key;
+}
+function displayValue(item: any) {
+  return item?.value === undefined ? item?.body ?? "尚无记录" : JSON.stringify(item.value);
 }
 onMounted(load);
 </script>
@@ -161,6 +232,7 @@ onMounted(load);
       </div>
       <button class="primary" @click="create">＋ 添加记忆</button>
     </div>
+    <p v-if="notice" class="muted" role="status">{{ notice }}</p>
     <div class="toolbar">
       <input
         v-model="query"
@@ -243,7 +315,7 @@ onMounted(load);
                 required
                 maxlength="20000"
               ></textarea></label
-            ><label
+            ><span class="muted small">常见的回答语言、简洁程度、先给结论等偏好可直接用自然语言填写，保存前会检查已有设置。</span><label
               >属性键<input
                 v-model="form.key"
                 list="preference-keys"
@@ -271,7 +343,14 @@ onMounted(load);
             >
             <div class="button-row">
               <button type="button" @click="editing = false">取消</button
-              ><button class="primary" :disabled="saving">保存</button>
+              ><button class="primary" :disabled="saving">{{ preview?.fingerprint ? (preview.action === 'review' ? '提交待确认候选' : preview.action === 'update' ? '确认更新' : '保存') : '保存' }}</button>
+            </div>
+            <div v-if="preview && preview.action !== 'create'" class="history-item" role="status">
+              <p v-if="preview.input.key">识别属性：{{ schema[preview.input.key]?.description || preview.input.key }}</p>
+              <p v-if="preview.current">当前：{{ displayValue(preview.current) }} · v{{ preview.current.version }}</p>
+              <p>新内容：{{ preview.input.text }}</p>
+              <p v-if="preview.action === 'update'">确认后更新同一条记录，旧内容保留在修订历史中。</p>
+              <p v-else>{{ preview.reviewReason }}。提交后可在下方核对处理。</p>
             </div>
           </form></template
         ><template v-else
@@ -280,6 +359,12 @@ onMounted(load);
             <button class="quiet" @click="selected = undefined">×</button>
           </div>
           <p class="detail-content">{{ selected.body }}</p>
+          <p v-if="detail?.superseded" class="muted small">该记录已合并，原始内容与证据保留。
+            <button class="quiet" @click="open({ id: detail.superseded.replacement_id })">查看当前偏好</button>
+          </p>
+          <p v-for="record in detail?.replaces" :key="record.item_id" class="muted small">已合并同属性旧记录（v{{ record.version }}）
+            <button class="quiet" @click="open({ id: record.item_id })">查看保留的历史</button>
+          </p>
           <dl>
             <dt>来源类型</dt>
             <dd>{{ origins[selected.origin] || selected.origin }}</dd>
@@ -298,7 +383,7 @@ onMounted(load);
           </dl>
           <div class="button-row">
             <button @click="edit">编辑纠正</button
-            ><button v-if="status === 'active'" @click="forget(false)">
+            ><button v-if="selected.status === 'active'" @click="forget(false)">
               停用</button
             ><button class="danger-text" @click="forget(true)">彻底遗忘</button>
           </div>
@@ -312,6 +397,7 @@ onMounted(load);
               >v{{ version.version }} · {{ date(version.created_at) }}</span
             >
             <p>{{ version.body }}</p>
+            <span class="muted small">{{ version.reason }}</span>
           </div>
           <h3>来源证据</h3>
           <p v-if="!detail?.evidence.length" class="muted small">
@@ -336,7 +422,7 @@ onMounted(load);
       v-if="proposals.some((item) => item.status === 'pending')"
       class="section-block"
     >
-      <h2>待处理推断</h2>
+      <h2>待确认偏好与推断</h2>
       <div
         v-for="proposal in proposals.filter(
           (item) => item.status === 'pending',
@@ -346,6 +432,21 @@ onMounted(load);
       >
         <div>
           <p>{{ proposal.input.text }}</p>
+          <p class="muted small">{{ proposal.input.projectPath || "用户全局" }} · {{ proposal.input.reason || "待用户确认" }}</p>
+          <p v-if="proposal.current">当前：{{ displayValue(proposal.current) }} · v{{ proposal.current.version }}</p>
+          <p v-if="proposal.input.value !== undefined">建议：{{ displayValue(proposal.input) }}</p>
+          <p v-if="proposal.stale" class="muted small">候选生成后记录已变化，请核对当前值后再决定。</p>
+          <p v-for="conflict in proposal.input.conflicts?.filter((item: any) => item.id !== proposal.item_id)" :key="conflict.id" class="muted small">
+            同属性旧记录：{{ conflict.body }} · v{{ conflict.version }}（确认后合并停用，保留历史）
+          </p>
+          <label v-if="needsChoice(proposal)">处理方式
+            <select v-model="proposalTargets[proposal.id]">
+              <option value="">请选择处理方式</option>
+              <option value="__new__">作为独立偏好新增</option>
+              <option v-for="item in proposal.alternatives" :key="item.id" :value="item.id">替换：{{ item.body }}</option>
+            </select>
+          </label>
+          <p v-if="needsChoice(proposal)" class="muted small">可替换同范围的自定义偏好；涉及回答语言等标准属性时，可在添加记忆中补充属性与新值。</p>
           <span class="muted small"
             >{{ date(proposal.created_at) }} ·
             {{ proposal.input.sourceId }}</span
@@ -353,12 +454,89 @@ onMounted(load);
         </div>
         <div class="button-row">
           <button @click="resolve(proposal.id, false)">拒绝</button
-          ><button class="primary" @click="resolve(proposal.id, true)">
-            采用
+          ><button class="primary" :disabled="(needsChoice(proposal) && !proposalTargets[proposal.id]) || (proposal.stale && proposal.current?.status !== 'active') || (schema[proposal.input.key] && proposal.input.value === undefined)" @click="resolve(proposal.id, true)">
+            {{ proposal.stale ? "核对后替换当前值" : "采用" }}
           </button>
         </div>
       </div>
     </section>
+    <section v-if="digest" class="section-block">
+      <h2>记忆周报与领域空间（Spaces）</h2>
+      <p>{{ digest.summary }}</p>
+      <div v-if="digest.spaces?.length" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px">
+        <span v-for="sp in digest.spaces" :key="sp.space" class="badge">
+          {{ sp.space }}（{{ sp.count }}）
+        </span>
+      </div>
+      <details v-if="digest.recentMemories?.length">
+        <summary>最近 7 天记忆动态（{{ digest.recentMemories.length }}）</summary>
+        <div v-for="m in digest.recentMemories" :key="m.id" class="list-row">
+          <span>[{{ m.space }}] {{ m.body }}</span>
+          <span class="muted small">{{ date(m.updatedAt) }}</span>
+        </div>
+      </details>
+    </section>
+
+    <section class="section-block">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px">
+        <h2>主动关注（Watchlist）与每日早报</h2>
+        <div class="button-row">
+          <button
+            :disabled="watchBusy"
+            @click="
+              watchBusy = true;
+              post('/api/watches/scan')
+                .then((r) => { briefNotice = `已扫描 ${r.result?.candidates ?? 0} 条资讯，触发 ${r.result?.triggered?.length ?? 0} 条提醒`; return load(); })
+                .catch(report)
+                .finally(() => (watchBusy = false));
+            "
+          >
+            立即巡检关注项
+          </button>
+          <button
+            class="primary"
+            :disabled="watchBusy"
+            @click="
+              watchBusy = true;
+              post('/api/briefs/run')
+                .then((r) => { briefNotice = r.ok ? '已生成今日早报' : '尚未配置 RSS 源或暂无新资讯（请在设置页配置）'; return load(); })
+                .catch(report)
+                .finally(() => (watchBusy = false));
+            "
+          >
+            生成今日早报
+          </button>
+        </div>
+      </div>
+      <p v-if="briefNotice" class="muted small">{{ briefNotice }}</p>
+      <form
+        style="display: flex; gap: 8px; margin: 10px 0"
+        @submit.prevent="addWatchItem"
+      >
+        <input v-model="watchEntity" placeholder="想关注的事物（如：DeepSeek V4、某电影）" style="flex: 2" />
+        <input v-model="watchCondition" placeholder="触发条件（如：发布 / 上映）" style="flex: 1" />
+        <button type="submit">＋ 添加关注</button>
+      </form>
+      <div v-for="w in watches" :key="w.id" class="list-row">
+        <span>
+          <strong>{{ w.entity }}</strong> · 条件：{{ w.triggerCondition }} · 状态：{{ w.status }}
+        </span>
+        <button
+          v-if="w.status === 'watching'"
+          @click="post('/api/watches/' + w.id + '/dismiss').then(load).catch(report)"
+        >
+          取消关注
+        </button>
+      </div>
+      <details v-if="briefs.length" style="margin-top: 10px">
+        <summary>近期早报记录（{{ briefs.length }}）</summary>
+        <div v-for="b in briefs" :key="b.briefId" class="list-row">
+          <span>{{ b.date }} · {{ b.items?.length ?? 0 }} 条精选</span>
+          <span class="muted small">{{ date(b.createdAt) }}</span>
+        </div>
+      </details>
+    </section>
+
     <section class="section-block">
       <h2>整理与迁移</h2>
       <details>

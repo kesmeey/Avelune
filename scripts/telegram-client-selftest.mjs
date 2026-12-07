@@ -111,8 +111,8 @@ test("polling uses only the fixed Telegram API, caps updates, and preserves an u
   assert.deepEqual(await client.getUpdates(undefined, 25, signal()), updates);
   assert.deepEqual(await client.getUpdates(20, 1, signal()), updates);
   assert.deepEqual(calls.map(x => x.payload), [
-    { timeout: 25, allowed_updates: ["message"], limit: 20 },
-    { offset: 20, timeout: 1, allowed_updates: ["message"], limit: 20 },
+    { timeout: 25, allowed_updates: ["message", "callback_query"], limit: 20 },
+    { offset: 20, timeout: 1, allowed_updates: ["message", "callback_query"], limit: 20 },
   ]);
   for (const { target, options } of calls) {
     assert.equal(target, `https://api.telegram.org/bot${token}/getUpdates`);
